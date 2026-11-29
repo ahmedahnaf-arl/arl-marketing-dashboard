@@ -970,6 +970,7 @@ function fmt(n,u){if(n==null)return '—';return (typeof n==='number'?n.toLocale
 function badge(s){var c=s==='Actual'?'b-a':s==='Estimate'?'b-e':s==='Flag'?'b-r':'b-g';return '<span class="badge '+c+'">'+s+'</span>';}
 function render(){
  var d=D[CUR]||D.enovar;
+ var monthly=d.monthly||[], comps=d.comps||[], icps=d.icps||[];
  document.getElementById('sbu').innerHTML=Object.keys(D).map(function(k){return '<option value="'+k+'"'+(k===CUR?' selected':'')+'>'+D[k].name+'</option>';}).join('');
  document.getElementById('marketKpis').innerHTML=
   '<div class="kpi"><div class="k">FY25-26 revenue</div><div class="v">'+fmt(d.fy,' Cr')+'</div><div class="s">'+badge('Actual')+' ERP</div></div>'+
@@ -983,17 +984,17 @@ function render(){
   '<tr><td>Distribution</td><td>255 DBs; ~5,500 retailers (~3.5%)</td><td>'+badge('Estimate')+'</td></tr>'+
   '<tr><td>Macro GDP</td><td>3.4% FY27 (World Bank)</td><td>'+badge('Actual')+'</td></tr>'+
   '<tr><td>Electricity access</td><td>Nearly all households</td><td>'+badge('Actual')+'</td></tr>';
- var max=Math.max.apply(null,d.monthly.map(function(m){return m[1];}).concat([1]));
- document.getElementById('revChart').innerHTML=d.monthly.length?d.monthly.map(function(m){return '<div class="bar '+(m[2]==='FY26-27'?'fy27':'')+'" title="'+m[0]+': '+m[1]+' Cr"><em>'+m[1].toFixed(1)+'</em><i style="height:'+Math.round(m[1]/max*130)+'px"></i><b>'+m[0].slice(2)+'</b></div>';}).join(''):'<div class="note">Monthly detail not staged for this SBU — Gap.</div>';
- document.getElementById('revTable').innerHTML='<tr><th>Month</th><th>FY</th><th class="num">Revenue (Cr)</th><th>Status</th></tr>'+(d.monthly.length?d.monthly.map(function(m){return '<tr><td>'+m[0]+'</td><td>'+m[2]+'</td><td class="num">'+m[1].toFixed(2)+'</td><td>'+badge('Actual')+'</td></tr>';}).join(''):'<tr><td colspan="4" class="note">Gap</td></tr>');
+ var max=Math.max.apply(null,monthly.map(function(m){return m[1];}).concat([1]));
+ document.getElementById('revChart').innerHTML=monthly.length?monthly.map(function(m){return '<div class="bar '+(m[2]==='FY26-27'?'fy27':'')+'" title="'+m[0]+': '+m[1]+' Cr"><em>'+m[1].toFixed(1)+'</em><i style="height:'+Math.round(m[1]/max*130)+'px"></i><b>'+m[0].slice(2)+'</b></div>';}).join(''):'<div class="note">Monthly detail not staged for this SBU — Gap.</div>';
+ document.getElementById('revTable').innerHTML='<tr><th>Month</th><th>FY</th><th class="num">Revenue (Cr)</th><th>Status</th></tr>'+(monthly.length?monthly.map(function(m){return '<tr><td>'+m[0]+'</td><td>'+m[2]+'</td><td class="num">'+m[1].toFixed(2)+'</td><td>'+badge('Actual')+'</td></tr>';}).join(''):'<tr><td colspan="4" class="note">Gap</td></tr>');
  document.getElementById('marketRead').innerHTML=(d.ytd<0?'<span class="badge b-r">Flag</span> FY26-27 YTD revenue is negative in ERP — returns/adjustments must be checked. ':'')+'Market read: '+(d.name)+' FY25-26 revenue '+fmt(d.fy,' Cr')+'; YTD '+fmt(d.ytd,' Cr')+'. Share basis: '+(d.shareAll!=null?'3.9% is Electricals only; whole-SBU ≈ 2.8%; ':'Gap; ')+'D20 open.';
- var maxc=Math.max.apply(null,(d.comps.length?d.comps.map(function(c){return c[1]||0;}):[1]).concat([1]));
- document.getElementById('compBars').innerHTML=d.comps.length?d.comps.map(function(c){return '<div class="hbar"><span>'+c[0]+'</span><div class="track"><div class="fill '+(c[0]==='ENOVAR'?'us':'')+'" style="width:'+((c[1]||0)/maxc*100)+'%"></div></div><span class="val">'+(c[1]!=null?c[1]+'%':'Gap')+'</span></div>';}).join(''):'<div class="note">Competitor shares not yet shared for this SBU — Gap. Names: '+d.comp+'.</div>';
- document.getElementById('compTable').innerHTML='<tr><th>Competitor</th><th class="num">Share</th><th>Status</th></tr>'+(d.comps.length?d.comps.map(function(c){return '<tr><td>'+c[0]+'</td><td class="num">'+(c[1]!=null?c[1]+'%':'—')+'</td><td>'+badge(c[1]!=null?'Estimate':'Gap')+'</td></tr>';}).join(''):'<tr><td colspan="3" class="note">Gap — competitor shares not in pack for this SBU.</td></tr>');
- var top=d.comps.filter(function(c){return c[1]!=null;}).sort(function(a,b){return b[1]-a[1];})[0];
+ var maxc=Math.max.apply(null,(comps.length?comps.map(function(c){return c[1]||0;}):[1]).concat([1]));
+ document.getElementById('compBars').innerHTML=comps.length?comps.map(function(c){return '<div class="hbar"><span>'+c[0]+'</span><div class="track"><div class="fill '+(c[0]==='ENOVAR'?'us':'')+'" style="width:'+((c[1]||0)/maxc*100)+'%"></div></div><span class="val">'+(c[1]!=null?c[1]+'%':'Gap')+'</span></div>';}).join(''):'<div class="note">Competitor shares not yet shared for this SBU — Gap. Names: '+d.comp+'.</div>';
+ document.getElementById('compTable').innerHTML='<tr><th>Competitor</th><th class="num">Share</th><th>Status</th></tr>'+(comps.length?comps.map(function(c){return '<tr><td>'+c[0]+'</td><td class="num">'+(c[1]!=null?c[1]+'%':'—')+'</td><td>'+badge(c[1]!=null?'Estimate':'Gap')+'</td></tr>';}).join(''):'<tr><td colspan="3" class="note">Gap — competitor shares not in pack for this SBU.</td></tr>');
+ var top=comps.filter(function(c){return c[1]!=null;}).sort(function(a,b){return b[1]-a[1];})[0];
  document.getElementById('compRead').innerHTML=top?'Largest competitor: <b>'+top[0]+' '+top[1]+'%</b>. Gap to leader: <b>'+(top[1]-(d.share||0)).toFixed(1)+' pts</b> (Electricals basis). SOV/ESOV and price premium move D3 and D4.':'Competitor shares are Gap for this SBU; add them in the Competitor Repository.';
- document.getElementById('icps').innerHTML=d.icps.length?d.icps.map(function(i){return '<div class="icp"><b>'+i[0]+'</b><div class="v">'+i[1]+'</div><p><b>Need:</b> '+i[2]+'<br><b>Influencer:</b> '+i[3]+'<br><b>Offer:</b> '+i[4]+'</p></div>';}).join(''):'<div class="note">Pilot is ENOVAR — ICP data for this SBU is Gap.</div>';
- document.getElementById('icpTable').innerHTML='<tr><th>ICP</th><th>Share</th><th>Need</th><th>Influencer</th><th>Offer</th></tr>'+(d.icps.length?d.icps.map(function(i){return '<tr><td><b>'+i[0]+'</b></td><td>'+i[1]+'</td><td>'+i[2]+'</td><td>'+i[3]+'</td><td>'+i[4]+'</td></tr>';}).join(''):'<tr><td colspan="5" class="note">Gap — ICP not shared for this SBU.</td></tr>');
+ document.getElementById('icps').innerHTML=icps.length?icps.map(function(i){return '<div class="icp"><b>'+i[0]+'</b><div class="v">'+i[1]+'</div><p><b>Need:</b> '+i[2]+'<br><b>Influencer:</b> '+i[3]+'<br><b>Offer:</b> '+i[4]+'</p></div>';}).join(''):'<div class="note">Pilot is ENOVAR — ICP data for this SBU is Gap.</div>';
+ document.getElementById('icpTable').innerHTML='<tr><th>ICP</th><th>Share</th><th>Need</th><th>Influencer</th><th>Offer</th></tr>'+(icps.length?icps.map(function(i){return '<tr><td><b>'+i[0]+'</b></td><td>'+i[1]+'</td><td>'+i[2]+'</td><td>'+i[3]+'</td><td>'+i[4]+'</td></tr>';}).join(''):'<tr><td colspan="5" class="note">Gap — ICP not shared for this SBU.</td></tr>');
  renderGate(); renderKpis();
 }
 function renderGate(){
