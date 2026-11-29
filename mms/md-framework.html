@@ -84,6 +84,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
     <button class="tab on" data-tab="market" onclick="showTab('market')">1 · Market Overview</button>
     <button class="tab" data-tab="competitor" onclick="showTab('competitor')">2 · Competitor Overview</button>
     <button class="tab" data-tab="consumer" onclick="showTab('consumer')">3 · Consumer Overview</button>
+    <button class="tab" data-tab="icp" onclick="showTab('icp')">ICP Intelligence</button>
     <button class="tab" data-tab="gates" onclick="showTab('gates')">KPI Gates — 5-Year Strategy</button>
     <button class="tab" data-tab="findings" onclick="showTab('findings')">Findings</button>
     <button class="tab" data-tab="recommendations" onclick="showTab('recommendations')">Recommendations</button>
@@ -265,6 +266,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 
       <!-- ================= CONSUMER ================= -->
   <div class="tabpanel" id="panel-consumer">
+    <div class="card" style="border-left:5px solid var(--gold)"><b>ICP Intelligence is live.</b> 16 SBUs · 63 ICPs · 68% portfolio completeness; ENOVAR 83% (5 ICPs). <a href="https://icpdashboard.vercel.app/#/sbu/enovar" target="_blank" rel="noopener">Open the ICP dashboard →</a></div>
 <div class="card"><h2>ICP deep dive — need, barrier, offer, KPI</h2>
       <table class="tbl"><tr><th>ICP</th><th>Share</th><th>Job to be done</th><th>Barrier</th><th>Influencer</th><th>Offer</th><th>KPI</th><th>Survey question</th></tr>
         <tr><td><b>01 Home Upgraders</b></td><td>60.1%</td><td>Upgrade quality at a fair price; trust the brand</td><td>Price vs proof; availability</td><td>Electrician / dealer</td><td>Accessible-premium package, warranty, proof</td><td>Preference, trust</td><td>“Which brand would you choose for your home upgrade?”</td></tr>
@@ -326,6 +328,65 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
     </div>
   </div>
 
+
+  <!-- ================= ICP INTELLIGENCE ================= -->
+  <div class="tabpanel" id="panel-icp">
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>ICP Intelligence — live dashboard</h2>
+      <div class="lead">The group ICP system is live: <b>16 SBUs</b>, <b>63 ICPs</b>, <b>68%</b> average completeness. ENOVAR is <b>83%</b> (substantially complete) with <b>5 ICPs</b>. Source: icpdashboard.vercel.app, updated 29 Nov 2026.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn" href="https://icpdashboard.vercel.app/#/overview" target="_blank" rel="noopener">Overview ↗</a>
+        <a class="btn" href="https://icpdashboard.vercel.app/#/sbu/enovar" target="_blank" rel="noopener">ENOVAR profile ↗</a>
+        <a class="btn" href="https://icpdashboard.vercel.app/#/gaps" target="_blank" rel="noopener">Gap analysis ↗</a>
+        <a class="btn" id="icpOpen" href="https://icpdashboard.vercel.app/#/overview" target="_blank" rel="noopener">Open current view ↗</a>
+      </div>
+    </div>
+
+    <div class="card"><h2>ENOVAR — what the dashboard says</h2>
+      <div class="kpis" style="grid-template-columns:repeat(5,1fr)">
+        <div class="kpi"><div class="k">ICPs</div><div class="v">5</div><div class="s">FY26-27</div></div>
+        <div class="kpi"><div class="k">Completeness</div><div class="v">83%</div><div class="s">Substantially complete</div></div>
+        <div class="kpi"><div class="k">ICP-01 share</div><div class="v">60.1%</div><div class="s">Home Upgraders</div></div>
+        <div class="kpi"><div class="k">ICP-04 share</div><div class="v">20.2%</div><div class="s">Electricians</div></div>
+        <div class="kpi"><div class="k">ICP-05 share</div><div class="v">2.8%</div><div class="s">Gen-Z</div></div>
+      </div>
+      <table class="tbl" style="margin-top:10px"><tr><th>ICP</th><th>Tier</th><th class="num">Revenue share</th><th>Role</th></tr>
+        <tr><td><b>ALEL-ICP-01</b> Tanvir &amp; Nusrat — Progress-Seeking Home Upgraders</td><td>Tier 2 → build to Tier 1</td><td class="num">60.1%</td><td>Priority build; highest attractiveness 4.50</td></tr>
+        <tr><td><b>ALEL-ICP-02</b> Mr. Karim — Growth-Minded Authorised Dealer</td><td>Tier 1 — invest &amp; defend</td><td class="num">100% invoiced</td><td>Defend the revenue base; 255 dealer points</td></tr>
+        <tr><td><b>ALEL-ICP-03</b> Rafiq — Neighbourhood Electrical Retailer</td><td>Tier 2 — build capability</td><td class="num">100% secondary</td><td>Key conversion point; 9,000 of ~60,000 outlets</td></tr>
+        <tr><td><b>ALEL-ICP-04</b> Kamal Mistri — Trusted Neighbourhood Electrician</td><td>Tier 2 — build capability</td><td class="num">20.2%</td><td>Influencer; +193% revenue role</td></tr>
+        <tr><td><b>ALEL-ICP-05</b> Ayon — Gen-Z First Home Setter</td><td>Tier 3 — seed</td><td class="num">2.8%</td><td>Seed; +214% from a small base</td></tr>
+      </table>
+      <p class="note">All invoiced revenue sits with ICP-02 dealers; the end-buyer split is an estimate by product family; retailers carry the same goods at transfer price (secondary ~BDT 437.11 Cr). Last reported revenue BDT 137.80 Cr (FY25-26). Source: ENOVAR ICP v1.1, 26 Nov 2026, draft for SBU Head review.</p>
+    </div>
+
+    <div class="card"><h2>Live view</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+        <label class="fld" style="margin:0;min-width:260px">Jump to SBU
+          <select id="icpSbu" onchange="icpGo(this.value)">
+            <option value="overview">Portfolio overview</option>
+            <option value="enovar" selected>ALEL — ENOVAR</option>
+            <option value="pharmacy">PHM — Akij Pharmacy</option>
+            <option value="essential">AEL — Akij Essential</option>
+            <option value="ispat">AIL — AKIJ Ispat</option>
+            <option value="air">AKA — AKIJ Air</option>
+            <option value="nextjobz">NJZ — Nextjobz</option>
+            <option value="benzol">BNZ — Benzol</option>
+            <option value="orca">ORCA</option>
+            <option value="mediquip">MDQ — Mediquip</option>
+            <option value="bpl">BPL</option>
+            <option value="apdl">APDL — Property</option>
+            <option value="mediplex">MPLX — Mediplex</option>
+            <option value="ibos">IBOS — iBOS</option>
+            <option value="cement">CEM — Cement</option>
+            <option value="readymix">RMC — Readymix</option>
+            <option value="automobile">AMO — Automobile</option>
+          </select>
+        </label>
+        <span class="note">If the frame is blocked, use “Open current view”.</span>
+      </div>
+      <iframe id="icpFrame" src="https://icpdashboard.vercel.app/#/sbu/enovar" style="width:100%;height:760px;border:1px solid var(--line);border-radius:10px;background:#fff" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
 
       <!-- ================= KPI GATES ================= -->
   <div class="tabpanel" id="panel-gates">
@@ -1122,5 +1183,12 @@ function fRun(){
 fPreset();
 </script>
 
+<script>
+function icpGo(s){
+  var u='https://icpdashboard.vercel.app/#/'+(s==='overview'?'overview':'sbu/'+s);
+  document.getElementById('icpFrame').src=u;
+  document.getElementById('icpOpen').href=u;
+}
+</script>
 </body>
 </html>

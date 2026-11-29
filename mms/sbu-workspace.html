@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
   </div>
 
   <div id="sbuView" style="display:none">
-    <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 id="sbuName">SBU</h2><button class="btn" onclick="setSbu('group')">← Back to portfolio</button></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 id="sbuName">SBU</h2><button class="btn" onclick="setSbu('group')">← Back to portfolio</button> <a class="btn" id="icpLink" href="https://icpdashboard.vercel.app/#/sbu/enovar" target="_blank" rel="noopener">ICP dashboard ↗</a></div>
       <div class="kpis" id="sbuKpis"></div>
     </div>
 
@@ -137,6 +137,8 @@ function render(){
  document.getElementById('sbuView').style.display=CUR==='group'?'none':'block';
  if(CUR==='group'){renderGroup();renderGroupCharts();}else{renderSbu(D[CUR]);renderSbuCharts(D[CUR]);}
 }
+var ICP_SLUG={cement:'cement',ispot:'ispat',readymix:'readymix',essential:'essential',enovar:'enovar',benzol:'benzol',orca:'orca',air:'air',nextjobz:'nextjobz',pharmacy:'pharmacy',mediplex:'mediplex'};
+function icpUrl(k){var s=ICP_SLUG[k];return 'https://icpdashboard.vercel.app/#/'+(s?'sbu/'+s:'overview');}
 function renderGroup(){
  var keys=Object.keys(D), fy=0,ytd=0,h=0;
  keys.forEach(function(k){fy+=D[k].fy;ytd+=D[k].ytd;h+=D[k].health;});
@@ -146,11 +148,12 @@ function renderGroup(){
   '<div class="kpi"><div class="k">FY26-27 YTD</div><div class="v">'+ytd.toLocaleString('en-US',{maximumFractionDigits:0})+' Cr</div><div class="s">ERP</div></div>'+
   '<div class="kpi"><div class="k">Avg health</div><div class="v">'+(h/keys.length).toFixed(0)+'</div><div class="s">Estimate</div></div>'+
   '<div class="kpi"><div class="k">KPI-level indices</div><div class="v">1 / 13</div><div class="s">Cement only</div></div>';
- document.getElementById('groupTable').innerHTML='<tr><th>SBU</th><th class="num">FY25-26</th><th class="num">YTD</th><th class="num">Share</th><th class="num">Health</th><th>KPI index</th><th>First decision</th><th></th></tr>'+
-  keys.map(function(k){var d=D[k],a=actions(d)[0];return '<tr><td><b>'+d.name+'</b></td><td class="num">'+fmt(d.fy)+'</td><td class="num">'+fmt(d.ytd)+'</td><td class="num">'+(d.share!=null?d.share+'%':'—')+'</td><td class="num">'+d.health+'</td><td>'+d.idx.label+'</td><td>'+a.a+'</td><td><button class="btn" onclick="setSbu(\''+k+'\')">Open</button></td></tr>';}).join('');
+ document.getElementById('groupTable').innerHTML='<tr><th>SBU</th><th class="num">FY25-26</th><th class="num">YTD</th><th class="num">Share</th><th class="num">Health</th><th>KPI index</th><th>First decision</th><th>ICP</th><th></th></tr>'+
+  keys.map(function(k){var d=D[k],a=actions(d)[0];return '<tr><td><b>'+d.name+'</b></td><td class="num">'+fmt(d.fy)+'</td><td class="num">'+fmt(d.ytd)+'</td><td class="num">'+(d.share!=null?d.share+'%':'—')+'</td><td class="num">'+d.health+'</td><td>'+d.idx.label+'</td><td>'+a.a+'</td><td><a class="btn" target="_blank" rel="noopener" href="'+icpUrl(k)+'">ICP</a></td><td><button class="btn" onclick="setSbu(\''+k+'\')">Open</button></td></tr>';}).join('');
 }
 function renderSbu(d){
  document.getElementById('sbuName').textContent=d.name;
+ document.getElementById('icpLink').href=icpUrl(CUR);
  document.getElementById('sbuKpis').innerHTML=
   '<div class="kpi"><div class="k">FY25-26</div><div class="v">'+fmt(d.fy,' Cr')+'</div><div class="s">Actual</div></div>'+
   '<div class="kpi"><div class="k">FY26-27 YTD</div><div class="v">'+fmt(d.ytd,' Cr')+'</div><div class="s">'+(d.ytd<0?'Flag':'Actual')+'</div></div>'+
