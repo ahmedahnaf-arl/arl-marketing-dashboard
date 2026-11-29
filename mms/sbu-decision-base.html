@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKIJ MMS — SBU Decision Base: ALEL / ENOVAR (Internal)</title>
+<style>
+:root{--navy:#0B1B33;--navy2:#0F2A47;--blue:#1F4E79;--gold:#C9A227;--bg:#F4F6FA;--card:#fff;--ink:#15202B;--mut:#5A6B7C;--line:#E6EBF2;--green:#1E6B3C;--amber:#C87E1A;--red:#A61C1C;--teal:#2E7D6B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .brand{font-weight:800;font-size:15px}.topbar .brand b{color:var(--gold)}
+.topbar .pill{font-size:10px;font-weight:800;background:var(--gold);color:var(--navy);padding:3px 9px;border-radius:20px;letter-spacing:.4px}
+.topbar .spacer{flex:1}.btn{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.portal-nav{display:flex;gap:6px;flex-wrap:wrap;background:#0B1B33;padding:8px 18px;border-bottom:1px solid #1c3350}.portal-nav a{color:#C7D6E8;text-decoration:none;font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px}.portal-nav a:hover{background:rgba(255,255,255,.12);color:#fff}.portal-nav a.on{background:var(--gold);color:var(--navy)}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px 80px}
+.banner{background:linear-gradient(120deg,var(--navy),var(--blue));border-radius:14px;color:#fff;padding:20px 24px;margin-bottom:14px}
+.banner h1{font-size:20px;font-weight:800}.banner .sub{font-size:12.5px;color:#C7D6E8;margin-top:6px;line-height:1.6}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 1px 3px rgba(16,42,67,.08),0 8px 24px rgba(16,42,67,.06);margin-bottom:14px}
+.card h2{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px}.card .lead{font-size:12px;color:var(--mut);line-height:1.55;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:11px;padding:10px 12px}.kpi .k{font-size:9.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.4px}.kpi .v{font-size:19px;font-weight:800;margin-top:3px}.kpi .s{font-size:10px;color:var(--mut)}
+.badge{font-size:9px;font-weight:800;padding:2px 7px;border-radius:10px;white-space:nowrap}.b-a{background:#E4F2EA;color:var(--green)}.b-e{background:#FCF3E2;color:var(--amber)}.b-g{background:#EEF1F6;color:#5A6B7C}.b-r{background:#FCEBEB;color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}.tbl th,.tbl td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{background:var(--navy);color:#fff;font-size:9.5px;text-transform:uppercase;letter-spacing:.3px}.tbl td.num,.tbl th.num{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.sw{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.box h3{font-size:13px;color:var(--navy);margin-bottom:8px}.box ul{margin:0 0 0 16px;font-size:11.5px;line-height:1.8}
+.note{font-size:11px;color:var(--mut);line-height:1.55}
+footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top:1px solid var(--line);margin-top:24px}
+@media print{.topbar,.portal-nav,.btn{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">SBU DECISION BASE · INTERNAL</span><span class="spacer"></span><button class="btn" onclick="window.print()">Print / PDF</button></div>
+<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-framework.html">MD Framework</a><a href="./sbu-decision-base.html">SBU Decision Base</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
+<div class="wrap">
+  <div class="banner"><h1>SBU Decision Base — ALEL / ENOVAR (internal)</h1><div class="sub">The internal half of the decision model: what the SBU is, what it can do, what constrains it, and what must be true to decide. Owned by the SBU's own resources — Brand Custodian, BI, MI, Sales, Finance. Pilot: ENOVAR; other SBUs are Gap.</div></div>
+
+  <div class="card"><h2>Current internal snapshot</h2><div class="lead">Actual / Estimate / Gap. No figure is a target unless labelled.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">FY25-26 revenue</div><div class="v">136.39 Cr</div><div class="s"><span class="badge b-a">Actual</span> ERP BU 237</div></div>
+      <div class="kpi"><div class="k">FY26-27 YTD</div><div class="v">111.38 Cr</div><div class="s"><span class="badge b-a">Actual</span> Jul–Nov 2026</div></div>
+      <div class="kpi"><div class="k">Marketing YTD</div><div class="v">3.47 Cr</div><div class="s"><span class="badge b-r">Flag</span> pack 6.81</div></div>
+      <div class="kpi"><div class="k">Share</div><div class="v">3.9%</div><div class="s"><span class="badge b-e">Electricals</span> whole 0.95%</div></div>
+      <div class="kpi"><div class="k">Distribution</div><div class="v">12%</div><div class="s"><span class="badge b-e">Estimate</span> 255 DBs · 5,500 retailers</div></div>
+      <div class="kpi"><div class="k">Gross margin</div><div class="v">38.9%</div><div class="s"><span class="badge b-e">Estimate</span> EAT 2.5%</div></div>
+      <div class="kpi"><div class="k">Brand health</div><div class="v">65 / L2</div><div class="s"><span class="badge b-e">Estimate</span></div></div>
+      <div class="kpi"><div class="k">Marketing budget</div><div class="v">14.52 Cr</div><div class="s"><span class="badge b-e">Plan</span> FY27</div></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>Strengths and weaknesses — the honest internal read</h2>
+    <div class="sw">
+      <div class="box"><h3>Strengths (what we can build on)</h3><ul>
+        <li><b>Akij legacy &amp; trust</b> — trust 60; a known group brand.</li>
+        <li><b>Perceived quality 55</b> — accessible-premium is credible.</li>
+        <li><b>Core ICP</b> — Home Upgraders 60.1% of revenue; renovation demand.</li>
+        <li><b>Electrician base</b> — ICP-04 20.2%; a recommendation channel.</li>
+        <li><b>Channel footprint</b> — 255 distributors, ~5,500 retailers.</li>
+        <li><b>Value position</b> — price-value vs SSG/Walton; not a discount brand.</li>
+        <li><b>Group backing</b> — Akij manufacturing and distribution ecosystem.</li>
+      </ul></div>
+      <div class="box"><h3>Weaknesses (what limits us)</h3><ul>
+        <li><b>Distribution</b> — ~3.5% retailer coverage; 12% reach vs 15% target.</li>
+        <li><b>Share of voice</b> — SOV 4% vs SSG's 21.4% share; low ESOV.</li>
+        <li><b>Awareness</b> — aided 30, TOMA 8; consideration 32.</li>
+        <li><b>Advocacy</b> — NPS 20; dealer loyalty 52.</li>
+        <li><b>Data</b> — no tracker baseline, no CRM, volume/distribution gaps.</li>
+        <li><b>Reconciliation</b> — marketing 3.47 vs pack 6.81; share basis D20.</li>
+        <li><b>Premium perception</b> — SSG/Walton ahead on range and recall.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>Current scenario — market, competition, consumer, internal</h2>
+    <table class="tbl"><tr><th>Lens</th><th>Current read</th><th>Decision implication</th><th>Status</th></tr>
+      <tr><td><b>Market</b></td><td>TAM 14,386 Cr; GDP 3.4% FY27; inflation and weak demand; near-universal electricity; renovation demand</td><td>Value &gt; Price; distribution and replacement demand</td><td><span class="badge b-e">Estimate</span></td></tr>
+      <tr><td><b>Competition</b></td><td>SSG 21.4%, Walton 11.9%, RFL 5.4%, MEP; ENOVAR 3.9%; gap to leader 17.5 pts</td><td>Do not fight on price; win consideration and distribution</td><td><span class="badge b-e">Estimate</span></td></tr>
+      <tr><td><b>Consumer</b></td><td>5 ICPs; Home Upgraders 60.1%, Electricians 20.2%, Gen-Z 2.8%</td><td>Electrician-led pull; value pack for upgraders</td><td><span class="badge b-e">Estimate</span></td></tr>
+      <tr><td><b>Internal</b></td><td>Revenue 136.39 → YTD 111.38; marketing 3.47; distribution 12%; health 65</td><td>Double distribution before spending more media</td><td><span class="badge b-a">Actual</span> / <span class="badge b-e">Estimate</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card"><h2>Capabilities, constraints and financials</h2>
+    <div class="two">
+      <table class="tbl"><tr><th>Capability</th><th>Read</th><th>Status</th></tr>
+        <tr><td>Manufacturing / capacity</td><td>ALEL light engineering; capacity and yield not documented</td><td><span class="badge b-g">Gap</span></td></tr>
+        <tr><td>Supply / lead time</td><td>Not documented</td><td><span class="badge b-g">Gap</span></td></tr>
+        <tr><td>Channel</td><td>255 DBs; ~5,500 retailers; fill rate Gap</td><td><span class="badge b-e">Estimate</span></td></tr>
+        <tr><td>Data / systems</td><td>ERP yes; MMS yes; CRM no; tracker no</td><td><span class="badge b-r">Partial</span></td></tr>
+        <tr><td>Org</td><td>Brand Custodian, BI, MI, Sales, Finance — names Gap</td><td><span class="badge b-g">Gap</span></td></tr>
+        <tr><td>Service</td><td>NPS 20; CSAT not measured</td><td><span class="badge b-g">Gap</span></td></tr>
+      </table>
+      <table class="tbl"><tr><th>Financial / constraint</th><th>Read</th><th>Status</th></tr>
+        <tr><td>Revenue</td><td>136.39 Cr FY25-26; 111.38 YTD</td><td><span class="badge b-a">Actual</span></td></tr>
+        <tr><td>Gross margin / EAT</td><td>38.9% / 2.5%</td><td><span class="badge b-e">Estimate</span></td></tr>
+        <tr><td>Marketing spend</td><td>3.47 Cr YTD vs 6.81 pack</td><td><span class="badge b-r">Reconcile</span></td></tr>
+        <tr><td>Budget</td><td>14.52 Cr FY27</td><td><span class="badge b-e">Plan</span></td></tr>
+        <tr><td>Cash / working capital</td><td>Not in pack</td><td><span class="badge b-g">Gap</span></td></tr>
+        <tr><td>Share basis</td><td>3.9% Electricals vs whole-SBU 0.95%; TAM mismatch</td><td><span class="badge b-r">D20</span></td></tr>
+        <tr><td>Survey</td><td>Tracker not fielded; n≥400 needed</td><td><span class="badge b-g">Gap</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card"><h2>Scenario planning — base, downside, upside</h2><div class="lead">Model scenarios, not measured forecasts. Assumptions are explicit; the decision triggers below tell you which scenario you are in.</div>
+    <table class="tbl"><tr><th>Scenario</th><th class="num">Revenue FY27</th><th class="num">Share</th><th class="num">Distribution</th><th class="num">SOV</th><th class="num">Aided</th><th class="num">NPS</th><th>Assumption</th></tr>
+      <tr><td><b>Downside</b></td><td class="num">320 Cr</td><td class="num">4.0%</td><td class="num">13%</td><td class="num">4.5%</td><td class="num">32</td><td class="num">22</td><td>Distribution stalls; inflation; SOV flat</td></tr>
+      <tr><td><b>Base</b></td><td class="num">402.14 Cr</td><td class="num">4.5%</td><td class="num">15%</td><td class="num">5%</td><td class="num">35</td><td class="num">26</td><td>Plan delivered; tracker baseline on time</td></tr>
+      <tr><td><b>Upside</b></td><td class="num">480 Cr</td><td class="num">5.0%</td><td class="num">17%</td><td class="num">5.5%</td><td class="num">38</td><td class="num">28</td><td>Electrician program + value pack compound</td></tr>
+    </table>
+    <p class="note">These are decision scenarios (Estimate), not official scores. They exist to force the triggers: which one are we in, and what do we do next?</p>
+  </div>
+
+  <div class="card"><h2>Decision levers — what moves the KPI</h2>
+    <table class="tbl"><tr><th>Lever</th><th>Action</th><th>KPI moved</th><th>Expected direction</th><th>Evidence</th><th>Owner</th><th>Gate</th></tr>
+      <tr><td>Distribution</td><td>Add DBs/retailers; fix fill rate</td><td>Distribution, share, revenue</td><td>↑</td><td><span class="badge b-e">Estimate</span></td><td>Sales / RTM</td><td>Commercial</td></tr>
+      <tr><td>Share of voice</td><td>SOV 4→5; positive ESOV</td><td>SOV, share</td><td>↑</td><td><span class="badge b-e">Estimate</span></td><td>MI / Marketing</td><td>Financial</td></tr>
+      <tr><td>Value proof</td><td>Warranty, proof, value pack</td><td>Preference, PQ, NPS</td><td>↑</td><td><span class="badge b-e">Estimate</span></td><td>Brand Custodian</td><td>Commercial</td></tr>
+      <tr><td>Electrician program</td><td>Training, loyalty, certification</td><td>Recommendation, preference</td><td>↑</td><td><span class="badge b-e">Estimate</span></td><td>Marketing</td><td>Technical</td></tr>
+      <tr><td>Reconciliation</td><td>Fix share basis and marketing spend</td><td>All (data integrity)</td><td>—</td><td><span class="badge b-r">D20</span></td><td>BI + Brand Custodian</td><td>Gate</td></tr>
+    </table>
+  </div>
+
+  <div class="card"><h2>Early warnings — the triggers that change the decision</h2>
+    <table class="tbl"><tr><th>Indicator</th><th>Threshold</th><th>Meaning</th><th>Action</th><th>Owner</th></tr>
+      <tr><td>Share</td><td>&lt;4.0% by Q3</td><td>Distribution/SOV not working</td><td>Reallocate to best territories; review SOV</td><td>SBU Head</td></tr>
+      <tr><td>Distribution</td><td>&lt;13% by Q3</td><td>Channel plan behind</td><td>Fix fill rate; dealer terms</td><td>Sales</td></tr>
+      <tr><td>SOV</td><td>&lt;4.5%</td><td>Consideration gap</td><td>Shift spend; protect search</td><td>Marketing</td></tr>
+      <tr><td>Marketing spend</td><td>&gt; budget / &gt;6.81 pack mismatch</td><td>ROMI and plan risk</td><td>Reconcile before more spend</td><td>Finance</td></tr>
+      <tr><td>NPS</td><td>&lt;22</td><td>Service/quality issue</td><td>Service review</td><td>Service</td></tr>
+      <tr><td>Share basis</td><td>Unresolved</td><td>Targets not credible</td><td>Freeze share in incentives</td><td>Brand Custodian</td></tr>
+    </table>
+  </div>
+
+  <div class="card"><h2>What you are missing — the internal inputs the model still needs</h2><div class="lead">These are the things that make a decision model real. Each is Gap until owned and sourced.</div>
+    <table class="tbl"><tr><th>Missing input</th><th>Why it matters</th><th>Owner</th><th>Status</th></tr>
+      <tr><td>SKU-level revenue, COGS, margin</td><td>Know which products fund the plan</td><td>Finance / BI</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>Channel P&amp;L (dealer/retailer economics)</td><td>Distribution push has a cost</td><td>Sales / Finance</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>Production capacity, yield, lead time</td><td>Can we supply the upside?</td><td>Operations</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>Inventory / stock cover / fill rate</td><td>Availability is a market lever</td><td>Supply Chain</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>Working capital / cash</td><td>Can we fund the plan?</td><td>Finance</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>Org capability / headcount</td><td>Who executes?</td><td>SBU Head</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>Current initiatives / campaign pipeline</td><td>Avoid duplication and conflict</td><td>Brand Custodian</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>Decision history / lessons</td><td>Do not repeat failed moves</td><td>Brand Custodian</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>CRM / CAC / CLV</td><td>Customer economics</td><td>BI / CRM</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>Tracker baseline (n≥400)</td><td>Measure consumer KPIs</td><td>MI</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>Competitor price/cost intelligence</td><td>Price response</td><td>MI</td><td><span class="badge b-g">Gap</span></td></tr>
+      <tr><td>Regulatory / compliance</td><td>Market entry and claims</td><td>Legal</td><td><span class="badge b-g">Gap</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card"><h2>Decision log — the operating record</h2>
+    <table class="tbl"><tr><th>Date</th><th>Decision</th><th>Evidence</th><th>Owner</th><th>Measure</th><th>Status</th></tr>
+      <tr><td>Gap</td><td>Gap</td><td>Gap</td><td>Gap</td><td>Gap</td><td>Gap</td></tr>
+    </table>
+    <p class="note">No decision without an owner, a date and a measure. The SBU owns the log; the MD approves only official score/incentive changes (D28).</p>
+  </div>
+</div>
+<footer>Internal decision base · ALEL / ENOVAR pilot · ERP BU 237 · ICP v1.1 · Data: 2026-11-29 · Owned by the SBU's own resources (Brand Custodian, BI, MI, Sales, Finance). Diagnostic, not the official scorecard (D28).</footer>
+</body>
+</html>

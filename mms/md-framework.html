@@ -53,12 +53,12 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 </head>
 <body>
 <div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">MD FRAMEWORK</span><span class="spacer"></span><label for="sbu">SBU</label><select id="sbu" onchange="setSbu(this.value)"></select><button class="btn" onclick="window.print()">Print / PDF</button></div>
-<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-framework.html" class="on">MD Framework</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
+<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-framework.html">MD Framework</a><a href="./sbu-decision-base.html">SBU Decision Base</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
 <div class="wrap">
 
   <div class="banner">
     <h1>MD Framework — Market → Competition → Consumer</h1>
-    <div class="sub">Market first, Competition second, Consumer third. Then <b>Analyze → Design → Develop → Implement</b>, gated by <b>Technical + Financial + Commercial → techno-commercial viability</b>. This page shows the market scenario, competitors and consumers, then the KPI gates that must be hit to deliver the 5-year strategy. This is a decision model: Analyze → decide where to play; Design → decide what value; Develop → decide go/hold; Implement → decide scale/stop. Diagnostic — not the official scorecard (D28).</div>
+    <div class="sub">Market first, Competition second, Consumer third. Then <b>Analyze → Design → Develop → Implement</b>, gated by <b>Technical + Financial + Commercial → techno-commercial viability</b>. This page shows the market scenario, competitors and consumers, then the KPI gates that must be hit to deliver the 5-year strategy. This is a decision model, operated by the SBU's own resources (Brand Custodian, BI, MI, SBU stakeholders): Analyze → decide where to play; Design → decide what value; Develop → decide go/hold; Implement → decide scale/stop. Diagnostic — not the official scorecard (D28).</div>
     <div class="flow"><span>1 Market</span><span>2 Competition</span><span>3 Consumer (ICP)</span><span>Analyze</span><span>Design</span><span>Develop</span><span>Implement</span><span>Feasibility: Technical · Financial · Commercial</span></div>
   </div>
 
@@ -67,6 +67,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
     <button class="tab" data-tab="competitor" onclick="showTab('competitor')">2 · Competitor Overview</button>
     <button class="tab" data-tab="consumer" onclick="showTab('consumer')">3 · Consumer Overview</button>
     <button class="tab" data-tab="gates" onclick="showTab('gates')">KPI Gates — 5-Year Strategy</button>
+    <button class="tab" data-tab="operate" onclick="showTab('operate')">Operate the Model</button>
     <button class="tab" data-tab="framework" onclick="showTab('framework')">Analyze → Implement</button>
   </div>
 
@@ -81,14 +82,14 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
         <tr><td>Whole-SBU share FY31 implied</td><td class="num">16.0%</td><td>2,301.9 / 14,386</td><td><span class="badge b-r">Conflicts with 8.7%</span></td></tr>
         <tr><td>Electricals share now</td><td class="num">3.9%</td><td>Sep–Oct'26, Electricals only</td><td><span class="badge b-a">Actual</span></td></tr>
         <tr><td>Implied Electricals market</td><td class="num">3,497 Cr</td><td>136.39 / 3.9%</td><td>Derived</td></tr>
-        <tr><td>Electricals share FY31 target</td><td class="num">8.7%</td><td>Strategy</td><td><span class="badge b-e">Target</span></td></tr>
+        <tr><td>Electricals share FY31 target</td><td class="num">8.7%</td><td>5-year plan</td><td><span class="badge b-e">Target</span></td></tr>
       </table>
       <p class="note"><b>Flags (D20):</b> 8.7% × TAM 14,386 = 1,251.6 Cr, not 2,301.9 Cr (gap 1,050.3 Cr). 3.9% × TAM = 561 Cr, not 136.39 Cr. The 3.9%/8.7% are on a different basis (Electricals vs whole) or TAM is understated. <b>Action:</b> define share basis (value/volume, category scope, period) and TAM per basis before using share in Reward or Punish. No share number should enter an incentive before this is fixed.</p>
     </div>
 
     <div class="card"><h2>Market KPI dashboard — target, source, cadence</h2>
       <table class="tbl"><tr><th>KPI</th><th class="num">Now</th><th class="num">FY27 gate</th><th>Source</th><th>Cadence</th><th>Owner</th></tr>
-        <tr><td>Market share</td><td class="num">3.9%</td><td class="num">4.5%</td><td>Market file (Electricals basis)</td><td>Monthly</td><td>Strategy</td></tr>
+        <tr><td>Market share</td><td class="num">3.9%</td><td class="num">4.5%</td><td>Market file (Electricals basis)</td><td>Monthly</td><td>MI</td></tr>
         <tr><td>Distribution reach</td><td class="num">12%</td><td class="num">15%</td><td>ERP / retail audit</td><td>Quarterly</td><td>Sales / RTM</td></tr>
         <tr><td>Volume growth</td><td class="num">30%</td><td class="num">40%</td><td>ERP sales volume</td><td>Monthly</td><td>Sales</td></tr>
         <tr><td>Revenue</td><td class="num">136.39 Cr</td><td class="num">402.14 Cr</td><td>ERP GL 3010001+</td><td>Monthly</td><td>SBU head</td></tr>
@@ -204,7 +205,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
         <tr><td>Walton TVC / mass media</td><td>Counter with SOV and digital proof; protect search</td><td>Media</td><td>SOV, share of search</td><td>Next flight</td></tr>
         <tr><td>RFL dealer scheme</td><td>Dealer loyalty program; protect sell-through</td><td>Sales</td><td>Dealer loyalty</td><td>Next quarter</td></tr>
         <tr><td>MEP specifier push</td><td>Electrician/engineer program; specification proof</td><td>Marketing</td><td>Recommendation</td><td>Next quarter</td></tr>
-        <tr><td>New entrant / e-com</td><td>Monitor share of search; price index; respond selectively</td><td>Strategy</td><td>Share of search</td><td>Monthly</td></tr>
+        <tr><td>New entrant / e-com</td><td>Monitor share of search; price index; respond selectively</td><td>MI</td><td>Share of search</td><td>Monthly</td></tr>
       </table>
     </div>
 
@@ -319,15 +320,15 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
     <div class="card"><h2>Measurement cadence — how progress is tracked</h2>
       <table class="tbl"><tr><th>Cadence</th><th>What is measured</th><th>Source</th><th>Owner</th><th>Decision</th></tr>
         <tr><td>Weekly</td><td>Revenue, orders, spend, stock cover</td><td>ERP / GL</td><td>SBU + Finance</td><td>Tactical reallocation</td></tr>
-        <tr><td>Monthly</td><td>Share, volume, distribution, search</td><td>Market file / ERP / search</td><td>Strategy</td><td>Course correction</td></tr>
+        <tr><td>Monthly</td><td>Share, volume, distribution, search</td><td>Market file / ERP / search</td><td>BI / MI</td><td>Course correction</td></tr>
         <tr><td>Quarterly</td><td>SOV, NPS, preference, dealer loyalty, ROMI</td><td>Media / tracker / ERP</td><td>Marketing + Finance</td><td>Campaign/budget decision</td></tr>
-        <tr><td>Annual</td><td>Awareness, TOMA, PQ, trust, brand valuation</td><td>Tracker / valuation</td><td>Brand</td><td>Strategy reset</td></tr>
+        <tr><td>Annual</td><td>Awareness, TOMA, PQ, trust, brand valuation</td><td>Tracker / valuation</td><td>Brand</td><td>Annual plan reset</td></tr>
       </table>
     </div>
 
     <div class="card"><h2>FY27 90-day plan — Foundation</h2>
       <table class="tbl"><tr><th>Weeks</th><th>Work</th><th>Output</th><th>Owner</th><th>Measure</th></tr>
-        <tr><td>1–2</td><td>Fix share basis/TAM; lock baseline; reconcile ERP vs pack</td><td>Approved baseline</td><td>Strategy + Finance</td><td>Data coverage %</td></tr>
+        <tr><td>1–2</td><td>Fix share basis/TAM; lock baseline; reconcile ERP vs pack</td><td>Approved baseline</td><td>Brand Custodian + Finance</td><td>Data coverage %</td></tr>
         <tr><td>3–4</td><td>Design distribution, electrician, value-pack options</td><td>3 options with business case</td><td>Marketing + Sales</td><td>Options ready</td></tr>
         <tr><td>5–8</td><td>Run feasibility (Technical/Financial/Commercial)</td><td>Gate verdict</td><td>SBU head</td><td>Viable / hold</td></tr>
         <tr><td>9–12</td><td>Launch first actions; set tracker</td><td>Live actions + baseline wave</td><td>Marketing</td><td>KPI movement</td></tr>
@@ -336,7 +337,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 
     <div class="card"><h2>Risk register</h2>
       <table class="tbl"><tr><th>Risk</th><th>Impact</th><th>Mitigation</th><th>Owner</th></tr>
-        <tr><td>Share basis / TAM mismatch (D20)</td><td>Wrong targets and incentives</td><td>Fix basis before Reward or Punish</td><td>Strategy</td></tr>
+        <tr><td>Share basis / TAM mismatch (D20)</td><td>Wrong targets and incentives</td><td>Fix basis before Reward or Punish</td><td>Brand Custodian</td></tr>
         <tr><td>Distribution data gap</td><td>Can't measure the main lever</td><td>ERP outlet universe + retail audit</td><td>Sales Ops</td></tr>
         <tr><td>Survey validity</td><td>Noise drives decisions</td><td>n≥400 per cut; size waves per D11</td><td>Insights</td></tr>
         <tr><td>Inflation / weak demand</td><td>Volume and price pressure</td><td>Value &gt; Price; ROMI gate</td><td>SBU head</td></tr>
@@ -371,7 +372,102 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
   </div>
 
 
-      <!-- ================= FRAMEWORK ================= -->
+      <!-- ================= OPERATE ================= -->
+  <div class="tabpanel" id="panel-operate">
+    <div class="card" style="border-left:5px solid var(--teal)"><h2>Internal decision base — open the SBU dossier</h2><p class="note" style="margin-bottom:8px">The external lenses are not enough. The SBU's strengths, weaknesses, current scenario, capabilities, constraints, financials, scenarios and early warnings are the other half of the decision.</p><a class="btn" href="./sbu-decision-base.html" style="display:inline-block;text-decoration:none;background:var(--navy);color:#fff;border-color:var(--navy)">Open SBU Decision Base →</a></div>
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>This is a decision model — operated by the SBU’s own resources</h2>
+      <div class="lead">Every lens and stage ends in a decision with an owner, a date and a measure. All work is done by the SBU's own resources: <b>Brand Custodian, BI, MI</b>, Sales, Finance, Digital and Service, with the <b>SBU Head</b> accountable and the <b>MD</b> at the approval gate.</div>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi"><div class="k">Decision 1</div><div class="v">Where to play</div><div class="s">Market → Competition → Consumer · SBU Head decides · Brand Custodian + BI/MI evidence</div></div>
+        <div class="kpi"><div class="k">Decision 2</div><div class="v">What value</div><div class="s">Design · Brand Custodian owns · SBU Head approves · Value &gt; Price</div></div>
+        <div class="kpi"><div class="k">Decision 3</div><div class="v">Go / hold / scale</div><div class="s">Develop → Implement · SBU Head + Finance · Technical + Financial + Commercial</div></div>
+      </div>
+    </div>
+
+    <div class="card"><h2>Who does what — SBU-owned roles</h2>
+      <table class="tbl"><tr><th>Role</th><th>Owns</th><th>ALEL / ENOVAR holder</th><th>Decision right</th></tr>
+        <tr><td><b>Brand Custodian</b></td><td>Brand KPIs, diagnosis, brief, decision pack, competitor/consumer inputs</td><td>Gap — ALEL Brand Custodian</td><td>Recommends; owns the brand plan</td></tr>
+        <tr><td><b>SBU Head</b></td><td>P&amp;L, targets, gate decisions, resource allocation</td><td>Gap — ALEL SBU Head</td><td>Decides where to play and go/hold</td></tr>
+        <tr><td><b>BI</b></td><td>1P data: ERP revenue, volume, distribution, scorecard, baseline</td><td>Gap — ALEL BI</td><td>Certifies data and lineage</td></tr>
+        <tr><td><b>MI</b></td><td>3P data: market size, competitor share, SOV, consumer tracker</td><td>Gap — ALEL MI</td><td>Certifies market/competitor/consumer evidence</td></tr>
+        <tr><td><b>Sales / RTM</b></td><td>Distribution, dealer/retailer, trade schemes</td><td>Gap</td><td>Commits channel actions</td></tr>
+        <tr><td><b>Finance</b></td><td>Budget, ROMI, payback, feasibility financials</td><td>Gap</td><td>Pass/fail on Financial</td></tr>
+        <tr><td><b>Digital</b></td><td>Search, SOV, digital engagement</td><td>Gap</td><td>Executes digital actions</td></tr>
+        <tr><td><b>Service</b></td><td>NPS, CSAT, after-sales</td><td>Gap</td><td>Executes service actions</td></tr>
+        <tr><td><b>MD</b></td><td>Official scorecard, incentives, final approval</td><td>MD</td><td>Approves score/incentive changes (D28)</td></tr>
+      </table>
+    </div>
+
+    <div class="card"><h2>Decision rights</h2>
+      <table class="tbl"><tr><th>Decision</th><th>Owner</th><th>Consulted</th><th>Cadence</th><th>Evidence</th></tr>
+        <tr><td>Where to play (market / segment / ICP)</td><td>SBU Head</td><td>Brand Custodian, BI, MI</td><td>Annual + quarterly review</td><td>Market, competition, consumer diagnosis</td></tr>
+        <tr><td>Target setting (KPI / revenue / share)</td><td>SBU Head + MD</td><td>Brand Custodian, BI</td><td>Annual</td><td>Baseline + capacity</td></tr>
+        <tr><td>Campaign / activity plan</td><td>Brand Custodian</td><td>SBU Head, Sales</td><td>Quarterly</td><td>Brief + budget availability</td></tr>
+        <tr><td>Go / hold on an initiative</td><td>SBU Head</td><td>Finance, Brand Custodian</td><td>Per initiative</td><td>Technical + Financial + Commercial</td></tr>
+        <tr><td>Budget reallocation</td><td>SBU Head / Finance</td><td>Brand Custodian</td><td>Monthly</td><td>ROMI + spend</td></tr>
+        <tr><td>Official score / incentive change</td><td>MD</td><td>SBU Head, Brand Custodian</td><td>Annual</td><td>D28 frozen model</td></tr>
+        <tr><td>Data source / definition change</td><td>BI / MI</td><td>Brand Custodian</td><td>As needed</td><td>Lineage + D30</td></tr>
+      </table>
+    </div>
+
+    <div class="card"><h2>Operating rhythm</h2>
+      <table class="tbl"><tr><th>Cadence</th><th>Work</th><th>Owner</th><th>Output</th><th>Decision</th></tr>
+        <tr><td>Weekly</td><td>Revenue, orders, spend, stock, distribution exceptions</td><td>BI</td><td>Flash + exceptions</td><td>Tactical reallocation</td></tr>
+        <tr><td>Monthly</td><td>Market share, competitor activity, SOV, search</td><td>MI</td><td>Market/competition brief</td><td>Course correction</td></tr>
+        <tr><td>Quarterly</td><td>Consumer tracker, preference, NPS, dealer loyalty</td><td>Brand Custodian + MI</td><td>Consumer brief</td><td>Campaign/offer decision</td></tr>
+        <tr><td>Per initiative</td><td>Feasibility (Technical / Financial / Commercial)</td><td>SBU Head + Finance</td><td>Gate verdict</td><td>Go / hold</td></tr>
+        <tr><td>Annual</td><td>Baseline, targets, KPI model</td><td>SBU Head + MD</td><td>Approved plan</td><td>Target reset</td></tr>
+      </table>
+    </div>
+
+    <div class="card"><h2>How to operate this model — step by step</h2>
+      <table class="tbl"><tr><th>#</th><th>What you do</th><th>Where</th><th>Owner</th><th>Output</th></tr>
+        <tr><td>1</td><td>Open the Market tab; confirm data status and lineage</td><td>Market Overview</td><td>BI</td><td>Data-confidence note</td></tr>
+        <tr><td>2</td><td>Review competitors, share, SOV/ESOV, price position</td><td>Competitor Overview</td><td>MI</td><td>Competitive read</td></tr>
+        <tr><td>3</td><td>Review the 5 ICPs; confirm the priority ICP</td><td>Consumer Overview</td><td>Brand Custodian + MI</td><td>ICP focus</td></tr>
+        <tr><td>4</td><td>Open KPI Gates; pick the phase; identify the KPI gap</td><td>KPI Gates</td><td>Brand Custodian</td><td>Gap statement</td></tr>
+        <tr><td>5</td><td>Design 3 options (value, pricing, 7P, creative)</td><td>Analyze → Design</td><td>Brand Custodian</td><td>Option set</td></tr>
+        <tr><td>6</td><td>Run the feasibility gate on the chosen option</td><td>KPI Gates</td><td>SBU Head + Finance</td><td>Verdict</td></tr>
+        <tr><td>7</td><td>Decide go / hold; log decision, owner, date, measure</td><td>Decision log</td><td>SBU Head</td><td>Decision record</td></tr>
+        <tr><td>8</td><td>Implement the actions</td><td>Campaign / Sales</td><td>Marketing / Sales</td><td>Live actions</td></tr>
+        <tr><td>9</td><td>Measure at the set cadence; compare to gate</td><td>KPI Gates / Measurement</td><td>BI / MI</td><td>Progress report</td></tr>
+        <tr><td>10</td><td>Loop: scale, correct or stop</td><td>Analyze</td><td>SBU Head</td><td>Next decision</td></tr>
+      </table>
+    </div>
+
+    <div class="card"><h2>ALEL / ENOVAR — first 90 days</h2>
+      <table class="tbl"><tr><th>Weeks</th><th>Work</th><th>Owner</th><th>Output</th><th>Measure</th></tr>
+        <tr><td>1–2</td><td>Fix share basis and TAM (D20); reconcile ERP vs pack</td><td>Brand Custodian + BI</td><td>Approved baseline</td><td>Data coverage %</td></tr>
+        <tr><td>1–4</td><td>Baseline distribution, volume, dealer count</td><td>BI + Sales</td><td>Channel baseline</td><td>Outlets billed / universe</td></tr>
+        <tr><td>2–4</td><td>Refresh competitor and consumer evidence</td><td>MI</td><td>Market/consumer brief</td><td>Evidence coverage</td></tr>
+        <tr><td>3–4</td><td>Design 3 options for the FY27 gap</td><td>Brand Custodian</td><td>Options + business case</td><td>Options ready</td></tr>
+        <tr><td>5–8</td><td>Run feasibility gate on the chosen option</td><td>SBU Head + Finance</td><td>Gate verdict</td><td>Viable / hold</td></tr>
+        <tr><td>9–12</td><td>Launch first actions; field tracker baseline</td><td>Marketing + MI</td><td>Live actions + baseline</td><td>KPI movement</td></tr>
+      </table>
+    </div>
+
+    <div class="card"><h2>Decision log — the operating record</h2>
+      <table class="tbl"><tr><th>Date</th><th>Decision</th><th>Evidence</th><th>Owner</th><th>Measure</th><th>Status</th></tr>
+        <tr><td>Gap</td><td>Gap</td><td>Gap</td><td>Gap</td><td>Gap</td><td>Gap</td></tr>
+      </table>
+      <p class="note">Every decision from this model is logged here. No decision without an owner, a date and a measure (Reward or Punish rail).</p>
+    </div>
+
+    <div class="card"><h2>ALEL / ENOVAR operating facts</h2>
+      <table class="tbl"><tr><th>Item</th><th>Value</th><th>Status</th></tr>
+        <tr><td>ERP BU id</td><td>237</td><td><span class="badge b-a">Actual</span></td></tr>
+        <tr><td>FY25-26 revenue</td><td>136.39 Cr</td><td><span class="badge b-a">Actual</span></td></tr>
+        <tr><td>FY26-27 YTD revenue</td><td>111.38 Cr</td><td><span class="badge b-a">Actual</span></td></tr>
+        <tr><td>Marketing YTD</td><td>3.47 Cr (pack 6.81 — flag)</td><td><span class="badge b-r">Reconcile</span></td></tr>
+        <tr><td>Share</td><td>3.9% Electricals; whole-SBU 0.95%</td><td><span class="badge b-e">D20 open</span></td></tr>
+        <tr><td>TAM</td><td>14,386 Cr</td><td><span class="badge b-e">Estimate</span></td></tr>
+        <tr><td>ICPs</td><td>5 (Home Upgraders 60.1%, Electricians 20.2%, Gen-Z 2.8%)</td><td><span class="badge b-e">Estimate</span></td></tr>
+        <tr><td>Competitors</td><td>SSG 21.4%, Walton 11.9%, RFL 5.4%, MEP</td><td><span class="badge b-e">Estimate</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= FRAMEWORK ================= -->
   <div class="tabpanel" id="panel-framework">
     <div class="card"><h2>Analyze → Design → Develop → Implement</h2><div class="lead">The MD's work cycle. Every MMS feature maps to a lens, a stage or a rail (D32).</div>
       <div class="process">
@@ -385,7 +481,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 
     <div class="card"><h2>Stage detail — how we will do it</h2>
       <table class="tbl"><tr><th>Stage</th><th>Objective</th><th>Inputs</th><th>Methods</th><th>Activities</th><th>Outputs</th><th>Owner</th><th>Duration</th><th>Decision</th><th>Measure</th></tr>
-        <tr><td><b>Analyze</b></td><td>Diagnose market, competition, consumer</td><td>ERP revenue, market file, ICP, tracker</td><td>Market → Competition → Consumer; 4P as-is; CLV/CAC</td><td>Data pull, reconcile, baseline, ICP map</td><td>Diagnosis + gaps</td><td>Strategy</td><td>2–4 weeks</td><td>Where to play</td><td>Data coverage %</td></tr>
+        <tr><td><b>Analyze</b></td><td>Diagnose market, competition, consumer</td><td>ERP revenue, market file, ICP, tracker</td><td>Market → Competition → Consumer; 4P as-is; CLV/CAC</td><td>Data pull, reconcile, baseline, ICP map</td><td>Diagnosis + gaps</td><td>Brand Custodian</td><td>2–4 weeks</td><td>Where to play</td><td>Data coverage %</td></tr>
         <tr><td><b>Design</b></td><td>Create value options before price</td><td>Diagnosis, value proof, 7P</td><td>Value &gt; Price; Pricing; 7P; Creative</td><td>Option generation, clustering, value test</td><td>3 options + business case</td><td>Brand + SBU</td><td>2–3 weeks</td><td>Which option</td><td>Options scored</td></tr>
         <tr><td><b>Develop</b></td><td>Prove feasibility and plan</td><td>Options, costs, channel, demand</td><td>Technical/Financial/Commercial; demand vs sales; deductive</td><td>Feasibility, pilot design, demand plan</td><td>Gate verdict + plan</td><td>SBU head</td><td>2–3 weeks</td><td>Go / hold</td><td>Gate pass</td></tr>
         <tr><td><b>Implement</b></td><td>Deliver and measure</td><td>Approved plan, budget, owners</td><td>4P control; campaign; incentives</td><td>Launch, monitor, correct, report</td><td>KPI movement</td><td>Marketing</td><td>Ongoing</td><td>Scale / stop</td><td>KPI vs gate</td></tr>
@@ -394,19 +490,19 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 
     <div class="card"><h2>RACI — who does what</h2>
       <table class="tbl"><tr><th>Work</th><th>Responsible</th><th>Accountable</th><th>Consulted</th><th>Informed</th></tr>
-        <tr><td>Market diagnosis</td><td>Strategy</td><td>SBU head</td><td>Sales, Finance</td><td>Marketing</td></tr>
-        <tr><td>Competition</td><td>Strategy</td><td>SBU head</td><td>Marketing</td><td>Sales</td></tr>
-        <tr><td>Consumer / ICP</td><td>Brand</td><td>SBU head</td><td>Sales, Service</td><td>Strategy</td></tr>
+        <tr><td>Market diagnosis</td><td>Brand Custodian</td><td>SBU head</td><td>Sales, Finance</td><td>Marketing</td></tr>
+        <tr><td>Competition</td><td>Brand Custodian + MI</td><td>SBU head</td><td>Marketing</td><td>Sales</td></tr>
+        <tr><td>Consumer / ICP</td><td>Brand Custodian</td><td>SBU head</td><td>Sales, Service</td><td>BI / MI</td></tr>
         <tr><td>Feasibility</td><td>SBU head</td><td>MD</td><td>Finance, Ops</td><td>Marketing</td></tr>
         <tr><td>Execution</td><td>Marketing</td><td>SBU head</td><td>Sales</td><td>MD</td></tr>
-        <tr><td>Measurement</td><td>Strategy</td><td>SBU head</td><td>Finance</td><td>MD</td></tr>
+        <tr><td>Measurement</td><td>BI</td><td>SBU head</td><td>Finance</td><td>MD</td></tr>
       </table>
     </div>
 
     <div class="card"><h2>How progress is measured</h2>
       <table class="tbl"><tr><th>Type</th><th>Indicator</th><th>Cadence</th><th>Source</th><th>Owner</th></tr>
         <tr><td>Leading</td><td>Distribution, SOV, search, electrician activity</td><td>Monthly</td><td>ERP / media / search</td><td>Marketing</td></tr>
-        <tr><td>Lagging</td><td>Share, revenue, volume, NPS</td><td>Monthly–quarterly</td><td>ERP / market file / tracker</td><td>Strategy</td></tr>
+        <tr><td>Lagging</td><td>Share, revenue, volume, NPS</td><td>Monthly–quarterly</td><td>ERP / market file / tracker</td><td>BI / MI</td></tr>
         <tr><td>Gate</td><td>Technical / Financial / Commercial</td><td>Per initiative</td><td>Business case</td><td>SBU head</td></tr>
         <tr><td>Outcome</td><td>402.14 → 2,301.9 Cr; 3.9% → 8.7%</td><td>Annual</td><td>ERP + market file</td><td>MD</td></tr>
       </table>
