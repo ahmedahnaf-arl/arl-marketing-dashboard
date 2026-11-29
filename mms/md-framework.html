@@ -54,6 +54,17 @@ select{border:1px solid #2a4466;border-radius:8px;padding:7px 10px;font-size:12.
 label.fld{display:block;font-size:11px;color:var(--mut);font-weight:700;margin:8px 0 2px}
 label.fld select,label.fld input{width:100%}
 
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.proto{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.proto h4{font-size:12px;margin:0 0 8px;color:var(--navy);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.crow{display:grid;grid-template-columns:1fr;gap:2px;margin-bottom:8px}
+.crow span{font-size:11px;font-weight:700;color:var(--ink)}
+.crow span i{font-style:normal;color:var(--mut);font-weight:600}
+.crow select{width:100%;font-size:11px;padding:4px}
+.crow small{font-size:10px;color:var(--mut)}
+@media(max-width:800px){.three{grid-template-columns:1fr}}
+
 footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top:1px solid var(--line);margin-top:24px}
 @media print{.topbar,.portal-nav,.tabs,.btn,.gate select{display:none}.card{break-inside:avoid}.tabpanel{display:block!important}}
 </style>
@@ -460,41 +471,52 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
       <div class="chain"><div>Activity</div><span>→</span><div>Fits Market</div><span>→</span><div>Counters Competitor</div><span>→</span><div>Appeals to ICP</div><span>→</span><div>4P Lever</div><span>→</span><div>KPI Moves</div><span>→</span><div>BEI / BHI / BPI</div><span>→</span><div>Decision</div></div>
     </div>
 
-    <div class="card"><h2>Activity → 4P → ICP → KPI simulator</h2><div class="lead">Choose an activity and a 4P lever; set how well it fits the market, counters the competitor and appeals to the ICP. The model returns the KPI movement and the index it feeds.</div>
-      <div class="two">
-        <div>
-          <label class="fld">Activity
-            <select id="fAct" onchange="fPreset()">
-              <option value="distribution">Distribution expansion</option>
-              <option value="electrician">Electrician loyalty</option>
-              <option value="valuepack">Value pack + proof</option>
-              <option value="sov">SOV / differentiation</option>
-              <option value="premium">Premium line</option>
-            </select>
-          </label>
-          <label class="fld">4P lever
-            <select id="f4p" onchange="fRun()">
-              <option value="Product">Product</option>
-              <option value="Price">Price</option>
-              <option value="Place">Place</option>
-              <option value="Promotion">Promotion</option>
-            </select>
-          </label>
-          <div class="note">Market fit <b id="fMV">80</b><br><input id="fM" type="range" min="0" max="100" step="5" value="80" oninput="fRun()" style="width:100%"></div>
-          <div class="note">Competitor counter <b id="fCV">60</b><br><input id="fC" type="range" min="0" max="100" step="5" value="60" oninput="fRun()" style="width:100%"></div>
-          <div class="note">ICP appeal <b id="fIV">70</b><br><input id="fI" type="range" min="0" max="100" step="5" value="70" oninput="fRun()" style="width:100%"></div>
-        </div>
-        <div>
-          <div class="kpis" id="fIdx" style="grid-template-columns:1fr 1fr"></div>
-          <p class="note" id="fVerdict"></p>
-          <p class="note" id="fWhy"></p>
-        </div>
-      </div>
-      <table class="tbl" id="fTable"></table>
-      <p class="note">Model: strength = 0.35 × market fit + 0.30 × competitor counter + 0.35 × ICP appeal; each KPI Δ = strength/100 × 5 × KPI weight. <b>Estimate — not measured.</b></p>
-    </div>
+    <div class="card"><h2>Activity → 4P → ICP → KPI simulator</h2><div class="lead">Scores are <b>computed</b> from 12 evidence components — not set by hand. Each component has a weight, a source and a grade. Change an input; the score, index and KPI table recalculate.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+    <label class="fld">Activity<select id="fAct" onchange="fPreset()"><option value="distribution">Distribution expansion</option><option value="electrician">Electrician loyalty</option><option value="valuepack">Value pack + proof</option><option value="sov">SOV / differentiation</option><option value="premium">Premium line</option></select></label>
+    <label class="fld">4P lever<select id="f4p" onchange="fRun()"><option value="Product">Product</option><option value="Price">Price</option><option value="Place">Place</option><option value="Promotion">Promotion</option></select></label>
+  </div>
+  <div class="three">
+    <div class="proto"><h4>Market fit <b id="fMS">–</b><span class="badge b-e" id="fMG">Mixed</span></h4><div class="crow"><span>Segment growth <i>30%</i></span><select id="fm0" onchange="fRun()"><option value="25"><5%</option><option value="50">5–10%</option><option value="75">10–15%</option><option value="100">≥15%</option></select><small>Market model · E</small></div><div class="crow"><span>Coverage vs required <i>30%</i></span><select id="fm1" onchange="fRun()"><option value="30"><8%</option><option value="60">8–12%</option><option value="80">12–15%</option><option value="100">15%+</option></select><small>Distribution audit · A</small></div><div class="crow"><span>ICP revenue concentration <i>20%</i></span><select id="fm2" onchange="fRun()"><option value="50">30–50%</option><option value="75">50–70%</option><option value="100">≥70%</option></select><small>ERP segment · A</small></div><div class="crow"><span>Price-band fit <i>20%</i></span><select id="fm3" onchange="fRun()"><option value="50">±15</option><option value="75">±10</option><option value="100">±5</option></select><small>Price audit · A</small></div></div>
+    <div class="proto"><h4>Competitor counter <b id="fCS">–</b><span class="badge b-e" id="fCG">Estimate</span></h4><div class="crow"><span>Share-gap closure <i>30%</i></span><select id="fc0" onchange="fRun()"><option value="25"><10%</option><option value="50">10–30%</option><option value="75">30–50%</option><option value="100">≥50%</option></select><small>Market share · A</small></div><div class="crow"><span>SOV / ESOV gap closure <i>25%</i></span><select id="fc1" onchange="fRun()"><option value="25">none</option><option value="50">partial</option><option value="75">half</option><option value="100">full</option></select><small>Media/SOV · E</small></div><div class="crow"><span>Price position <i>25%</i></span><select id="fc2" onchange="fRun()"><option value="40">undercut</option><option value="60">match</option><option value="100">hold value</option></select><small>Price audit · A</small></div><div class="crow"><span>Dealer / influencer defence <i>20%</i></span><select id="fc3" onchange="fRun()"><option value="50">none</option><option value="75">+5–10</option><option value="100">+10</option></select><small>Dealer survey · G</small></div></div>
+    <div class="proto"><h4>ICP appeal <b id="fIS">–</b><span class="badge b-g" id="fIG">Gap</span></h4><div class="crow"><span>Need incidence <i>30%</i></span><select id="fi0" onchange="fRun()"><option value="25"><25%</option><option value="50">25–40%</option><option value="75">40–60%</option><option value="100">≥60%</option></select><small>Tracker n≥400 · G</small></div><div class="crow"><span>Importance–satisfaction gap <i>25%</i></span><select id="fi1" onchange="fRun()"><option value="50"><0.5</option><option value="75">0.5–1.0</option><option value="100">≥1.0</option></select><small>Tracker n≥400 · G</small></div><div class="crow"><span>Barrier removal <i>25%</i></span><select id="fi2" onchange="fRun()"><option value="50"><25%</option><option value="75">25–50%</option><option value="100">≥50%</option></select><small>Tracker n≥400 · G</small></div><div class="crow"><span>Influencer endorsement <i>20%</i></span><select id="fi3" onchange="fRun()"><option value="25"><15%</option><option value="50">15–30%</option><option value="75">30–50%</option><option value="100">≥50%</option></select><small>Electrician survey · G</small></div></div>
+  </div>
+  <div class="two" style="margin-top:12px">
+    <div><div class="kpis" id="fIdx" style="grid-template-columns:1fr 1fr"></div></div>
+    <div><p class="note" id="fVerdict"></p><p class="note" id="fWhy"></p></div>
+  </div>
+  <table class="tbl" id="fTable"></table>
+  <p class="note">Protocol: weighted index; 0 = none, 50 = parity, 100 = best possible. If any component is <b>Gap</b>, the score is an <b>Estimate</b> and cannot be used as Actual.</p>
+</div>
 
-    <div class="card"><h2>4P positioning — the missing link</h2><div class="lead">The 4P is how the activity reaches the customer. Each lever moves a different KPI; the positioning must be coherent across all four.</div>
+<div class="card"><h2>Measurement protocol — scores are outputs, not opinions</h2>
+  <ol style="font-size:12px;line-height:1.7;color:var(--ink);margin:6px 0 10px 18px">
+    <li><b>Define</b> the construct and its components before seeing data.</li>
+    <li><b>Fix weights and anchors</b> (0 none, 50 parity, 100 best possible).</li>
+    <li><b>Collect</b> each component with source, date and owner.</li>
+    <li><b>Normalise</b> each component to 0–100 using the anchors.</li>
+    <li><b>Compute</b> the weighted score — never hand-set it.</li>
+    <li><b>Grade and calibrate</b>: Actual / Estimate / Gap; compare predicted vs actual KPI movement and revise weights annually.</li>
+  </ol>
+  <details><summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--navy)">Full rubric (12 components)</summary>
+  <table class="tbl" style="margin-top:8px"><tr><th>Score</th><th>Component</th><th class="num">Weight</th><th>0 / 50 / 100 anchors</th><th>Source</th><th>Grade</th></tr>
+    <tr><td rowspan="4">Market fit</td><td>Segment growth</td><td class="num">30%</td><td>&lt;5% / 5–10% / ≥15%</td><td>Market model</td><td>E</td></tr>
+    <tr><td>Coverage vs required</td><td class="num">30%</td><td>&lt;8% / 8–12% / 15%+</td><td>Distribution audit</td><td>A</td></tr>
+    <tr><td>ICP revenue concentration</td><td class="num">20%</td><td>30–50% / 50–70% / ≥70%</td><td>ERP segment</td><td>A</td></tr>
+    <tr><td>Price-band fit</td><td class="num">20%</td><td>±15 / ±10 / ±5</td><td>Price audit</td><td>A</td></tr>
+    <tr><td rowspan="4">Competitor counter</td><td>Share-gap closure</td><td class="num">30%</td><td>&lt;10% / 10–30% / ≥50%</td><td>Market share</td><td>A</td></tr>
+    <tr><td>SOV / ESOV gap closure</td><td class="num">25%</td><td>none / partial / full</td><td>Media/SOV</td><td>E</td></tr>
+    <tr><td>Price position</td><td class="num">25%</td><td>undercut / match / hold value</td><td>Price audit</td><td>A</td></tr>
+    <tr><td>Dealer / influencer defence</td><td class="num">20%</td><td>none / +5–10 / +10</td><td>Dealer survey</td><td>G</td></tr>
+    <tr><td rowspan="4">ICP appeal</td><td>Need incidence</td><td class="num">30%</td><td>&lt;25% / 25–40% / ≥60%</td><td>Tracker n≥400</td><td>G</td></tr>
+    <tr><td>Importance–satisfaction gap</td><td class="num">25%</td><td>&lt;0.5 / 0.5–1.0 / ≥1.0</td><td>Tracker n≥400</td><td>G</td></tr>
+    <tr><td>Barrier removal</td><td class="num">25%</td><td>&lt;25% / 25–50% / ≥50%</td><td>Tracker n≥400</td><td>G</td></tr>
+    <tr><td>Influencer endorsement</td><td class="num">20%</td><td>&lt;15% / 15–30% / ≥50%</td><td>Electrician survey</td><td>G</td></tr>
+  </table></details>
+  <p class="note">Grade key: <b>A</b> = Actual (ERP/audit), <b>E</b> = Estimate (model/media), <b>G</b> = Gap (no data). A = green, E = amber, G = grey. Any G makes the dimension an Estimate.</p>
+</div>
+
+<div class="card"><h2>4P positioning — the missing link</h2><div class="lead">The 4P is how the activity reaches the customer. Each lever moves a different KPI; the positioning must be coherent across all four.</div>
       <table class="tbl"><tr><th>4P</th><th>ENOVAR positioning</th><th>Competitor pressure</th><th>ICP need</th><th>What to do</th><th>KPI moved</th></tr>
         <tr><td><b>Product</b></td><td>Accessible-premium; quality proof; warranty</td><td>SSG range, Walton appliances</td><td>Home Upgraders need quality + trust</td><td>Proof, warranty, range clarity</td><td>PQ, preference</td></tr>
         <tr><td><b>Price</b></td><td>Accessible-premium (index 100)</td><td>SSG 105, Walton 95, RFL 90</td><td>Value for money; not cheapest</td><td>Value &gt; price; no discount war</td><td>Preference, NPM</td></tr>
@@ -1051,33 +1073,50 @@ simRun(); distRun(); esovRun(); feasRun();
 
 <script>
 var F_ACT={
- distribution:{name:'Distribution expansion',p:'Place',m:80,c:60,i:70,k:[['msh','D4',0.6],['vol','D4',0.5],['dist','D4',1.0],['rev','D5',0.7]]},
- electrician:{name:'Electrician loyalty',p:'Promotion',m:70,c:50,i:90,k:[['cont','D1',1.0],['pref','D1',0.6],['nps','D2',0.4],['msh','D4',0.3]]},
- valuepack:{name:'Value pack + proof',p:'Product',m:75,c:65,i:85,k:[['pref','D1',0.7],['pq','D1',0.6],['nps','D2',0.5],['rev','D5',0.4]]},
- sov:{name:'SOV / differentiation',p:'Promotion',m:60,c:80,i:60,k:[['sov','D3',1.0],['sos','D3',0.6],['msh','D4',0.4],['pref','D1',0.3]]},
- premium:{name:'Premium line',p:'Price',m:55,c:60,i:65,k:[['pq','D1',0.6],['pref','D1',0.5],['npm','D5',0.8],['rev','D5',0.4]]}
+ distribution:{p:'Place',m:[50,80,100,75],c:[50,50,100,50],i:[75,75,75,75]},
+ electrician:{p:'Promotion',m:[50,80,100,75],c:[50,50,60,50],i:[100,75,75,75]},
+ valuepack:{p:'Product',m:[50,80,100,75],c:[75,50,60,50],i:[100,75,75,75]},
+ sov:{p:'Promotion',m:[50,60,100,75],c:[75,75,100,50],i:[75,75,75,75]},
+ premium:{p:'Price',m:[50,60,100,50],c:[50,50,60,50],i:[75,75,75,75]}
 };
 var F_NAME={msh:'Market share',vol:'Volume growth',dist:'Distribution',rev:'Revenue',cont:'Recommendation',pref:'Preference',nps:'NPS',pq:'Perceived quality',sov:'SOV',sos:'Share of search',npm:'Net profit margin'};
+var F_K={distribution:[['msh','D4',0.6],['vol','D4',0.5],['dist','D4',1.0],['rev','D5',0.7]],electrician:[['cont','D1',1.0],['pref','D1',0.6],['nps','D2',0.4],['msh','D4',0.3]],valuepack:[['pref','D1',0.7],['pq','D1',0.6],['nps','D2',0.5],['rev','D5',0.4]],sov:[['sov','D3',1.0],['sos','D3',0.6],['msh','D4',0.4],['pref','D1',0.3]],premium:[['pq','D1',0.6],['pref','D1',0.5],['npm','D5',0.8],['rev','D5',0.4]]};
+var F_G={fm0:'E',fm1:'A',fm2:'A',fm3:'A',fc0:'A',fc1:'E',fc2:'A',fc3:'G',fi0:'G',fi1:'G',fi2:'G',fi3:'G'};
+function fv(id){return +document.getElementById(id).value}
+function fset(el,label,cls){el.textContent=label;el.className='badge '+cls;}
+function fbadge(ids){var a=0,e=0,g=0;ids.forEach(function(k){var x=F_G[k];if(x==='A')a++;else if(x==='E')e++;else g++;});return {a:a,e:e,g:g};}
 function fPreset(){
  var a=document.getElementById('fAct').value,o=F_ACT[a];
  document.getElementById('f4p').value=o.p;
- document.getElementById('fM').value=o.m;document.getElementById('fC').value=o.c;document.getElementById('fI').value=o.i;
+ o.m.forEach(function(v,n){document.getElementById('fm'+n).value=v});
+ o.c.forEach(function(v,n){document.getElementById('fc'+n).value=v});
+ o.i.forEach(function(v,n){document.getElementById('fi'+n).value=v});
  fRun();
 }
 function fRun(){
- var a=document.getElementById('fAct').value,o=F_ACT[a];
- var m=+document.getElementById('fM').value,c=+document.getElementById('fC').value,i=+document.getElementById('fI').value;
- document.getElementById('fMV').textContent=m;document.getElementById('fCV').textContent=c;document.getElementById('fIV').textContent=i;
+ var a=document.getElementById('fAct').value;
+ var m=0.30*fv('fm0')+0.30*fv('fm1')+0.20*fv('fm2')+0.20*fv('fm3');
+ var c=0.30*fv('fc0')+0.25*fv('fc1')+0.25*fv('fc2')+0.20*fv('fc3');
+ var i=0.30*fv('fi0')+0.25*fv('fi1')+0.25*fv('fi2')+0.20*fv('fi3');
+ document.getElementById('fMS').textContent=m.toFixed(0);
+ document.getElementById('fCS').textContent=c.toFixed(0);
+ document.getElementById('fIS').textContent=i.toFixed(0);
+ var bm=fbadge(['fm0','fm1','fm2','fm3']),bc=fbadge(['fc0','fc1','fc2','fc3']),bi=fbadge(['fi0','fi1','fi2','fi3']);
+ fset(document.getElementById('fMG'),bm.g?'Estimate':(bm.e?'Mixed':'Actual'),bm.g?'b-e':(bm.e?'b-e':'b-a'));
+ fset(document.getElementById('fCG'),bc.g?'Estimate':(bc.e?'Mixed':'Actual'),bc.g?'b-e':(bc.e?'b-e':'b-a'));
+ fset(document.getElementById('fIG'),bi.g?'Gap':(bi.e?'Mixed':'Actual'),bi.g?'b-g':(bi.e?'b-e':'b-a'));
  var s=0.35*m+0.30*c+0.35*i;
  var d={},rows='';
- o.k.forEach(function(k){var delta=s/100*5*k[2];d[k[1]]=(d[k[1]]||0)+delta;rows+='<tr><td><b>'+F_NAME[k[0]]+'</b></td><td>'+k[1]+'</td><td class="dir">↑</td><td class="num">+'+delta.toFixed(2)+'</td><td><span class="badge b-e">Estimate</span></td><td>'+document.getElementById('f4p').value+' · fit '+m+' / counter '+c+' / ICP '+i+'</td></tr>';});
+ F_K[a].forEach(function(k){var delta=s/100*5*k[2];d[k[1]]=(d[k[1]]||0)+delta;rows+='<tr><td><b>'+F_NAME[k[0]]+'</b></td><td>'+k[1]+'</td><td class="dir">↑</td><td class="num">+'+delta.toFixed(2)+'</td><td><span class="badge b-e">Estimate</span></td><td>'+document.getElementById('f4p').value+' · fit '+m.toFixed(0)+' / counter '+c.toFixed(0)+' / ICP '+i.toFixed(0)+'</td></tr>';});
  document.getElementById('fTable').innerHTML='<tr><th>KPI</th><th>Dim</th><th>Direction</th><th class="num">Δ modelled</th><th>Evidence</th><th>Why</th></tr>'+rows;
  var bei=(d.D1||0),bhi=(d.D2||0)+(d.D3||0)+(d.D6||0),bpi=(d.D4||0)+(d.D5||0)+(d.D7||0);
  function card(l,v){return '<div class="kpi"><div class="k">'+l+'</div><div class="v">+'+v.toFixed(2)+'</div><div class="s">modelled points</div></div>';}
  document.getElementById('fIdx').innerHTML=card('BEI',bei)+card('BHI',bhi)+card('BPI',bpi)+card('Strength',s/20);
  var v=s>=70?'Move now':(s>=50?'Test / pilot':'Hold / redesign');
+ var all=bm.a+bc.a+bi.a, tot=12, grade=(bm.g+bc.g+bi.g)>0?'Estimate':((bm.e+bc.e+bi.e)>0?'Mixed':'Actual');
+ var conf=all>=10?'High':(all>=6?'Medium':'Low');
  document.getElementById('fVerdict').innerHTML='<b>Verdict: '+v+'</b> (strength '+s.toFixed(0)+'/100)';
- document.getElementById('fWhy').textContent='Activity "'+o.name+'" via '+document.getElementById('f4p').value+': fits market '+m+'%, counters competitor '+c+'%, appeals to ICP '+i+'%.';
+ document.getElementById('fWhy').innerHTML='Evidence: <b>'+all+'/12 Actual</b>, '+(12-all)+' Estimate/Gap → <b>'+grade+' ('+conf+' confidence)</b>. Market '+m.toFixed(0)+' · competitor '+c.toFixed(0)+' · ICP '+i.toFixed(0)+'.';
 }
 fPreset();
 </script>
