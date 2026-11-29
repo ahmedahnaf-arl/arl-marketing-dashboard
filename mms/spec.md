@@ -1,3 +1,5 @@
+> **D33:** the Brand-OS boundary described below is withdrawn as a governance constraint.
+
 # AKIJ Resource — Marketing Management System (MMS)
 ## MVP Specification & Data Model (v0.2 — mutually exclusive with the Brand OS)
 

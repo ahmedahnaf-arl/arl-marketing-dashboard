@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="data:,">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AKIJ MMS — Strategy &amp; Analytics (per SBU)</title>
@@ -35,17 +36,132 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 </head>
 <body>
 <div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">STRATEGY &amp; ANALYTICS</span><span class="spacer"></span><label for="sbu">SBU</label><select id="sbu" onchange="setSbu(this.value)"></select><button class="btn" onclick="window.print()">Print / PDF</button></div>
-<div class="portal-nav"><a href="./index.html">Hub</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
+<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-framework.html">MD Framework</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
 <div class="wrap">
-  <div class="banner"><h1>Strategy &amp; Analytics — per SBU</h1><div class="sub">Pick an SBU. See its snapshot, then work each lever (ethics, price/demand/volume, CLV/CAC, value, 7P, demand-vs-sales, analysts, data sources, statistical validity, 4P position, thinking modes, incentives).</div></div>
+  <div class="banner"><h1>Strategy &amp; Analytics — per SBU</h1><div class="sub">Pick an SBU. See its snapshot, then work each lever (ethics, price/demand/volume, CLV/CAC, value, 7P, demand-vs-sales, analysts, data sources, statistical validity, 4P position, thinking modes, incentives). The stage model below is the MD-derived foundation (FOUNDATION.md, D32).</div></div>
 
   <div id="own"></div>
 
   <div class="snap" id="snap"></div>
+<!-- AKIJ MMS · Stage Navigator (claude_stage_nav) · self-contained fragment · reads window.MMS_CTX -->
+<div id="mmsx-root" class="mmsx" aria-label="Stage navigator: MD keywords grouped by stage">
+<style>
+.mmsx{--mx-ink:#15202B;--mx-mut:#5A6B7C;--mx-line:#E2E8F0;--mx-bg:#F7F9FC;--mx-card:#fff;--mx-navy:#0B1B33;--mx-blue:#1F4E79;--mx-gold:#C9A227;
+--mx-ok:#1E7B4A;--mx-okbg:#E7F5EC;--mx-warn:#9A6400;--mx-warnbg:#FFF4DC;--mx-bad:#B42318;--mx-badbg:#FDECEA;--mx-gap:#6B7280;--mx-gapbg:#F1F3F5;
+font-family:'Inter','Segoe UI',system-ui,sans-serif;color:var(--mx-ink);font-size:13px;line-height:1.5;margin:18px 0}
+.mmsx *{box-sizing:border-box}
+.mmsx-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin-bottom:12px}
+.mmsx-title{font-size:17px;font-weight:800;color:var(--mx-navy);margin:0}
+.mmsx-sub{color:var(--mx-mut);font-size:12px;margin-top:2px}
+.mmsx-sel{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px}
+.mmsx-sel select{font:inherit;font-weight:600;padding:6px 10px;border:1px solid var(--mx-line);border-radius:8px;background:#fff;min-width:210px}
+.mmsx-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.mmsx-m{background:var(--mx-card);border:1px solid var(--mx-line);border-radius:10px;padding:9px 11px}
+.mmsx-m .k{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--mx-mut)}
+.mmsx-m .v{font-size:16px;font-weight:800;margin:2px 0}
+.mmsx-m .s{font-size:11px;color:var(--mx-mut)}
+.mmsx-tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.3px;padding:1px 6px;border-radius:10px;vertical-align:1px;margin-left:4px;text-transform:uppercase}
+.mmsx-tag.a{background:var(--mx-okbg);color:var(--mx-ok)}.mmsx-tag.e{background:var(--mx-warnbg);color:var(--mx-warn)}.mmsx-tag.g{background:var(--mx-gapbg);color:var(--mx-gap)}
+.mmsx-tag.bos{background:#E8EEF7;color:var(--mx-blue)}
+.mmsx-rails{background:var(--mx-navy);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.mmsx-rails h3{margin:0 0 8px;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--mx-gold)}
+.mmsx-rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.mmsx-rail{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 10px}
+.mmsx-rail b{display:block;font-size:12.5px}
+.mmsx-rail span{font-size:11.5px;color:#C7D6E8}
+.mmsx-rail input{width:70px;font:inherit;padding:2px 5px;border-radius:5px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff}
+.mmsx-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
+.mmsx-stage{background:var(--mx-card);border:1px solid var(--mx-line);border-top:3px solid var(--mx-blue);border-radius:12px;padding:11px 12px;position:relative}
+.mmsx-stage h3{margin:0;font-size:13px;font-weight:800;color:var(--mx-navy)}
+.mmsx-stage .n{font-size:10px;font-weight:800;color:var(--mx-gold);letter-spacing:.5px}
+.mmsx-stage .q{font-size:11.5px;color:var(--mx-mut);margin:2px 0 8px}
+.mmsx-stage:not(.mmsx-last)::after{content:'\2192';position:absolute;right:-12px;top:14px;color:var(--mx-gold);font-weight:800;font-size:14px}
+.mmsx-topics{display:flex;flex-direction:column;gap:5px}
+.mmsx-t{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;text-align:left;font:inherit;font-size:12.5px;font-weight:600;color:var(--mx-ink);background:var(--mx-bg);border:1px solid var(--mx-line);border-radius:7px;padding:6px 8px;cursor:pointer;text-decoration:none}
+.mmsx-t:hover{border-color:var(--mx-blue);background:#EEF3FA}
+.mmsx-t.on{border-color:var(--mx-gold);background:#FFF8E6;box-shadow:inset 3px 0 0 var(--mx-gold)}
+.mmsx-t small{font-size:10px;color:var(--mx-mut);font-weight:600;white-space:nowrap}
+.mmsx-loop{grid-column:1/-1;text-align:center;font-size:11.5px;color:var(--mx-mut);margin-top:2px}
+.mmsx-diag{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.mmsx-chip{font:inherit;font-size:11px;font-weight:700;border-radius:14px;padding:3px 9px;border:1px solid transparent;cursor:pointer}
+.mmsx-chip.done{background:var(--mx-okbg);color:var(--mx-ok);border-color:#BFE3CC}
+.mmsx-chip.prog{background:var(--mx-warnbg);color:var(--mx-warn);border-color:#F0D9A6}
+.mmsx-chip.gap{background:var(--mx-gapbg);color:var(--mx-gap);border-color:#DADDE1}
+.mmsx-chip.next{box-shadow:0 0 0 2px var(--mx-gold)}
+.mmsx-arrow{color:var(--mx-mut);font-weight:800;font-size:11px}
+.mmsx-note{font-size:11px;color:var(--mx-mut);margin-top:6px}
+.mmsx-gate{background:var(--mx-card);border:1px solid var(--mx-line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.mmsx-gate h3{margin:0 0 2px;font-size:14px;font-weight:800;color:var(--mx-navy)}
+.mmsx-scroll{overflow-x:auto;position:relative}.mmsx-scroll .mmsx-table{min-width:720px}
+.mmsx-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+.mmsx-table th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mx-mut);border-bottom:2px solid var(--mx-line);padding:6px 6px}
+.mmsx-table td{border-bottom:1px solid var(--mx-line);padding:5px 6px;vertical-align:middle}
+.mmsx-table input,.mmsx-table select{font:inherit;font-size:12px;width:100%;padding:4px 6px;border:1px solid var(--mx-line);border-radius:6px;background:#fff}
+.mmsx-table select.pass{background:var(--mx-okbg);color:var(--mx-ok);font-weight:700}
+.mmsx-table select.fail{background:var(--mx-badbg);color:var(--mx-bad);font-weight:700}
+.mmsx-v{font-weight:800;font-size:11.5px;padding:3px 8px;border-radius:12px;white-space:nowrap;display:inline-block}
+.mmsx-v.ok{background:var(--mx-okbg);color:var(--mx-ok)}.mmsx-v.hold{background:var(--mx-badbg);color:var(--mx-bad)}
+.mmsx-btn{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--mx-blue);color:var(--mx-blue);background:#fff;border-radius:7px;padding:5px 11px;cursor:pointer}
+.mmsx-btn:hover{background:#EEF3FA}
+.mmsx-x{font:inherit;border:none;background:none;color:var(--mx-mut);cursor:pointer;font-size:15px;line-height:1;padding:2px 6px}
+.mmsx-roll{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px;color:var(--mx-mut)}
+.mmsx-roll b{color:var(--mx-ink)}
+.mmsx-empty{color:var(--mx-mut);font-style:italic;padding:10px 6px}
+.mmsx :focus-visible{outline:2px solid var(--mx-gold);outline-offset:2px}
+.mmsx.hosted .mmsx-sel{display:none}
+.mmsx-line{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--mx-card);border:1px solid var(--mx-line);border-radius:10px;padding:8px 12px;font-size:12px;grid-column:1/-1}
+.mmsx-line span{white-space:nowrap}.mmsx-line b{font-weight:800}
+.mmsx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){.mmsx-flow{grid-template-columns:1fr 1fr}.mmsx-stage::after{display:none}}
+.mmsx-pn{display:none}
+@media (max-width:560px){.mmsx-flow{grid-template-columns:1fr}}
+@media print{
+.mmsx{margin:0;font-size:11px}.mmsx-sel select,.mmsx-btn,.mmsx-x,.mmsx-rail input{display:none}
+.mmsx-sel::after{content:attr(data-print);font-weight:800}
+.mmsx-rails{background:#fff;color:var(--mx-ink);border:1px solid #999}.mmsx-rail{border-color:#bbb}.mmsx-rail span{color:var(--mx-ink)}
+.mmsx-stage,.mmsx-gate,.mmsx-m,.mmsx-rail{break-inside:avoid}.mmsx-flow{grid-template-columns:repeat(4,1fr)}
+.mmsx-t{border:none;background:none;padding:1px 0}.mmsx-table input,.mmsx-table select{border:none;background:none;-webkit-appearance:none;appearance:none;padding:0}
+.mmsx-chip.next{box-shadow:none}.mmsx-pn{display:inline;font-weight:700}.mmsx ::placeholder{color:transparent}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+<div class="mmsx-head">
+  <div>
+    <h2 class="mmsx-title">Stage navigator</h2>
+    <div class="mmsx-sub">The MD's keywords, grouped by stage. They are inputs to the MMS, not a separate framework (<code>06_MD_BRAIN.md</code>).</div>
+  </div>
+  <label class="mmsx-sel" id="mmsx-sel-wrap">SBU
+    <select id="mmsx-sbu" aria-label="Select SBU"></select>
+  </label>
+</div>
+
+<div class="mmsx-strip" id="mmsx-strip" aria-live="polite"></div>
+
+<section class="mmsx-rails" aria-labelledby="mmsx-rails-h">
+  <h3 id="mmsx-rails-h">Rails · always on</h3>
+  <div class="mmsx-rgrid" id="mmsx-rails"></div>
+</section>
+
+<div class="mmsx-flow" id="mmsx-flow"></div>
+
+<section class="mmsx-gate" id="mmsx-gate" aria-labelledby="mmsx-gate-h">
+  <h3 id="mmsx-gate-h">Feasibility gate</h3>
+  <div class="mmsx-sub">Each initiative is checked before Develop. It is viable only when the Technical, Financial and Commercial checks all pass (<code>DECISIONS.md</code> D2). The Financial check uses the available budget data.</div>
+  <div class="mmsx-scroll" role="region" aria-label="Feasibility gate table" tabindex="0"><table class="mmsx-table">
+    <thead><tr><th style="width:26%">Initiative</th><th>Technical</th><th>Financial</th><th>Commercial</th><th>Verdict</th><th style="width:14%">Owner</th><th style="width:13%">Date</th><th><span class="mmsx-sr">Remove</span></th></tr></thead>
+    <tbody id="mmsx-gate-body"></tbody>
+  </table></div>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px">
+    <button type="button" class="mmsx-btn" id="mmsx-add">+ Add initiative</button>
+    <div class="mmsx-roll" id="mmsx-roll"></div>
+  </div>
+</section>
+</div>
+
   <div class="stabbar" id="tabs"></div>
   <div id="view"></div>
 </div>
 <footer>AKIJ Resource · MMS Strategy &amp; Analytics (per SBU) · revenue/share from strategy/ICP; other figures labelled or marked data gap.</footer>
+<script src="./mms-ctx.js"></script>
 <script>
 var SBU={
  cement:{n:'Akij Cement (ACCL)',rev27:2263,revBase:1750.59,rev31:4608,share:4.51,shareT:8.5,health:62,mat:'L1',comp:'Shah, Crown, Seven Rings, Bashundhara',price:'NSP 472.24/bag; retail 519',ytd:480.8,budget:22.87,tam:'~42,600 (implied)'},
@@ -66,9 +182,9 @@ var ORDER=['cement','ispot','readymix','essential','feed','enovar','benzol','tyr
 var CUR=localStorage.getItem('akij_mms_sbu')||'enovar';
 var TABS=[['ethics','Ethics'],['price','Price / Demand / Volume'],['clv','CLV'],['cac','CAC'],['value','Value > Price'],['pricing','Pricing Strategy'],['7p','7P'],['demand','Demand vs Sales'],['consumer','Consumer Analyst'],['market','Market Analyst'],['sources','Data Sources'],['lln','Law of Large Numbers'],['4p','4P Position'],['creative','Creative Thinking'],['analytical','Analytical Thinking'],['reward','Reward or Punish']];
 var curTab='ethics';
-function D(){return SBU[CUR]||SBU.enovar;}
+function D(){var m=window.MMS_CTX;if(m&&m.sbus&&m.sbus[CUR]){var o=m.sbus[CUR];if(o.n==null)o.n=o.name;return o;}return SBU[CUR]||SBU.enovar;}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-function fmt(v,u){return (v==null||v==='—')?'—':(v+(u||''));}
+function fmt(v,u){return (v==null||v==='—')?'—':((typeof v==='number')?(v+(u||'')):String(v));}
 function setSbu(v){CUR=v;try{localStorage.setItem('akij_mms_sbu',v);}catch(e){}render();}
 function go(t){curTab=t;render();}
 function h2(t){return '<div class="card"><h2>'+t+'</h2>';}
@@ -77,7 +193,7 @@ function render(){
   document.getElementById('sbu').innerHTML=ORDER.map(function(k){return '<option value="'+k+'"'+(k===CUR?' selected':'')+'>'+SBU[k].n+'</option>';}).join('');
   var d=D();
   document.getElementById('snap').innerHTML=
-    '<div class="kpi"><div class="k">'+(d.n)+'</div><div class="v">FY27 '+fmt(d.rev27,' Cr')+'</div><div class="s">FY31 '+fmt(d.rev31,' Cr')+'</div></div>'+
+    '<div class="kpi"><div class="k">'+(d.name||d.n)+'</div><div class="v">FY27 '+fmt(d.rev27,' Cr')+'</div><div class="s">FY31 '+fmt(d.rev31,' Cr')+'</div></div>'+
     '<div class="kpi"><div class="k">Market share</div><div class="v">'+fmt(d.share,'%')+'</div><div class="s">target '+fmt(d.shareT,'%')+'</div></div>'+
     '<div class="kpi"><div class="k">Brand health</div><div class="v">'+fmt(d.health)+'</div><div class="s">maturity '+(d.mat||'—')+'</div></div>'+
     '<div class="kpi"><div class="k">YTD</div><div class="v">'+fmt(d.ytd,' Cr')+'</div><div class="s">this fiscal</div></div>'+
@@ -99,7 +215,7 @@ function cPrice(){var d=D();return h2('Price · Demand · Volume control ('+d.n+
  '<div class="kpi"><div class="k">Revenue base</div><div class="v">'+fmt(d.revBase,' Cr')+'</div><div class="s">prior year</div></div>'+
  '<div class="kpi"><div class="k">FY27 target</div><div class="v">'+fmt(d.rev27,' Cr')+'</div><div class="s">strategy</div></div>'+
  '<div class="kpi"><div class="k">Price position</div><div class="v" style="font-size:14px">'+(d.price||'—')+'</div><div class="s">vs competitors</div></div></div>'+
- '<p><b>Boundary:</b> price setting, demand planning and production/volume are owned by the <b>Brand OS</b>. This module analyses the outcome (realised price = revenue ÷ volume, price premium vs category, demand vs sales).</p>'+close();}
+ '<p>This module analyses the outcome (realised price = revenue ÷ volume, price premium vs category, demand vs sales). Price, demand and volume data may be owned or read as the user directs (D33).</p>'+close();}
 function cClv(){var d=D();return h2('CLV — Customer Lifetime Value ('+d.n+')')+
  '<p><b>Formula:</b> CLV = (avg order value × frequency × gross margin %) × customer lifespan − CAC.</p>'+
  '<table class="tbl"><tr><th>Input</th><th>Source</th><th>Status</th></tr><tr><td>Order value, frequency, retention</td><td>CRM / delivery</td><td><span class="badge b-amber">Data gap</span></td></tr><tr><td>Gross margin</td><td>Finance GL</td><td><span class="badge b-green">Available</span></td></tr><tr><td>CAC</td><td>Marketing ÷ new customers</td><td><span class="badge b-amber">Partial</span></td></tr></table>'+
@@ -112,12 +228,12 @@ function cValue(){var d=D();return h2('Value &gt; Price ('+d.n+')')+
  '<table class="tbl"><tr><th>Value driver</th><th>'+d.n+'</th><th>KPI</th></tr><tr><td>Quality</td><td>perceived quality / proof</td><td>Relative perceived quality</td></tr><tr><td>Price-value</td><td>'+esc(d.price)+'</td><td>Price premium / perceived value</td></tr><tr><td>Availability</td><td>distribution</td><td>Numeric &amp; weighted distribution</td></tr></table>'+close();}
 function cPricing(){var d=D();return h2('Pricing Strategy ('+d.n+')')+
  '<table class="tbl"><tr><th>Strategy</th><th>When</th><th>Fit</th></tr><tr><td>Premium</td><td>Strong proof + preference</td><td><span class="badge b-green">Primary</span></td></tr><tr><td>Parity</td><td>Commoditised segments</td><td><span class="badge b-amber">Selective</span></td></tr><tr><td>Value/economy</td><td>Price-led buyers</td><td><span class="badge b-red">Avoid on masterbrand</span></td></tr></table>'+
- '<p>Price execution lives in the Brand OS; MMS tracks price premium and the competitor price index ('+esc(d.comp)+').</p>'+close();}
+ '<p>MMS tracks price premium and the competitor price index ('+esc(d.comp)+'). Price execution follows the user\'s scope (D33).</p>'+close();}
 function c7p(){var d=D();return h2('7P — extended marketing mix ('+d.n+')')+
  '<table class="tbl"><tr><th>P</th><th>Focus</th><th>KPI</th></tr><tr><td>Product</td><td>range, quality, innovation</td><td>Relative PQ, % new-product revenue</td></tr><tr><td>Price</td><td>'+esc(d.price)+'</td><td>Price premium</td></tr><tr><td>Place</td><td>distribution depth</td><td>Numeric/weighted distribution</td></tr><tr><td>Promotion</td><td>awareness, preference</td><td>SOV/SOM, campaign effectiveness</td></tr><tr><td>People</td><td>sales + technical service</td><td>Service quality</td></tr><tr><td>Process</td><td>order → delivery → after-sales</td><td>OTIF / resolution</td></tr><tr><td>Physical evidence</td><td>plant, packaging, outlets</td><td>Perceived quality, compliance</td></tr></table>'+close();}
 function cDemand(){var d=D();return h2('Demand Plan vs Sales Plan ('+d.n+')')+
  '<div class="snap" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><div class="k">Sales plan FY27</div><div class="v">'+fmt(d.rev27,' Cr')+'</div><div class="s">target</div></div><div class="kpi"><div class="k">YTD actual</div><div class="v">'+fmt(d.ytd,' Cr')+'</div><div class="s">this fiscal</div></div><div class="kpi"><div class="k">Remaining</div><div class="v">'+((typeof d.rev27==='number'&&typeof d.ytd==='number')?(d.rev27-d.ytd).toFixed(1):'—')+' Cr</div><div class="s">to deliver</div></div></div>'+
- '<p>Demand plan (movement) and sales plan (target) are owned by the Brand OS; this tracks plan vs actual and flags divergence. Live demand data pending DWH.</p>'+close();}
+ '<p>This tracks demand plan vs sales plan and flags divergence. Demand data may be owned or read as the user directs (D33). Live data pending DWH.</p>'+close();}
 function cConsumer(){var d=D();return h2('Consumer Analyst ('+d.n+')')+
  '<p>Owns consumer truth: awareness, consideration, preference, NPS, sentiment.</p>'+
  '<table class="tbl"><tr><th>Question</th><th>Data</th></tr><tr><td>Who buys &amp; why?</td><td>Tracker / surveys</td></tr><tr><td>Are we preferred?</td><td>Preference, relative PQ</td></tr><tr><td>Satisfied/advocating?</td><td>NPS, CSAT, sentiment</td></tr></table><p class="note">Feeds BEI/BHI and Measurement.</p>'+close();}
@@ -126,20 +242,20 @@ function cMarket(){var d=D();return h2('Market Analyst ('+d.n+')')+
  '<table class="tbl"><tr><th>Question</th><th>Data</th></tr><tr><td>Market size/growth</td><td>'+esc(d.tam||'1P/3P market file')+'</td></tr><tr><td>Our share</td><td>'+fmt(d.share,'%')+' → '+fmt(d.shareT,'%')+'</td></tr><tr><td>Competitors</td><td>'+esc(d.comp)+'</td></tr></table><p class="note">Feeds Competition Intelligence and Market tab.</p>'+close();}
 function cSources(){var d=D();return h2('Data Sources — 1P vs 3P ('+d.n+')')+
  '<table class="tbl"><tr><th>Data</th><th>Type</th><th>Source</th><th>Status</th></tr><tr><td>Revenue, volume, spend</td><td>1P</td><td>ERP/DWH</td><td><span class="badge b-amber">ERP live; DWH down</span></td></tr><tr><td>KPI actuals</td><td>1P</td><td>Tracker/CRM</td><td><span class="badge b-amber">Partial</span></td></tr><tr><td>Competitor activity</td><td>1P+3P</td><td>Custodian/web</td><td><span class="badge b-green">Input</span></td></tr><tr><td>Market size/shares</td><td>3P</td><td>Industry reports</td><td><span class="badge b-red">Gap</span></td></tr></table>'+close();}
-function cLLn(){return h2('Law of Large Numbers — statistical validity')+
+function cLLn(){return h2('Law of Large Numbers — statistical validity — '+D().n)+
  '<p>A score is valid only with enough sample. MoE (95%) = 1.96 × √(p(1−p)/n).</p>'+
  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label style="font-size:11px;color:var(--mut);font-weight:700">Sample size n</label><input id="ln-n" type="number" value="400" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:7px"></div><div><label style="font-size:11px;color:var(--mut);font-weight:700">p</label><input id="ln-p" type="number" step="0.01" value="0.5" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:7px"></div></div>'+
  '<p style="margin-top:8px"><button class="btn" onclick="calcLLN()">Calculate</button> <span id="ln-out" class="note"></span></p><p class="note">Recommend n ≥ 400 per SBU/segment (±4.9% at 95%). Mark KPIs official only above threshold.</p>'+close();}
 function c4p(){var d=D();return h2('4P Position — '+d.n+' vs competitors')+
  '<table class="tbl"><tr><th>P</th><th>'+d.n+'</th><th>Competitors</th><th>Action</th></tr><tr><td>Product</td><td>range/quality</td><td>'+esc(d.comp)+'</td><td>differentiate on quality/proof</td></tr><tr><td>Price</td><td>'+esc(d.price)+'</td><td>price pressure</td><td>value message, not discount</td></tr><tr><td>Place</td><td>distribution</td><td>wider reach</td><td>deepen coverage</td></tr><tr><td>Promotion</td><td>awareness/preference</td><td>SOV pressure</td><td>SOV/SOM → 1.3</td></tr></table>'+close();}
-function cCreative(){return h2('Creative Thinking (generative)')+
+function cCreative(){return h2('Creative Thinking (generative) — '+D().n)+
  '<p>Diverge → cluster → prototype → test.</p><table class="tbl"><tr><th>Stage</th><th>Practice</th><th>Output</th></tr><tr><td>Diverge</td><td>prompts: win without price? what makes a customer recommend?</td><td>10–20 ideas</td></tr><tr><td>Converge</td><td>score value/feasibility/fit</td><td>3 shortlist</td></tr><tr><td>Test</td><td>concept + compliance test</td><td>decision</td></tr></table>'+close();}
-function cAnalytical(){return h2('Analytical Thinking (deductive)')+
+function cAnalytical(){return h2('Analytical Thinking (deductive) — '+D().n)+
  '<p>Observation → hypothesis → evidence → decision → action.</p><table class="tbl"><tr><th>Observation</th><th>Hypothesis</th><th>Test</th><th>Decision</th></tr><tr><td>share/volume trend</td><td>preference vs price</td><td>tracker</td><td>value/BTL if confirmed</td></tr><tr><td>spend up, share flat</td><td>poor targeting/ROMI</td><td>ROMI by channel</td><td>gate spend on ROMI</td></tr></table><p class="note">Feeds CBDO Decision Engine.</p>'+close();}
-function cReward(){return h2('Reward or Punish — incentives &amp; SLA')+
+function cReward(){return h2('Reward or Punish — incentives &amp; SLA — '+D().n)+
  '<table class="tbl"><tr><th>Signal</th><th>Reward</th><th>Punish/flag</th></tr><tr><td>KPI ≥100%</td><td><span class="badge b-green">Bonus</span></td><td>—</td></tr><tr><td>90–99%</td><td><span class="badge b-amber">Partial</span></td><td>improvement plan</td></tr><tr><td>&lt;90% / declining</td><td>—</td><td><span class="badge b-red">Flag; CBDO review</span></td></tr><tr><td>Baselines on time</td><td>data credit</td><td>—</td></tr></table>'+close();}
 function calcLLN(){var n=parseFloat((document.getElementById('ln-n')||{}).value)||0;var p=parseFloat((document.getElementById('ln-p')||{}).value)||0.5;if(!n||n<=0){document.getElementById('ln-out').textContent='Enter n.';return;}var m=1.96*Math.sqrt(p*(1-p)/n)*100;document.getElementById('ln-out').textContent='±'+m.toFixed(1)+'% at 95% · n='+n+' · '+(n>=400?'meets n≥400':'below n≥400');}
-var OWNER_TAB={ethics:['Publish only evidenced claims','Brand Custodian','This week','Compliance 100%'],price:['Hold price, push value','SBU Head + Brand OS','Q3 FY27','Price premium'],clv:['Stand up CRM-based CLV','CRM Lead','Q3 FY27','CLV/CAC ratio'],cac:['Cut CAC 20%','Digital Lead','Q4 FY27','CAC'],value:['Shift message to value','Brand Custodian','Q3 FY27','Relative PQ'],pricing:['Premium where proof is strong','SBU Head','Q3 FY27','Price premium'],'7p':['Fix the weakest P','Brand Custodian','Q3 FY27','7P score'],demand:['Close the remaining revenue','Sales Head','Ongoing','Revenue'],consumer:['Run n≥400 tracker','Research','Q3 FY27','BEI/BHI'],market:['Publish share + SOV monthly','Market Analyst','Monthly','Share/SOV'],sources:['Close the 3P market-data gap','Analyst','Q3 FY27','Coverage'],lln:['Score only at n≥400','Research','Immediate','Validity'],'4p':['Attack on the weakest P','Brand Custodian','Q3 FY27','Share'],creative:['Ship 3 tested concepts','Creative Lead','Q4 FY27','Campaign'],analytical:['Gate spend on ROMI','CBDO','Monthly','ROMI'],reward:['Tie bonus to KPI','HR + CBDO','Q4 FY27','Attainment']};
+var OWNER_TAB={ethics:['Publish only evidenced claims','Brand Custodian','This week','Compliance 100%'],price:['Hold price, push value','SBU Head','Q3 FY27','Price premium'],clv:['Stand up CRM-based CLV','CRM Lead','Q3 FY27','CLV/CAC ratio'],cac:['Cut CAC 20%','Digital Lead','Q4 FY27','CAC'],value:['Shift message to value','Brand Custodian','Q3 FY27','Relative PQ'],pricing:['Premium where proof is strong','SBU Head','Q3 FY27','Price premium'],'7p':['Fix the weakest P','Brand Custodian','Q3 FY27','7P score'],demand:['Close the remaining revenue','Sales Head','Ongoing','Revenue'],consumer:['Run n≥400 tracker','Research','Q3 FY27','BEI/BHI'],market:['Publish share + SOV monthly','Market Analyst','Monthly','Share/SOV'],sources:['Close the 3P market-data gap','Analyst','Q3 FY27','Coverage'],lln:['Score only at n≥400','Research','Immediate','Validity'],'4p':['Attack on the weakest P','Brand Custodian','Q3 FY27','Share'],creative:['Ship 3 tested concepts','Creative Lead','Q4 FY27','Campaign'],analytical:['Gate spend on ROMI','CBDO','Monthly','ROMI'],reward:['Tie bonus to KPI','HR + CBDO','Q4 FY27','Attainment']};
 function tabName(t){for(var i=0;i<TABS.length;i++)if(TABS[i][0]===t)return TABS[i][1];return t;}
 function ownHTML(){var d=D();var revGap=(typeof d.rev27==='number'&&typeof d.ytd==='number')?(d.rev27-d.ytd):null;var shareGap=(typeof d.share==='number'&&typeof d.shareT==='number')?(d.shareT-d.share):null;var owner=localStorage.getItem('akij_mms_owner')||'';
  function g(k,v,s){return '<div class="kpi"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';}
@@ -163,5 +279,201 @@ function setOwner(v){try{localStorage.setItem('akij_mms_owner',v);}catch(e){}}
 function commit(n,v){try{localStorage.setItem('akij_mms_c'+n+'_'+CUR,v?'1':'0');}catch(e){}}
 render();
 </script>
+<script>
+(function(){
+  'use strict';
+  var root=document.getElementById('mmsx-root'); if(!root) return;
+  var KEY_SBU='akij_mms_sbu', KEY_GATE='claude_mmsx_gate_', KEY_DIAG='claude_mmsx_diag_';
+
+  /* ---------- data (contract: window.MMS_CTX). Fallback: adapt the host page's SBU object (field n -> name). Nothing invented. ---------- */
+  function ctx(){
+    var c=window.MMS_CTX;
+    if(c&&c.sbus) return c;
+    if(window.SBU&&typeof window.SBU==='object'){
+      var s={},k; for(k in window.SBU){ if(Object.prototype.hasOwnProperty.call(window.SBU,k)){ var o=window.SBU[k],m={},f; for(f in o) m[f]=o[f]; if(m.name==null&&m.n!=null) m.name=m.n; s[k]=m; } }
+      return (window.MMS_CTX={cur:(window.CUR||Object.keys(s)[0]),sbus:s});
+    }
+    return {cur:null,sbus:{}};
+  }
+  function keys(){ return Object.keys(ctx().sbus); }
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
+  function curKey(){
+    var ks=keys(), c=ctx(), s=store(KEY_SBU);
+    if(s&&ks.indexOf(s)>=0) return s;
+    if(c.cur&&ks.indexOf(c.cur)>=0) return c.cur;
+    return ks[0]||null;
+  }
+
+  /* ---------- status labels: Actual only where 07_DATA_STATUS.md says so; other present values = Estimate (DECISIONS D10); missing = Gap ---------- */
+  var NOTE={enovar:{share:'Electricals only; whole-SBU basis differs (ICP v1.1)'}};
+  var ACTUAL={enovar:{ytd:'ERP GL 3010001+ BU 237 (07 §2)',share:'Market file Sep–Oct’26, Electricals only (07 §2)'}};
+  function has(v){ return !(v===null||v===undefined||v===''||v==='—'||(typeof v==='string'&&/^\s*(data\s*gap|gap)\s*$/i.test(v))); }
+  function status(sbu,f,v){
+    if(!has(v)) return {c:'g',t:'Gap',why:'Not in pack'};
+    if(ACTUAL[sbu]&&ACTUAL[sbu][f]) return {c:'a',t:'Actual',why:ACTUAL[sbu][f]};
+    return {c:'e',t:'Estimate',why:'No status/source in 04_SBU_SNAPSHOT.csv → Estimate (DECISIONS D10)'};
+  }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function num(v){ return typeof v==='number'&&isFinite(v); }
+  function fmt(v,u){ if(!has(v)) return '—'; if(num(v)) return v.toLocaleString('en-US',{maximumFractionDigits:2})+(u||''); return esc(v)+(u&&/^[\d.,~\s]+$/.test(String(v))?u:''); }
+  function tag(st){ return '<span class="mmsx-tag '+st.c+'" title="'+esc(st.why)+'">'+st.t+'</span>'; }
+
+  /* ---------- SBU strip ---------- */
+  function strip(k,d){
+    function cell(label,f,u,sub){ var st=status(k,f,d[f]); return '<div class="mmsx-m"><div class="k">'+label+tag(st)+'</div><div class="v">'+fmt(d[f],u)+'</div><div class="s">'+(sub||'')+'</div></div>'; }
+    var shareSub=(NOTE[k]&&NOTE[k].share?'<b>'+esc(NOTE[k].share)+'</b><br>':'')+'target '+fmt(d.shareT,'%')+(has(d.shareT)?tag(status(k,'shareT',d.shareT)):'')+(num(d.share)&&num(d.shareT)?' · gap '+(d.shareT-d.share).toFixed(2)+' pts':'');
+    var revSub='base '+fmt(d.revBase,' Cr')+' · FY31 '+fmt(d.rev31,' Cr');
+    return cell('Revenue FY27 (plan)','rev27',' Cr',revSub)
+      +cell('Market share','share','%',shareSub)
+      +cell('Brand health','health','','maturity '+(has(d.mat)?esc(d.mat):'Gap'))
+      +cell('Revenue YTD','ytd',' Cr','read from ERP / commercial data')
+      +cell('Mkt budget FY27','budget',' Cr','<span class="mmsx-tag bos">Budget data (read-only)</span>')
+      +cell('TAM','tam','',has(d.tam)?'BDT Cr \u00b7 share basis not stated':'')
+      +'<div class="mmsx-m" style="grid-column:span 2"><div class="k">Competitors'+tag(status(k,'comp',d.comp))+' · Price position<span class="mmsx-tag bos">Commercial data</span></div><div class="s" style="font-size:12px;color:var(--mx-ink);margin-top:3px">'+(has(d.comp)?esc(d.comp):'Gap')+'<br><span style="color:var(--mx-mut)">'+(has(d.price)?esc(d.price):'Gap')+'</span></div></div>';
+  }
+
+  /* ---------- rails ---------- */
+  function rails(k,d){
+    return [
+      ['Ethics','Every campaign passes the compliance step before approval (Campaign Lifecycle).'],
+      ['1P / 3P data','1P: ERP revenue / YTD'+(has(d.ytd)?'':' (Gap)')+'. 3P: market file share / TAM'+(has(d.share)||has(d.tam)?'':' (Gap)')+'. Cite the source of every figure.'],
+      ['Law of Large Numbers','A survey score is official at n ≥ 400. n = <input type="number" min="1" step="1" value="400" id="mmsx-n" aria-label="Sample size n"><span class="mmsx-pn" id="mmsx-pn">400</span> → MoE <b id="mmsx-moe" aria-live="polite">±4.9</b> pts (p = 0.5, 95%).'],
+      ['Reward or Punish','Incentive / SLA consequence on commitments, not a metric (DECISIONS D5). Only Actual figures count.']
+    ].map(function(r){ return '<div class="mmsx-rail"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'; }).join('');
+  }
+  function moe(){ var i=document.getElementById('mmsx-n'),o=document.getElementById('mmsx-moe'); if(!i||!o) return; var n=Math.max(1,parseInt(i.value,10)||0); var pn=document.getElementById('mmsx-pn'); if(pn) pn.textContent=n; var m=196*Math.sqrt(0.25/n); o.textContent='±'+m.toFixed(1)+(n<400?' (not official)':''); o.title=n<400?'Below n = 400: not official':'Meets n ≥ 400'; o.style.color=n<400?'#FFB4A8':''; }
+
+  /* ---------- diagnosis order (auto from data, click to override; saved per SBU under claude_*) ---------- */
+  var DIAG=[['market','Market'],['competition','Competition'],['consumer','Consumer']];
+  function autoDiag(d){
+    return {
+      market: has(d.share)?{s:'prog',why:has(d.tam)?'Share and TAM present; share basis (value/volume, scope) not defined':'Share present; TAM is Gap'}:{s:'gap',why:'No market share in pack'},
+      competition: has(d.comp)?{s:'prog',why:'Competitor names listed; competitor shares not in contract data'}:{s:'gap',why:'No competitors listed'},
+      consumer: {s:'gap',why:'No measured perception baseline; tracker n ≥ 400 needed (07 §4)'}
+    };
+  }
+  var LBL={done:'Done',prog:'In progress',gap:'Gap'}, CYCLE=['auto','done','prog','gap'];
+  function diagState(k,d){
+    var a=autoDiag(d), o={}; try{ o=JSON.parse(store(KEY_DIAG+k)||'{}')||{}; }catch(e){ o={}; }
+    var r={}; DIAG.forEach(function(x){ var id=x[0]; r[id]=o[id]&&LBL[o[id]]?{s:o[id],why:'Set manually (click to change)',man:1}:a[id]; }); return r;
+  }
+  function diagHTML(k,d){
+    var st=diagState(k,d), next=null;
+    DIAG.forEach(function(x){ if(!next&&st[x[0]].s!=='done') next=x[0]; });
+    return '<div class="mmsx-diag" role="group" aria-label="Diagnosis order">'+DIAG.map(function(x,i){
+      var s=st[x[0]]; return (i?'<span class="mmsx-arrow" aria-hidden="true">→</span>':'')+
+      '<button type="button" class="mmsx-chip '+s.s+(next===x[0]?' next':'')+'" data-diag="'+x[0]+'" title="'+esc(s.why)+'" aria-label="'+(i+1)+'. '+x[1]+': '+LBL[s.s]+(s.man?' (manual)':' (auto)')+'">'+(i+1)+' '+x[1]+' · '+LBL[s.s]+(s.man?' ✎':'')+'</button>';
+    }).join('')+'</div>';
+  }
+  function cycleDiag(k,id){
+    var o={}; try{ o=JSON.parse(store(KEY_DIAG+k)||'{}')||{}; }catch(e){}
+    var cur=o[id]||'auto', nx=CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];
+    if(nx==='auto') delete o[id]; else o[id]=nx; store(KEY_DIAG+k,JSON.stringify(o)); render();
+  }
+
+  /* ---------- stages + 16 topics. tab = host tab key in strategy-analytics.html; href = other portal page; anchor = inside this component ---------- */
+  var BOS='MMS analysis';
+  var STAGES=[
+    {id:'analyze',n:'1',t:'Analyze (Diagnosis)',q:'Market → Competition → Consumer',diag:1,topics:[
+      ['Market Analyst',{tab:'market'}],['Competition',{href:'competition.html'}],['Consumer Analyst',{tab:'consumer'}],
+      ['Price / Demand / Volume',{tab:'price',b:BOS}],['4P Position (as-is)',{tab:'4p'}],['CLV',{tab:'clv'}],['CAC',{tab:'cac'}]]},
+    {id:'design',n:'2',t:'Design',q:'Options, valued before priced',topics:[
+      ['Value > Price',{tab:'value'}],['Pricing Strategy',{tab:'pricing',b:'Pricing input'}],['7P',{tab:'7p'}],['Creative (generative)',{tab:'creative'}]]},
+    {id:'develop',n:'3',t:'Develop',q:'Gate, then plan',topics:[
+      ['Feasibility Gate',{anchor:'mmsx-gate'}],['Demand Plan vs Sales Plan',{tab:'demand',b:'Variance only'}],['Analytical (deductive)',{tab:'analytical'}]]},
+    {id:'implement',n:'4',t:'Implement (Delivery)',q:'Act, measure, back to Analyze',topics:[
+      ['4P Position Control',{href:'4p-evolution.html',b:'Diagnose + recommend'}],['Campaign / Measurement',{href:'campaign-lifecycle.html'}],['Incentives',{tab:'reward'}]]}
+  ];
+  var RAIL_TOPICS=[['Ethics',{tab:'ethics'}],['Data Sources (1P/3P)',{tab:'sources'}],['Law of Large Numbers',{tab:'lln'}],['Reward or Punish',{tab:'reward'}]];
+  function topicBtn(t){
+    var m=t[1], small=m.b?'<small>'+esc(m.b)+'</small>':(m.href?'<small>page ↗</small>':'');
+    if(m.href) return '<a class="mmsx-t" href="'+esc(m.href)+'">'+esc(t[0])+small+'</a>';
+    var on=!!(m.tab&&m.tab===window.curTab);
+    return '<button type="button" class="mmsx-t'+(on?' on':'')+'"'+(on?' aria-current="true"':'')+' data-tab="'+esc(m.tab||'')+'" data-anchor="'+esc(m.anchor||'')+'">'+esc(t[0])+small+'</button>';
+  }
+  function flow(k,d){
+    return STAGES.map(function(s){
+      return '<section class="mmsx-stage'+(s.id==='implement'?' mmsx-last':'')+'" aria-labelledby="mmsx-st-'+s.id+'"><div class="n">STAGE '+s.n+'</div><h3 id="mmsx-st-'+s.id+'">'+s.t+'</h3><div class="q">'+s.q+'</div>'+
+        (s.diag?diagHTML(k,d):'')+'<div class="mmsx-topics">'+s.topics.map(topicBtn).join('')+'</div></section>';
+    }).join('')+'<div class="mmsx-loop">Implement feeds the next Analyze cycle. Rails topics: '+RAIL_TOPICS.map(function(t){return topicBtn(t).replace('class="mmsx-t"','class="mmsx-t" style="display:inline-flex;width:auto;margin:2px"');}).join(' ')+'</div>';
+  }
+  function openTopic(tab,anchor){
+    if(anchor){ var a=document.getElementById(anchor); if(a){ a.scrollIntoView({behavior:'smooth',block:'start'}); var f=a.querySelector('input,select,button'); if(f) f.focus({preventScroll:true}); } return; }
+    if(tab&&typeof window.go==='function'){ try{ window.go(tab); var v=document.getElementById('view'); if(v) v.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+  }
+
+  /* ---------- feasibility gate (per SBU, saved under claude_*) ---------- */
+  function gateRows(k){ try{ var r=JSON.parse(store(KEY_GATE+k)||'[]'); return Array.isArray(r)?r:[]; }catch(e){ return []; } }
+  function saveGate(k,r){ store(KEY_GATE+k,JSON.stringify(r)); }
+  function verdict(r){ return (r.t==='pass'&&r.f==='pass'&&r.c==='pass')?{c:'ok',t:'Techno-commercially viable'}:{c:'hold',t:'Hold/Rework'}; }
+  function chk(i,f,v){ return '<select data-i="'+i+'" data-f="'+f+'" class="'+(v||'')+'" aria-label="'+({t:'Technical',f:'Financial',c:'Commercial'}[f])+' check, row '+(i+1)+'"><option value=""'+(v?'':' selected')+'>—</option><option value="pass"'+(v==='pass'?' selected':'')+'>Pass</option><option value="fail"'+(v==='fail'?' selected':'')+'>Fail</option></select>'; }
+  function gate(k){
+    var rows=gateRows(k), body=document.getElementById('mmsx-gate-body'), roll=document.getElementById('mmsx-roll');
+    if(!rows.length){ body.innerHTML='<tr><td colspan="8" class="mmsx-empty">No initiatives yet for this SBU. Add one to run the gate.</td></tr>'; }
+    else body.innerHTML=rows.map(function(r,i){ var v=verdict(r);
+      return '<tr><td><input data-i="'+i+'" data-f="n" value="'+esc(r.n)+'" placeholder="Initiative" aria-label="Initiative, row '+(i+1)+'"></td><td>'+chk(i,'t',r.t)+'</td><td>'+chk(i,'f',r.f)+'</td><td>'+chk(i,'c',r.c)+'</td><td><span class="mmsx-v '+v.c+'">'+v.t+'</span></td>'+
+      '<td><input data-i="'+i+'" data-f="o" value="'+esc(r.o)+'" placeholder="Owner" aria-label="Owner, row '+(i+1)+'"></td><td><input type="date" data-i="'+i+'" data-f="d" value="'+esc(r.d)+'" aria-label="Date, row '+(i+1)+'"></td>'+
+      '<td><button type="button" class="mmsx-x" data-del="'+i+'" aria-label="Remove row '+(i+1)+'">×</button></td></tr>'; }).join('');
+    var ok=rows.filter(function(r){return verdict(r).c==='ok';}).length;
+    roll.innerHTML='SBU roll-up: <b>'+rows.length+'</b> initiatives · <b style="color:var(--mx-ok)">'+ok+'</b> viable · <b style="color:var(--mx-bad)">'+(rows.length-ok)+'</b> hold/rework';
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var ks=keys(), sel=document.getElementById('mmsx-sbu'), k=curKey();
+    if(!ks.length||!k){ document.getElementById('mmsx-strip').innerHTML='<div class="mmsx-empty">No SBU data: window.MMS_CTX is missing (Gap).</div>'; document.getElementById('mmsx-flow').innerHTML=''; document.getElementById('mmsx-rails').innerHTML=''; document.getElementById('mmsx-gate-body').innerHTML=''; return; }
+    var S=ctx().sbus, d=S[k]||{};
+    sel.innerHTML=ks.map(function(x){ return '<option value="'+esc(x)+'"'+(x===k?' selected':'')+'>'+esc(S[x].name||x)+'</option>'; }).join('');
+    document.getElementById('mmsx-sel-wrap').setAttribute('data-print',d.name||k);
+    root.classList.toggle('hosted',HOSTED);
+    document.getElementById('mmsx-strip').innerHTML=HOSTED?stripLine(k,d):strip(k,d);
+    document.getElementById('mmsx-rails').innerHTML=rails(k,d); moe();
+    document.getElementById('mmsx-flow').innerHTML=flow(k,d);
+    gate(k);
+  }
+  function setSbu(k,fromHost){
+    if(keys().indexOf(k)<0) return; store(KEY_SBU,k); ctx().cur=k;
+    if(!fromHost&&typeof hostSet==='function'){ try{ hostSet(k); }catch(e){} }
+    render();
+  }
+
+  /* ---------- events (delegated) ---------- */
+  root.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.id==='mmsx-sbu'){ setSbu(t.value); return; }
+    if(t.hasAttribute('data-i')){ var k=curKey(), r=gateRows(k), i=+t.getAttribute('data-i'), f=t.getAttribute('data-f'); if(!r[i]) return; r[i][f]=t.value; saveGate(k,r); if(f==='t'||f==='f'||f==='c') gate(k); }
+  });
+  root.addEventListener('input',function(e){ var t=e.target; if(t.id==='mmsx-n') moe(); else if(t.hasAttribute('data-i')&&t.tagName==='INPUT'){ var k=curKey(),r=gateRows(k),i=+t.getAttribute('data-i'); if(r[i]){ r[i][t.getAttribute('data-f')]=t.value; saveGate(k,r);} } });
+  root.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('button'):null; if(!t||!root.contains(t)) return;
+    if(t.id==='mmsx-add'){ var k=curKey(), r=gateRows(k); r.push({n:'',t:'',f:'',c:'',o:'',d:''}); saveGate(k,r); gate(k); var ins=document.querySelectorAll('#mmsx-gate-body input[data-f="n"]'); if(ins.length) ins[ins.length-1].focus(); return; }
+    if(t.hasAttribute('data-del')){ var k2=curKey(), r2=gateRows(k2); r2.splice(+t.getAttribute('data-del'),1); saveGate(k2,r2); gate(k2); return; }
+    if(t.hasAttribute('data-diag')){ cycleDiag(curKey(),t.getAttribute('data-diag')); return; }
+    if(t.classList.contains('mmsx-t')) openTopic(t.getAttribute('data-tab'),t.getAttribute('data-anchor'));
+  });
+
+  /* ---------- sync with host page selector (strategy-analytics.html setSbu) ---------- */
+  var HOSTED=!!(document.getElementById('snap')&&document.getElementById('sbu'));
+  function stripLine(k,d){
+    function it(l,f,u){ return '<span>'+l+' <b>'+fmt(d[f],u)+'</b>'+tag(status(k,f,d[f]))+'</span>'; }
+    return '<div class="mmsx-line" aria-label="Data status of the snapshot figures">'+it('Revenue FY27','rev27',' Cr')+it('Share','share','%')+(NOTE[k]&&NOTE[k].share?'<span>('+esc(NOTE[k].share)+')</span>':'')+it('Share target','shareT','%')+it('Health','health','')+it('YTD','ytd',' Cr')+it('Budget','budget',' Cr')+it('TAM','tam','')+'<span>Competitors <b>'+(has(d.comp)?esc(d.comp):'Gap')+'</b></span><span>Price <b>'+(has(d.price)?esc(d.price):'Gap')+'</b><span class="mmsx-tag bos">Commercial data</span></span></div>';
+  }
+  var hostSet=null;
+  if(typeof window.setSbu==='function'&&!window.setSbu.__mmsx){
+    hostSet=window.setSbu;
+    var wrapped=function(v){ var r=hostSet.apply(this,arguments); try{ setSbu(v,true); }catch(e){} return r; };
+    wrapped.__mmsx=1; window.setSbu=wrapped;
+  }
+  if(typeof window.go==='function'&&!window.go.__mmsx){
+    var hostGo=window.go;
+    var gw=function(t){ var r=hostGo.apply(this,arguments); try{ var k=curKey(); document.getElementById('mmsx-flow').innerHTML=flow(k,ctx().sbus[k]||{}); }catch(e){} return r; };
+    gw.__mmsx=1; window.go=gw;
+  }
+  window.addEventListener('storage',function(e){ if(e.key===KEY_SBU&&e.newValue) render(); });
+
+  render();
+})();
+</script>
+
 </body>
 </html>

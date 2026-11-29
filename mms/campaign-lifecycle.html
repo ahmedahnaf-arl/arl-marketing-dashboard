@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="data:,">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AKIJ MMS — Campaign Lifecycle (Prototype)</title>
@@ -61,7 +62,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 <style>.portal-nav{display:flex;gap:6px;flex-wrap:wrap;background:#0B1B33;padding:8px 18px;border-bottom:1px solid #1c3350}.portal-nav a{color:#C7D6E8;text-decoration:none;font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px}.portal-nav a:hover{background:rgba(255,255,255,.12);color:#fff}</style>
 </head>
 <body>
-<div class="portal-nav"><a href="./index.html">Hub</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
+<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-framework.html">MD Framework</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
 <div class="topbar">
   <span class="brand">AKIJ <b>Resource</b> · MMS</span>
   <span class="pill">PROTOTYPE · CAMPAIGN LIFECYCLE</span>
@@ -75,7 +76,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
     <h1>Campaign Lifecycle — Brand-aligned execution</h1>
     <div class="sub">Brief → Brand-guideline compliance → Budget availability → Approval (DoA) → PO/GRN → Execution → Post-campaign review. This is the <b>marketing execution layer</b> only.</div>
   </div>
-  <div class="boundary"><b>Boundary with the Brand OS:</b> the marketing budget envelope, price/margin, stock, COGS/P&amp;L, production and SKU mix are owned by the Brand OS and shown here <b>read-only</b>. The MMS does not set, size or edit any of them — it only runs and governs campaigns against the approved envelope.</div>
+  <div class="boundary"><b>Scope (D33):</b> the former Brand-OS boundary is withdrawn. The budget, price/margin, stock, COGS/P&amp;L, production and SKU mix may be analysed or owned as the user directs.</div>
 
   <div class="layout">
     <!-- sidebar -->
@@ -87,7 +88,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
     <div id="detail"></div>
   </div>
 </div>
-<footer>AKIJ Resource · Marketing Management System (prototype) · Data persists in your browser (localStorage) — no backend. Brand OS boundary enforced.</footer>
+<footer>AKIJ Resource · Marketing Management System (prototype) · Data persists in your browser (localStorage) — no backend. Scope D33: boundary withdrawn.</footer>
 
 <script>
 const SBUS=[['cement','Akij Cement (ACCL)'],['ispot','Akij Ispat'],['readymix','AKIJ Readymix'],['essential','AKIJ Essential'],['feed','Akij Feed'],['enovar','Enovar'],['benzol','Benzol Lubricants'],['tyres','Tyres (AAIL)'],['orca','ORCA'],['air','AKIJ AIR'],['nextjobz','Nextjobz'],['pharmacy','AKIJ Pharmacy'],['mediplex','Akij Mediplex']];
@@ -152,7 +153,7 @@ function detail(c){
 
  // Brief
  h+=sec('1 · Brief & objective');
- h+='<div class="panel"><div class="row"><div class="field"><label>Campaign name</label><input type="text" value="'+esc(c.name)+'" onchange="upd(\''+c.id+'\',\'name\',this.value)"></div><div class="field"><label>Planned spend (Cr) — must fit Brand-OS envelope</label><input type="number" step="0.01" value="'+c.spend+'" onchange="upd(\''+c.id+'\',\'spend\',this.value)"></div></div>';
+ h+='<div class="panel"><div class="row"><div class="field"><label>Campaign name</label><input type="text" value="'+esc(c.name)+'" onchange="upd(\''+c.id+'\',\'name\',this.value)"></div><div class="field"><label>Planned spend (Cr) — must fit the available budget</label><input type="number" step="0.01" value="'+c.spend+'" onchange="upd(\''+c.id+'\',\'spend\',this.value)"></div></div>';
  h+='<div class="field"><label>Objective</label><textarea onchange="upd(\''+c.id+'\',\'objective\',this.value)">'+esc(c.objective)+'</textarea></div>';
  h+='<div class="field"><label>Target KPIs (brand-side)</label><select multiple size="6" style="height:auto" onchange="updMulti(\''+c.id+'\',this)">'+KPIS.map(function(k){return '<option'+(c.kpis.indexOf(k)>=0?' selected':'')+'>'+esc(k)+'</option>';}).join('')+'</select><div class="note">Ctrl/Cmd-click to multi-select. These are the brand KPIs this campaign must move.</div></div>';
  h+='</div>';
@@ -166,10 +167,10 @@ function detail(c){
  h+='</div>';
 
  // Budget
- h+=sec('3 · Budget availability (Brand OS → read-only)');
+ h+=sec('3 · Budget availability (read-only data)');
  h+='<div class="panel"><div class="envbox"><b>'+e.fy+' envelope ('+e.src+', read-only): '+e.total.toFixed(2)+' Cr</b><div class="mbar" style="margin:8px 0"><span style="width:'+Math.min(100,(committed(curSbu,c.id)/e.total*100))+'%"></span></div>Committed by other campaigns: '+committed(curSbu,c.id).toFixed(2)+' Cr · Available before this campaign: <b>'+avail.toFixed(2)+' Cr</b> · This campaign: <b>'+Number(c.spend).toFixed(2)+' Cr</b></div>';
- h+=(budgetOk(c)?'<div class="okbox">Fits within the approved envelope.</div>':'<div class="gate">Exceeds the available envelope (short by '+(Number(c.spend)-avail).toFixed(2)+' Cr). MMS cannot re-size the envelope — request a reallocation in the Brand OS.</div>');
- h+='<div class="note">The MMS does not size budgets; it only checks availability against what the Brand OS approved.</div></div>';
+ h+=(budgetOk(c)?'<div class="okbox">Fits within the approved envelope.</div>':'<div class="gate">Exceeds the available envelope (short by '+(Number(c.spend)-avail).toFixed(2)+' Cr). The MMS does not re-size the envelope; a reallocation can be recorded as directed.</div>');
+ h+='<div class="note">The MMS checks availability against the budget data; sizing follows the scope direction set by the user.</div></div>';
 
  // Approval
  h+=sec('4 · Approval (Delegation of Authority)');

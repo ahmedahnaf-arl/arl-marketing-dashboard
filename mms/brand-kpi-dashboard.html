@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="data:,">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AKIJ Brand KPI Dashboard — 13 SBUs</title>
@@ -108,7 +109,7 @@ footer{color:#5A6B7C!important;border-top:1px solid var(--line)!important}
 <style>.portal-nav{display:flex;gap:6px;flex-wrap:wrap;background:#0B1B33;padding:8px 18px;border-bottom:1px solid #1c3350}.portal-nav a{color:#C7D6E8;text-decoration:none;font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px}.portal-nav a:hover{background:rgba(255,255,255,.12);color:#fff}</style>
 </head>
 <body>
-<div class="portal-nav"><a href="./index.html">Hub</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
+<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-framework.html">MD Framework</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
 <header>
   <div class="hl"><h1>AKIJ Brand KPI Dashboard — <span id="hName">Group view</span></h1>
     <div class="sub">7-dimension · BEI/BHI/BPI · strategy-linked KPIs · FY2026-27 → FY2030-31 · 13 SBUs</div></div>
@@ -116,6 +117,7 @@ footer{color:#5A6B7C!important;border-top:1px solid var(--line)!important}
     <button class="btn" onclick="window.print()">Print / PDF</button></div>
 </header>
 <nav class="tabs" id="tabs"></nav>
+<section id="shadowPanel"></section>
 <main><div id="view"></div></main>
 <footer>AKIJ Resource · Brand KPI Framework &amp; Dashboard · 13 SBUs (excl. Mediquip) · FY2026-27 → FY2030-31 · Sources: Brand Marketing Pack, Brand Maturity Audit, Brand Health dashboard, Corporate Strategy, ERP/DWH. Estimates marked E; see Data Gap Register.</footer>
 
@@ -165,7 +167,7 @@ const S=[
  ins:['Highest health (70) but L4 — scale, don\'t rebuild','Biggest investment ask (324 Cr) needs launch gates','New feeds depend on trial→repeat, not awareness','Pack incomplete — plan must be rebuilt'],
  acts:['Rebuild full marketing pack (objectives→KPI)','Farmer/dealer NPS + field-trial KPIs for new feeds','Stage-gate new-feed launches; protect core'],
  comp:['CP','Nourish','Index','ACI','Quality Feed']},
-{id:'enovar',name:'Enovar (ALEL)',arch:'electrical',tier:'B',rev27:319,rev31:2302,shareNow:0.1,share31:1.0,shareTxt:'0.1% → 1.0%',rankNow:null,rankTgt:null,hN:65,hT:80,mat:'L2',ytd:70.3,budget:14.52,
+{id:'enovar',name:'Enovar (ALEL)',arch:'electrical',tier:'B',rev27:402.14,rev31:2302,shareNow:3.9,share31:8.7,shareTxt:'3.9% → 8.7%',rankNow:null,rankTgt:null,hN:65,hT:80,mat:'L2',ytd:108.73,budget:14.52,
  pos:'Accessible-premium electrical & home solutions — dependable performance; Akij legacy.',
  obj:['Revenue 330 Cr; retailers 5,000→6,000','Electrical share 3.76%→4.0%','41 retailer + 47 electrician meets','Establish awareness baseline','Maturity +1 level'],
  prio:['Electrician preference','Dealer loyalty','Perceived quality','Market share'],
@@ -173,7 +175,7 @@ const S=[
  ins:['Retail coverage only 3.5% of universe','Quality complaints across sub-90% categories','Awareness baseline missing','Measurement gaps block target setting'],
  acts:['Awareness study + MIS definitions first','Retailer/electrician meet programme','Fix quality complaints; SKU availability'],
  comp:['SSG','Walton','RFL','Philips']},
-{id:'benzol',name:'Benzol Lubricants',arch:'b2c',tier:'C',rev27:200,rev31:326,shareNow:null,share31:null,shareTxt:'#10 → #3',rankNow:10,rankTgt:3,hN:48,hT:72,mat:'L2',ytd:16.4,budget:3.87,
+{id:'benzol',name:'Benzol Lubricants',arch:'b2c',tier:'C',rev27:200,rev31:326,shareNow:null,share31:null,shareTxt:'#10 → #3',rankNow:10,rankTgt:3,hN:48,hT:72,mat:'L2',ytd:null,budget:null,
  pos:'Premium lubricants, German engineering, OEM-level credentials.',
  obj:['Sales 27.05 Cr (pack target)','400+ branded outlets','1,000+ mechanics reached','Lift awareness & digital engagement','Maturity +1 level'],
  prio:['Mechanic recommendation','Awareness','Distribution','Consideration'],
@@ -181,7 +183,7 @@ const S=[
  ins:['Health 48 — mechanic recommendation is the purchase driver','Strong competitor equity/mechanic loyalty','Distribution gaps & counterfeit risk','Needs awareness + mechanic trust, not broad ATL'],
  acts:['Mechanic activation + shop branding first','Outlet mapping + distributor KPIs','Genuine-product trust campaign; ROMI dashboard'],
  comp:['Castrol','Shell','Total','Local brands']},
-{id:'tyres',name:'Tyres (AAIL)',arch:'b2c',tier:'C',rev27:71.4,rev31:1781.5,shareNow:0.3,share31:30,shareTxt:'0.3% → 30%',rankNow:null,rankTgt:1,hN:46,hT:70,mat:'L1',ytd:14.8,budget:null,
+{id:'tyres',name:'Tyres (AAIL)',arch:'b2c',tier:'C',rev27:71.4,rev31:1781.5,shareNow:0.3,share31:30,shareTxt:'0.3% → 30%',rankNow:null,rankTgt:1,hN:46,hT:70,mat:'L1',ytd:null,budget:null,
  pos:'Multi-brand tyres (Birla/Aolong/Armstrong) — value & availability.',
  obj:['Scale to #1 at ~30% share by FY31','Build dealer reach','Awareness & consideration','Premiumise mix'],
  prio:['Awareness','Dealer reach','Consideration','Market share'],
@@ -233,7 +235,8 @@ const S=[
 
 // helper
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function idxNow(p){ if(p.id==='cement') return {bei:48,bhi:52,bpi:70,c:62}; const c=p.hN; return {bei:Math.round(c*0.92),bhi:Math.round(c*1.0),bpi:Math.round(clamp(c*1.12,10,90)),c:c}; }
+function idxNow(p){ if(p.id==='cement') return {bei:56,bhi:51,bpi:51,c:52}; /* source: amalgamated.html calc (ACCL_KPIS, /5 x20) */ const c=p.hN; return {bei:Math.round(c*0.92),bhi:Math.round(c*1.0),bpi:Math.round(clamp(c*1.12,10,90)),c:c}; }
+function idxShow(p,a,b){ return p.id==='cement'?(a+' → '+b):'Gap — no KPI-level data'; }
 function idxTgt(p){ if(p.id==='cement') return {bei:65,bhi:68,bpi:82,c:73}; const c=p.hT; return {bei:Math.round(c*0.9),bhi:Math.round(c*1.0),bpi:Math.round(clamp(c*1.1,10,92)),c:c}; }
 function ratio(p){ if(p.budget&&p.rev27) return clamp(p.budget/p.rev27,0.005,0.15); const m={construction:.010,fmcg:.040,agri:.020,b2b:.060,healthcare:.030,retail:.080,electrical:.045,b2c:.030}; return m[p.arch]||.03; }
 function shareGlide(p){ if(p.shareNow==null||p.share31==null) return null; const a=[]; for(let k=1;k<=5;k++) a.push(+(p.shareNow+(p.share31-p.shareNow)*k/5).toFixed(2)); return a; }
@@ -379,7 +382,7 @@ function render(){
 function groupView(){
  const tot=S.reduce((a,s)=>a+s.rev31,0);
  const rows=S.map(s=>{const i=idxNow(s),t=idxTgt(s);const rc=i.c<50?'rag-red':i.c<65?'rag-amber':'rag-green';const st=s.shareNow!=null?`<span class="badge srcP">P</span>`:`<span class="badge srcE">E</span>`;
-  return `<tr><td><b>${s.name}</b></td><td>${s.arch}</td><td class="num">${i.c}</td><td class="num">${i.bei}</td><td class="num">${i.bhi}</td><td class="num">${i.bpi}</td><td class="num">${s.rev31.toLocaleString()}</td><td>${s.shareTxt} ${st}</td><td><span class="badge ${rc}">${i.c<50?'Red':i.c<65?'Amber':'Green'}</span></td></tr>`}).join('');
+  return `<tr><td><b>${s.name}</b></td><td>${s.arch}</td><td class="num">${s.id==='cement'?i.c:'Gap'}</td><td class="num">${s.id==='cement'?i.bei:'Gap'}</td><td class="num">${s.id==='cement'?i.bhi:'Gap'}</td><td class="num">${s.id==='cement'?i.bpi:'Gap'}</td><td class="num">${s.rev31.toLocaleString()}</td><td>${s.shareTxt} ${st}</td><td><span class="badge ${rc}">${i.c<50?'Red':i.c<65?'Amber':'Green'}</span></td></tr>`}).join('');
   return `<h2>Group Executive Summary — 13 SBUs</h2>
   <div class="grid cards">
    <div class="card"><div class="k">Scope</div><div class="v">13 SBUs</div><div class="s">Mediquip excluded</div></div>
@@ -395,10 +398,10 @@ function groupView(){
 function ov(p){const i=idxNow(p),t=idxTgt(p);
  return `<h2>${p.name} — Overview</h2><p class="note">${p.pos}</p>
  <div class="grid cards">
-  <div class="card idxcard"><div class="k">BEI · Brand Equity</div><div class="v" style="color:var(--bei)">${i.bei} → ${t.bei}</div><div class="s">D1 · 25%</div></div>
-  <div class="card idxcard b2"><div class="k">BHI · Brand Health</div><div class="v" style="color:var(--bhi)">${i.bhi} → ${t.bhi}</div><div class="s">D2+D3+D6 · 30%</div></div>
-  <div class="card idxcard b3"><div class="k">BPI · Brand Performance</div><div class="v" style="color:var(--bpi)">${i.bpi} → ${t.bpi}</div><div class="s">D4+D5+D7 · 45%</div></div>
-  <div class="card"><div class="k">Composite</div><div class="v">${i.c} → ${t.c}</div><div class="s">of 100 · health [H]/E</div></div>
+  <div class="card idxcard"><div class="k">BEI · Brand Equity</div><div class="v" style="color:var(--bei)">${idxShow(p,i.bei,t.bei)}</div><div class="s">D1 · 25%</div></div>
+  <div class="card idxcard b2"><div class="k">BHI · Brand Health</div><div class="v" style="color:var(--bhi)">${idxShow(p,i.bhi,t.bhi)}</div><div class="s">D2+D3+D6 · 30%</div></div>
+  <div class="card idxcard b3"><div class="k">BPI · Brand Performance</div><div class="v" style="color:var(--bpi)">${idxShow(p,i.bpi,t.bpi)}</div><div class="s">D4+D5+D7 · 45%</div></div>
+  <div class="card"><div class="k">Composite</div><div class="v">${idxShow(p,i.c,t.c)}</div><div class="s">of 100 · health [H]/E</div></div>
  </div>
  <div class="two grid" style="margin-top:12px">
   <div class="panel"><h3 style="margin-top:0">Index now vs FY31</h3><div class="chartbox"><canvas id="cIdx"></canvas></div></div>
@@ -751,6 +754,28 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 route();
+</script>
+
+<script>
+(function(){
+  function panel(){
+    var el=document.getElementById('shadowPanel'); if(!el) return;
+    var p=(typeof S!=='undefined'&&typeof cur!=='undefined')?S.find(function(x){return x.id===cur;}):null;
+    if(!p){ el.innerHTML=''; return; }
+    var isC=p.id==='cement';
+    var co=(p.id==='enovar')?11.67:0.00, cs=(p.id==='enovar')?14.17:0.00;
+    function r(n,a,b){ var dv=(typeof a==='number'&&typeof b==='number')?(b-a):null; var col=dv==null?'#5A6B7C':(dv>0?'#1E7B4A':(dv<0?'#B42318':'#5A6B7C')); return '<tr><td style="padding:4px 6px"><b>'+n+'</b></td><td style="padding:4px 6px;text-align:right">'+a+'</td><td style="padding:4px 6px;text-align:right">'+b+'</td><td style="padding:4px 6px;text-align:right;color:'+col+'">'+(dv==null?'—':(dv>0?'+':'')+dv.toFixed(2))+'</td></tr>'; }
+    var tbl='<tr style="border-bottom:1px solid #E6EBF2"><th style="text-align:left;padding:4px 6px">Index (/100)</th><th style="text-align:right;padding:4px 6px">Current model (estimate-based)</th><th style="text-align:right;padding:4px 6px">Shadow model (estimate-based)</th><th style="text-align:right;padding:4px 6px">Delta</th></tr>';
+    if(isC){ tbl+=r('BEI',56,56)+r('BHI',51,50)+r('BPI',51,38)+r('Composite',52,46); }
+    else { tbl+=r('BEI','Gap — no KPI-level data','Gap — no KPI-level data')+r('BHI','Gap — no KPI-level data','Gap — no KPI-level data')+r('BPI','Gap — no KPI-level data','Gap — no KPI-level data')+r('Composite','Gap — no KPI-level data','Gap — no KPI-level data'); }
+    var health='Health: '+(p.hN!=null?p.hN:'Gap')+' (Estimate, source undefined)';
+    var note=isC?'Cement official = amalgamated.html calculation (one score). Shadow = Q2/Q3 model.':'No KPI-level data on this page: indices show Gap. Coverage reflects Actual-status KPIs only.';
+    el.innerHTML='<div style="max-width:1400px;margin:14px auto 0;padding:0 24px"><div style="background:#fff;border:1px solid #E6EBF2;border-left:4px solid #C9A227;border-radius:12px;padding:12px 14px;font-size:12px"><div style="font-weight:800;color:#0B1B33;margin-bottom:4px">Shadow — not official, not for incentives · '+p.name+'</div><div style="color:#5A6B7C;margin-bottom:8px">'+note+' '+health+'.</div><table style="width:100%;border-collapse:collapse;font-size:12px">'+tbl+'</table><div style="color:#5A6B7C;margin-top:6px">Scorable (Actual) points: current <b>'+co.toFixed(2)+'</b>/100 &middot; shadow <b>'+cs.toFixed(2)+'</b>/100.</div></div></div>';
+  }
+  var _sel=document.getElementById('sbuSelect');
+  if(_sel) _sel.addEventListener('change', function(){ setTimeout(panel, 30); });
+  setTimeout(panel, 0);
+})();
 </script>
 </body>
 </html>

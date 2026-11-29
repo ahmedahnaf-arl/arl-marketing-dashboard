@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="data:,">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AKIJ Resource — Brand KPI Dashboard · Pilot: Akij Cement</title>
@@ -98,7 +99,7 @@ tr.hl td{background:var(--rowhl) !important; box-shadow:inset 3px 0 0 var(--gold
 <style>.portal-nav{display:flex;gap:6px;flex-wrap:wrap;background:#0B1B33;padding:8px 18px;border-bottom:1px solid #1c3350}.portal-nav a{color:#C7D6E8;text-decoration:none;font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px}.portal-nav a:hover{background:rgba(255,255,255,.12);color:#fff}</style>
 </head>
 <body>
-<div class="portal-nav"><a href="./index.html">Hub</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
+<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-framework.html">MD Framework</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
 <div class="topbar">
   <span class="brand">AKIJ <b>Resource</b></span>
   <span class="pilot">PILOT · SBU 1 OF 13</span>
@@ -109,6 +110,7 @@ tr.hl td{background:var(--rowhl) !important; box-shadow:inset 3px 0 0 var(--gold
   <button id="themeToggle" onclick="toggleTheme()" title="Toggle light / dark theme" style="background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer">🌙 Dark</button>
 </div>
 <nav class="tabs" id="tabs"></nav>
+<section id="shadowPanel"></section>
 <main class="wrap" id="view"></main>
 
 <script>
@@ -152,32 +154,32 @@ var DIMS=[
   {id:'equity',n:'Brand Equity',w:25},{id:'health',n:'Brand Health',w:15},{id:'position',n:'Brand Positioning & Competitive',w:10},
   {id:'market',n:'Market Performance & Penetration',w:20},{id:'finance',n:'Brand Financial Value',w:15},{id:'digital',n:'Digital Brand Strength',w:5},{id:'exec',n:'Brand Execution & Governance',w:10}
 ];
-var ACCL_WEIGHTS={equity:28,health:13,position:9,market:20,finance:15,digital:4,exec:11};
+var ACCL_WEIGHTS={equity:25,health:15,position:10,market:20,finance:15,digital:5,exec:10};
 
 /* Cement KPI set — every KPI has a concrete baseline + FY1–FY5 target.
    conf: High=strategy/ERP · Med=derived · Low=benchmark-derived (validate) · Web=web-fetched */
 var ACCL_KPIS=[
-  {k:'Brand Awareness (Aided)',   dim:'equity', w:5,  base:62,  unit:'%',      freq:'Annual',    fy:[68,72,76,80,83],    conf:'Low'},
-  {k:'Top-of-Mind Awareness',     dim:'equity', w:4,  base:16,  unit:'%',      freq:'Annual',    fy:[19,22,26,30,34],    conf:'Low'},
-  {k:'Perceived Quality',         dim:'equity', w:5,  base:68,  unit:'index',  freq:'Annual',    fy:[72,76,79,82,85],    conf:'Low'},
-  {k:'Brand Preference',          dim:'equity', w:5,  base:20,  unit:'%',      freq:'Annual',    fy:[24,28,32,36,40],    conf:'Low'},
-  {k:'Dealer Loyalty',            dim:'equity', w:4,  base:55,  unit:'%',      freq:'Annual',    fy:[60,65,70,75,80],    conf:'Low'},
-  {k:'Contractor Recommendation', dim:'equity', w:3,  base:45,  unit:'%',      freq:'Annual',    fy:[52,58,64,70,75],    conf:'Low'},
-  {k:'Brand Trust & Credibility', dim:'equity', w:2,  base:70,  unit:'%',      freq:'Annual',    fy:[74,78,81,84,87],    conf:'Low'},
-  {k:'Brand Consideration',       dim:'health', w:7,  base:30,  unit:'%',      freq:'Annual',    fy:[34,38,42,46,50],    conf:'Low'},
-  {k:'Net Promoter Score (NPS)',  dim:'health', w:6,  base:28,  unit:'score',  freq:'Quarterly', fy:[32,36,40,44,48],    conf:'Low'},
-  {k:'Share of Voice (SOV)',      dim:'position',w:9,  base:8,   unit:'%',      freq:'Quarterly', fy:[9,10,11,12,13],     conf:'Low'},
-  {k:'Market Share',              dim:'market', w:9,  base:4.51,unit:'%',      freq:'Quarterly', fy:[5.50,6.06,6.57,7.73,8.87],conf:'Med'},
-  {k:'Sales Volume Growth',       dim:'market', w:6,  base:-8.85,unit:'% YoY', freq:'Monthly',   fy:[29.3,16.8,14.8,24.8,21.6],conf:'Med'},
-  {k:'Distribution Reach',        dim:'market', w:5,  base:65,  unit:'%',      freq:'Quarterly', fy:[70,75,80,85,90],    conf:'Low'},
-  {k:'Brand Revenue Contribution',dim:'finance',w:7,  base:1750.59,unit:'BDT Cr',freq:'Monthly', fy:[2263,2644,3036,3790,4608],conf:'High'},
-  {k:'Net Profit Margin',         dim:'finance',w:4,  base:10.7, unit:'%',      freq:'Quarterly', fy:[6.4,7.9,8.2,8.0,7.4],conf:'High'},
-  {k:'Marketing ROI / ROMI',      dim:'finance',w:4,  base:3.5,  unit:'x',      freq:'Quarterly', fy:[4.0,4.5,5.0,5.5,6.0],conf:'Low'},
-  {k:'Share of Search',           dim:'digital',w:2,  base:7,   unit:'%',      freq:'Monthly',   fy:[8,9,10,11,12],      conf:'Low'},
-  {k:'Digital Presence Score',    dim:'digital',w:2,  base:2.5,  unit:'/5',     freq:'Quarterly', fy:[3.0,3.3,3.7,4.0,4.3],conf:'Web'},
-  {k:'Brand Guideline Compliance',dim:'exec',  w:4,  base:75,  unit:'%',      freq:'Quarterly', fy:[85,90,93,95,97],    conf:'Low'},
-  {k:'Campaign Effectiveness',    dim:'exec',  w:4,  base:70,  unit:'%',      freq:'Quarterly', fy:[75,80,85,88,90],    conf:'Low'},
-  {k:'Budget Efficiency',         dim:'exec',  w:3,  base:85,  unit:'%',      freq:'Monthly',   fy:[90,92,94,95,96],    conf:'Med'}
+  {k:'Brand Awareness (Aided)',   dim:'equity', w:14.29,  base:62,  unit:'%',      freq:'Annual',    fy:[68,72,76,80,83],    conf:'Low'},
+  {k:'Top-of-Mind Awareness',     dim:'equity', w:14.29,  base:16,  unit:'%',      freq:'Annual',    fy:[19,22,26,30,34],    conf:'Low'},
+  {k:'Perceived Quality',         dim:'equity', w:14.29,  base:68,  unit:'index',  freq:'Annual',    fy:[72,76,79,82,85],    conf:'Low'},
+  {k:'Brand Preference',          dim:'equity', w:14.29,  base:20,  unit:'%',      freq:'Annual',    fy:[24,28,32,36,40],    conf:'Low'},
+  {k:'Dealer Loyalty',            dim:'equity', w:14.29,  base:55,  unit:'%',      freq:'Annual',    fy:[60,65,70,75,80],    conf:'Low'},
+  {k:'Contractor Recommendation', dim:'equity', w:14.29,  base:45,  unit:'%',      freq:'Annual',    fy:[52,58,64,70,75],    conf:'Low'},
+  {k:'Brand Trust & Credibility', dim:'equity', w:14.26,  base:70,  unit:'%',      freq:'Annual',    fy:[74,78,81,84,87],    conf:'Low'},
+  {k:'Brand Consideration',       dim:'health', w:50,  base:30,  unit:'%',      freq:'Annual',    fy:[34,38,42,46,50],    conf:'Low'},
+  {k:'Net Promoter Score (NPS)',  dim:'health', w:50,  base:28,  unit:'score',  freq:'Quarterly', fy:[32,36,40,44,48],    conf:'Low'},
+  {k:'Share of Voice (SOV)',      dim:'position', w:100,  base:8,   unit:'%',      freq:'Quarterly', fy:[9,10,11,12,13],     conf:'Low'},
+  {k:'Market Share',              dim:'market', w:33.33,  base:4.51,unit:'%',      freq:'Quarterly', fy:[5.50,6.06,6.57,7.73,8.87],conf:'Med'},
+  {k:'Sales Volume Growth',       dim:'market', w:33.33,  base:-8.85,unit:'% YoY', freq:'Monthly',   fy:[29.3,16.8,14.8,24.8,21.6],conf:'Med'},
+  {k:'Distribution Reach',        dim:'market', w:33.34,  base:65,  unit:'%',      freq:'Quarterly', fy:[70,75,80,85,90],    conf:'Low'},
+  {k:'Brand Revenue Contribution',dim:'finance', w:33.33,  base:1750.59,unit:'BDT Cr',freq:'Monthly', fy:[2263,2644,3036,3790,4608],conf:'High'},
+  {k:'Net Profit Margin',         dim:'finance', w:33.33,  base:10.7, unit:'%',      freq:'Quarterly', fy:[6.4,7.9,8.2,8.0,7.4],conf:'High'},
+  {k:'Marketing ROI / ROMI',      dim:'finance', w:33.34,  base:3.5,  unit:'x',      freq:'Quarterly', fy:[4.0,4.5,5.0,5.5,6.0],conf:'Low'},
+  {k:'Share of Search',           dim:'digital', w:50,  base:7,   unit:'%',      freq:'Monthly',   fy:[8,9,10,11,12],      conf:'Low'},
+  {k:'Digital Presence Score',    dim:'digital', w:50,  base:2.5,  unit:'/5',     freq:'Quarterly', fy:[3.0,3.3,3.7,4.0,4.3],conf:'Web'},
+  {k:'Brand Guideline Compliance',dim:'exec', w:33.33,  base:75,  unit:'%',      freq:'Quarterly', fy:[85,90,93,95,97],    conf:'Low'},
+  {k:'Campaign Effectiveness',    dim:'exec', w:33.33,  base:70,  unit:'%',      freq:'Quarterly', fy:[75,80,85,88,90],    conf:'Low'},
+  {k:'Budget Efficiency',         dim:'exec', w:33.34,  base:85,  unit:'%',      freq:'Monthly',   fy:[90,92,94,95,96],    conf:'Med'}
 ];
 
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
@@ -420,7 +422,7 @@ function setCompFy(fi){
 function compSection(b){
   return '<div class="sec"><div class="sec-h"><h2>Competitors & Market Share \u2014 FY & Q growth</h2><div class="rule"></div><span class="cap">select a fiscal year</span></div>'+
   '<div class="card"><div class="stabbar">'+FY.map(function(f,i){ return '<button class="stab'+(i===0?' active':'')+'" id="compFy'+i+'" onclick="setCompFy('+i+')">'+f+'</button>'; }).join('')+'</div><div id="compwrap">'+compMatrixHTML(b,0)+'</div>'+
-  '<p class="note">Akij grows 4.51% \u2192 8.87% (+4.36 pp). Competitors\u2019 share declines proportionally so the market always sums to 100% \u2014 Akij\u2019s gain is the competitors\u2019 loss. Quarter values interpolate linearly within each FY.</p></div></div>';
+  '<p class="note">Akij grows 4.51% \u2192 8.87% (+4.36 pp). Competitors\u2019 share declines proportionally so the market always sums to 100% \u2014 Akij\u2019s gain is the competitors\u2019 loss. Quarter values interpolate linearly within each FY. <b>Flag (D13):</b> snapshot target 8.5% vs this trajectory 8.87% - reconciliation pending.</p></div></div>';
 }
 function campaignMatrixHTML(b, fi){
   var ob = optBudget(b);
@@ -1201,7 +1203,7 @@ function gaps(b){
 function method(b){
   return '<div class="banner"><h1>Methodology &amp; Data Governance</h1><div class="sub">CBDO framework applied exactly: 7 dimensions, the proposed weightage, BEI/BHI/BPI indices, SBU-specific KPI emphasis. No fabricated numbers — every value is sourced and confidence-labelled.</div></div>'+
   '<div class="grid2">'+
-  '<div class="card"><h3>7 dimensions &amp; group weightage</h3><table class="tbl"><tr class="trh"><th>Dimension</th><th class="num">Weight</th></tr>'+DIMS.map(function(d){return '<tr><td>'+d.n+'</td><td class="num"><b>'+d.w+'%</b></td></tr>';}).join('')+'<tr><td><b>Total</b></td><td class="num"><b>100%</b></td></tr></table><p class="note">Cement re-weights to Equity 28 / Health 13 / Position 9 / Market 20 / Finance 15 / Digital 4 / Execution 11.</p></div>'+
+  '<div class="card"><h3>7 dimensions &amp; group weightage</h3><table class="tbl"><tr class="trh"><th>Dimension</th><th class="num">Weight</th></tr>'+DIMS.map(function(d){return '<tr><td>'+d.n+'</td><td class="num"><b>'+d.w+'%</b></td></tr>';}).join('')+'<tr><td><b>Total</b></td><td class="num"><b>100%</b></td></tr></table><p class="note">Cement uses the CBDO default: Equity 25 / Health 15 / Position 10 / Market 20 / Finance 15 / Digital 5 / Execution 10.</p></div>'+
   '<div class="card"><h3>Three indices</h3><table class="kv"><tr><td>BEI</td><td>Brand Equity Index — intangible strength (awareness, associations, quality, loyalty, proprietary assets).</td></tr><tr><td>BHI</td><td>Brand Health Index — current perception &amp; competitive health (consideration, NPS, sentiment, SOV, digital).</td></tr><tr><td>BPI</td><td>Brand Performance Index — overall performance incl. commercial &amp; marketing effectiveness (master score).</td></tr></table></div>'+
   '</div>'+
   '<div class="sec"><div class="sec-h"><h2>Data confidence labels</h2><div class="rule"></div></div>'+
@@ -1230,5 +1232,37 @@ buildTabs();
 switchTab('overview');
 updateThemeBtn();
 </script>
+
+<script>
+(function(){
+  function calc(over,gaps,d5){
+    var ds={equity:[],health:[],position:[],market:[],finance:[],digital:[],exec:[]};
+    ACCL_KPIS.forEach(function(k){ ds[k.dim].push(k); });
+    var out={};
+    ['equity','health','position','market','finance','digital','exec'].forEach(function(d){
+      var tw=0,sum=0;
+      ds[d].forEach(function(k){
+        if(gaps.indexOf(k.k)>=0) return;
+        var w=(over[k.k]!=null)?over[k.k]:k.w;
+        if(d==='finance'&&d5){ if(k.k==='Brand Revenue Contribution') w=50; else if(k.k==='Marketing ROI / ROMI') w=50; else return; }
+        var s=score5(k,-1); if(s==null||!w) return; sum+=parseFloat(s)*w; tw+=w;
+      });
+      out[d]=tw?sum/tw:null;
+    });
+    function ix(parts){ var tw=0,sum=0; parts.forEach(function(q){ if(out[q[0]]!=null){ sum+=out[q[0]]*q[1]; tw+=q[1]; } }); return tw?sum/tw:null; }
+    return {ds:out,bei:ix([['equity',25]]),bhi:ix([['health',15],['position',10],['digital',5]]),bpi:ix([['market',20],['finance',15],['exec',10]]),comp:ix([['equity',25],['health',15],['position',10],['market',20],['finance',15],['digital',5],['exec',10]])};
+  }
+  var W={'Brand Awareness (Aided)':10,'Top-of-Mind Awareness':10,'Perceived Quality':20,'Brand Preference':20,'Dealer Loyalty':15,'Contractor Recommendation':15,'Brand Trust & Credibility':10};
+  var GAPS=['Dealer Loyalty','Contractor Recommendation','Share of Voice (SOV)','Distribution Reach','Digital Presence Score','Budget Efficiency','Net Profit Margin'];
+  var off=calc({},[],false), sh=calc(W,GAPS,true);
+  function f(v){ return v==null?'—':(Math.round(v*100)/100).toFixed(2); }
+  function row(n,a,b){ var dv=(a==null||b==null)?null:(b-a); var col=dv==null?'#5A6B7C':(dv>0?'#1E7B4A':(dv<0?'#B42318':'#5A6B7C')); return '<tr><td style="padding:4px 6px"><b>'+n+'</b></td><td style="padding:4px 6px;text-align:right">'+f(a)+'</td><td style="padding:4px 6px;text-align:right">'+f(b)+'</td><td style="padding:4px 6px;text-align:right;color:'+col+'">'+(dv==null?'—':(dv>0?'+':'')+dv.toFixed(2))+'</td></tr>'; }
+  var html='<tr style="border-bottom:1px solid #E6EBF2"><th style="text-align:left;padding:4px 6px">Index (/5)</th><th style="text-align:right;padding:4px 6px">Current model (estimate-based)</th><th style="text-align:right;padding:4px 6px">Shadow model (estimate-based)</th><th style="text-align:right;padding:4px 6px">Delta</th></tr>'
+    + row('BEI',off.bei,sh.bei)+row('BHI',off.bhi,sh.bhi)+row('BPI',off.bpi,sh.bpi)+row('Composite',off.comp,sh.comp);
+  var el=document.getElementById('shadowPanel');
+  el.innerHTML='<div style="max-width:1400px;margin:14px auto 0;padding:0 24px"><div style="background:#fff;border:1px solid #E6EBF2;border-left:4px solid #C9A227;border-radius:12px;padding:12px 14px;font-size:12px"><div style="font-weight:800;color:#0B1B33;margin-bottom:4px">Shadow — not official, not for incentives</div><div style="color:#5A6B7C;margin-bottom:8px">Q3 slot definitions + Q2 splits; changed-definition KPIs are Gap (D30). The official model remains the score of record (D28).</div><table style="width:100%;border-collapse:collapse;font-size:12px" id="shadowTable">'+html+'</table><div style="color:#5A6B7C;margin-top:6px">Scorable (Actual) points: current model <b>0.00</b>/100 &middot; shadow model <b>0.00</b>/100.</div></div></div>';
+})();
+</script>
+
 </body>
 </html>
