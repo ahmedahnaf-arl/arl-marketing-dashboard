@@ -72,50 +72,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 
   <!-- ================= MARKET ================= -->
   <div class="tabpanel on" id="panel-market">
-    <div class="card lens"><h2>Market Overview</h2><div class="lead">Market first. The base number is ERP net revenue; the market frame is TAM, segments, channels and the macro environment. Internal market file + ENOVAR ICP; external macro from the World Bank (Oct 2026).</div>
-      <div class="kpis" id="marketKpis"></div>
-      <div class="two">
-        <div><div class="chart" id="revChart"></div><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--mut);margin:6px 0 10px"><span><i style="display:inline-block;width:10px;height:10px;background:var(--blue);border-radius:2px"></i> FY25-26</span><span><i style="display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px"></i> FY26-27 YTD</span></div></div>
-        <div><table class="tbl" id="marketFrame"></table></div>
-      </div>
-      <table class="tbl" id="revTable"></table>
-      <p class="note" id="marketRead"></p>
-    </div>
-    <div class="card"><h2>Market structure &amp; drivers</h2><div class="lead">How the market is built, and what moves it. External macro is Actual (World Bank); segment sizes are Gap/Estimate until the market file is loaded.</div>
-      <div class="two">
-        <table class="tbl"><tr><th>Element</th><th>Read</th><th>Status</th></tr>
-          <tr><td>TAM</td><td>14,386 Cr (ENOVAR category)</td><td><span class="badge b-e">Estimate</span></td></tr>
-          <tr><td>Segments</td><td>Lighting · Switchgear · Wiring · Home appliances</td><td><span class="badge b-e">Estimate</span></td></tr>
-          <tr><td>Channel</td><td>255 DBs; ~5,500 retailers (~3.5%); modern trade/e-com ~1%</td><td><span class="badge b-e">Estimate</span></td></tr>
-          <tr><td>Price tiers</td><td>Economy · Mid · Premium (accessible-premium is ENOVAR's lane)</td><td><span class="badge b-e">Estimate</span></td></tr>
-          <tr><td>Macro — GDP</td><td>3.4% growth projected FY27; subdued, below historical average</td><td><span class="badge b-a">Actual</span> World Bank</td></tr>
-          <tr><td>Macro — electricity</td><td>Nearly all households now have electricity</td><td><span class="badge b-a">Actual</span> World Bank</td></tr>
-          <tr><td>Macro — labour</td><td>~2 million youth enter the labour market each year</td><td><span class="badge b-a">Actual</span> World Bank</td></tr>
-          <tr><td>Macro — demand</td><td>Inflation and weak job creation erode household welfare; poverty rose for a 4th year</td><td><span class="badge b-a">Actual</span> World Bank</td></tr>
-        </table>
-        <table class="tbl"><tr><th>Force</th><th>Direction</th><th>Implication for ENOVAR</th></tr>
-          <tr><td>Electrification</td><td>↑</td><td>Wider addressable base; replacement and upgrade demand</td></tr>
-          <tr><td>Housing / renovation</td><td>↑</td><td>Home Upgraders (60.1%) are the core; dealer/electrician pull</td></tr>
-          <tr><td>Energy efficiency</td><td>↑</td><td>LED / efficient products; proof and warranty matter</td></tr>
-          <tr><td>Inflation / weak consumption</td><td>↓</td><td>Value-conscious; "value &gt; price" not discounting</td></tr>
-          <tr><td>Energy security</td><td>Risk</td><td>Input costs and supply; techno-commercial gate</td></tr>
-          <tr><td>Digital / Gen-Z</td><td>↑</td><td>Search, social proof, EMI; small but growing ICP-05</td></tr>
-        </table>
-      </div>
-    </div>
-    <div class="card"><h2>How the brand operates through the market to attain KPIs</h2><div class="lead">Market lever → action → KPI → gate. FY27 targets from the ALEL scorecard; later-phase gates are Gap until set.</div>
-      <table class="tbl"><tr><th>Market lever</th><th>Action</th><th>KPI moved</th><th class="num">FY27 gate</th><th>Owner</th><th>Feasibility</th></tr>
-        <tr><td>Distribution</td><td>Grow numeric distribution and dealer/retailer shelf</td><td>Distribution reach, market share, revenue</td><td class="num">dist 15% · share 4.5%</td><td>Sales / RTM</td><td>Commercial</td></tr>
-        <tr><td>Demand</td><td>Convert renovation/housing demand into pull</td><td>Volume growth, revenue</td><td class="num">vol 40% · rev 402.14 Cr</td><td>Marketing</td><td>Financial</td></tr>
-        <tr><td>Dealer economics</td><td>Margin, fill rate, credit, sell-through</td><td>Dealer loyalty, market share</td><td class="num">dloy 58</td><td>Sales</td><td>Commercial</td></tr>
-        <tr><td>Electrician pull</td><td>Training, loyalty, certification</td><td>Recommendation, preference</td><td class="num">cont 46 · pref 35</td><td>Marketing</td><td>Technical</td></tr>
-        <tr><td>Value pack</td><td>Proof, warranty, accessible-premium pack</td><td>Preference, revenue</td><td class="num">pref 35</td><td>SBU head</td><td>Commercial</td></tr>
-      </table>
-    </div>
-  </div>
-
-
-    <div class="card"><h2>Market sizing &amp; share reconciliation — the number that must be fixed</h2><div class="lead">Two share bases are in the pack. Until they reconcile, share cannot be used for incentives (D20).</div>
+<div class="card"><h2>Market sizing &amp; share reconciliation — the number that must be fixed</h2><div class="lead">Two share bases are in the pack. Until they reconcile, share cannot be used for incentives (D20).</div>
       <table class="tbl"><tr><th>Measure</th><th class="num">Value</th><th>Basis / formula</th><th>Status</th></tr>
         <tr><td>TAM (whole category)</td><td class="num">14,386 Cr</td><td>Market file</td><td><span class="badge b-e">Estimate</span></td></tr>
         <tr><td>FY25-26 revenue</td><td class="num">136.39 Cr</td><td>ERP BU 237</td><td><span class="badge b-a">Actual</span></td></tr>
@@ -180,32 +137,52 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
       </table>
     </div>
 
-  <!-- ================= COMPETITOR ================= -->
-  <div class="tabpanel" id="panel-competitor">
-    <div class="card lens"><h2>Competitor Overview</h2><div class="lead">Competition second. Share, positioning, strengths and the gap to the leader. ENOVAR share is Electricals-only; competitor shares are Estimate (ICP v1.1 / market file).</div>
-      <div class="two"><div id="compBars"></div><table class="tbl" id="compTable"></table></div>
-      <p class="note" id="compRead"></p>
+    <div class="card lens"><h2>Market Overview</h2><div class="lead">Market first. The base number is ERP net revenue; the market frame is TAM, segments, channels and the macro environment. Internal market file + ENOVAR ICP; external macro from the World Bank (Oct 2026).</div>
+      <div class="kpis" id="marketKpis"></div>
+      <div class="two">
+        <div><div class="chart" id="revChart"></div><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--mut);margin:6px 0 10px"><span><i style="display:inline-block;width:10px;height:10px;background:var(--blue);border-radius:2px"></i> FY25-26</span><span><i style="display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px"></i> FY26-27 YTD</span></div></div>
+        <div><table class="tbl" id="marketFrame"></table></div>
+      </div>
+      <table class="tbl" id="revTable"></table>
+      <p class="note" id="marketRead"></p>
     </div>
-    <div class="card"><h2>Competitor profiles</h2><table class="tbl"><tr><th>Competitor</th><th class="num">Share</th><th>Positioning</th><th>Strengths</th><th>Weaknesses</th><th>Threat</th></tr>
-      <tr><td><b>SSG</b></td><td class="num">21.4%</td><td>Broad electrical range, mass-premium</td><td>Distribution depth, brand recall, range</td><td>Premium perception gaps in some categories</td><td><span class="badge b-r">High</span></td></tr>
-      <tr><td><b>Walton</b></td><td class="num">11.9%</td><td>Local manufacturing, trust, appliances</td><td>Price, service network, national brand</td><td>Design/innovation perception</td><td><span class="badge b-r">High</span></td></tr>
-      <tr><td><b>RFL</b></td><td class="num">5.4%</td><td>Value / plastics / electrical</td><td>Value pricing, retail reach</td><td>Premium and technical credibility</td><td><span class="badge b-e">Medium</span></td></tr>
-      <tr><td><b>MEP</b></td><td class="num">Gap</td><td>Project / industrial</td><td>Specifier relationships</td><td>Consumer brand</td><td><span class="badge b-e">Medium</span></td></tr>
-      <tr><td><b>ENOVAR</b></td><td class="num">3.9%</td><td>Accessible-premium, Akij legacy</td><td>Quality, legacy, price-value</td><td>Distribution, SOV, consideration</td><td>—</td></tr>
-    </table></div>
-    <div class="card"><h2>How the brand competes to attain KPIs</h2><div class="lead">Competitive lever → action → KPI → gate.</div>
-      <table class="tbl"><tr><th>Competitive lever</th><th>Action</th><th>KPI moved</th><th class="num">FY27 gate</th><th>Owner</th><th>Feasibility</th></tr>
-        <tr><td>Share of voice</td><td>SOV 4→5%; positive ESOV vs share</td><td>SOV, ESOV, market share</td><td class="num">sov 5% · msh 4.5%</td><td>Media</td><td>Financial</td></tr>
-        <tr><td>Differentiation</td><td>Proof vs SSG/Walton on quality and value</td><td>Preference, perceived quality</td><td class="num">pref 35 · pq 60</td><td>Brand</td><td>Commercial</td></tr>
-        <tr><td>Price premium</td><td>Earn premium through proof, not discount</td><td>NPM, ROMI, revenue</td><td class="num">npm 3.5% · romi 2.0x</td><td>SBU head</td><td>Financial</td></tr>
-        <tr><td>Search</td><td>Win branded and category search</td><td>Share of search, consideration</td><td class="num">sos 6% · cons 38</td><td>Digital</td><td>Technical</td></tr>
-        <tr><td>Channel conflict</td><td>Protect dealer margin vs price-led rivals</td><td>Dealer loyalty, share</td><td class="num">dloy 58</td><td>Sales</td><td>Commercial</td></tr>
+    <div class="card"><h2>Market structure &amp; drivers</h2><div class="lead">How the market is built, and what moves it. External macro is Actual (World Bank); segment sizes are Gap/Estimate until the market file is loaded.</div>
+      <div class="two">
+        <table class="tbl"><tr><th>Element</th><th>Read</th><th>Status</th></tr>
+          <tr><td>TAM</td><td>14,386 Cr (ENOVAR category)</td><td><span class="badge b-e">Estimate</span></td></tr>
+          <tr><td>Segments</td><td>Lighting · Switchgear · Wiring · Home appliances</td><td><span class="badge b-e">Estimate</span></td></tr>
+          <tr><td>Channel</td><td>255 DBs; ~5,500 retailers (~3.5%); modern trade/e-com ~1%</td><td><span class="badge b-e">Estimate</span></td></tr>
+          <tr><td>Price tiers</td><td>Economy · Mid · Premium (accessible-premium is ENOVAR's lane)</td><td><span class="badge b-e">Estimate</span></td></tr>
+          <tr><td>Macro — GDP</td><td>3.4% growth projected FY27; subdued, below historical average</td><td><span class="badge b-a">Actual</span> World Bank</td></tr>
+          <tr><td>Macro — electricity</td><td>Nearly all households now have electricity</td><td><span class="badge b-a">Actual</span> World Bank</td></tr>
+          <tr><td>Macro — labour</td><td>~2 million youth enter the labour market each year</td><td><span class="badge b-a">Actual</span> World Bank</td></tr>
+          <tr><td>Macro — demand</td><td>Inflation and weak job creation erode household welfare; poverty rose for a 4th year</td><td><span class="badge b-a">Actual</span> World Bank</td></tr>
+        </table>
+        <table class="tbl"><tr><th>Force</th><th>Direction</th><th>Implication for ENOVAR</th></tr>
+          <tr><td>Electrification</td><td>↑</td><td>Wider addressable base; replacement and upgrade demand</td></tr>
+          <tr><td>Housing / renovation</td><td>↑</td><td>Home Upgraders (60.1%) are the core; dealer/electrician pull</td></tr>
+          <tr><td>Energy efficiency</td><td>↑</td><td>LED / efficient products; proof and warranty matter</td></tr>
+          <tr><td>Inflation / weak consumption</td><td>↓</td><td>Value-conscious; "value &gt; price" not discounting</td></tr>
+          <tr><td>Energy security</td><td>Risk</td><td>Input costs and supply; techno-commercial gate</td></tr>
+          <tr><td>Digital / Gen-Z</td><td>↑</td><td>Search, social proof, EMI; small but growing ICP-05</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card"><h2>How the brand operates through the market to attain KPIs</h2><div class="lead">Market lever → action → KPI → gate. FY27 targets from the ALEL scorecard; later-phase gates are Gap until set.</div>
+      <table class="tbl"><tr><th>Market lever</th><th>Action</th><th>KPI moved</th><th class="num">FY27 gate</th><th>Owner</th><th>Feasibility</th></tr>
+        <tr><td>Distribution</td><td>Grow numeric distribution and dealer/retailer shelf</td><td>Distribution reach, market share, revenue</td><td class="num">dist 15% · share 4.5%</td><td>Sales / RTM</td><td>Commercial</td></tr>
+        <tr><td>Demand</td><td>Convert renovation/housing demand into pull</td><td>Volume growth, revenue</td><td class="num">vol 40% · rev 402.14 Cr</td><td>Marketing</td><td>Financial</td></tr>
+        <tr><td>Dealer economics</td><td>Margin, fill rate, credit, sell-through</td><td>Dealer loyalty, market share</td><td class="num">dloy 58</td><td>Sales</td><td>Commercial</td></tr>
+        <tr><td>Electrician pull</td><td>Training, loyalty, certification</td><td>Recommendation, preference</td><td class="num">cont 46 · pref 35</td><td>Marketing</td><td>Technical</td></tr>
+        <tr><td>Value pack</td><td>Proof, warranty, accessible-premium pack</td><td>Preference, revenue</td><td class="num">pref 35</td><td>SBU head</td><td>Commercial</td></tr>
       </table>
     </div>
   </div>
 
 
-    <div class="card"><h2>SOV / ESOV and price position</h2>
+      <!-- ================= COMPETITOR ================= -->
+  <div class="tabpanel" id="panel-competitor">
+<div class="card"><h2>SOV / ESOV and price position</h2>
       <table class="tbl"><tr><th>Measure</th><th class="num">ENOVAR now</th><th class="num">FY27 gate</th><th>Source</th><th>Status</th></tr>
         <tr><td>SOV</td><td class="num">4%</td><td class="num">5%</td><td>Media monitoring</td><td><span class="badge b-e">Estimate</span></td></tr>
         <tr><td>SOM (share)</td><td class="num">3.9%</td><td class="num">4.5%</td><td>Market file (Electricals)</td><td><span class="badge b-a">Actual</span></td></tr>
@@ -241,8 +218,61 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
       </table>
     </div>
 
-  <!-- ================= CONSUMER ================= -->
+    <div class="card lens"><h2>Competitor Overview</h2><div class="lead">Competition second. Share, positioning, strengths and the gap to the leader. ENOVAR share is Electricals-only; competitor shares are Estimate (ICP v1.1 / market file).</div>
+      <div class="two"><div id="compBars"></div><table class="tbl" id="compTable"></table></div>
+      <p class="note" id="compRead"></p>
+    </div>
+    <div class="card"><h2>Competitor profiles</h2><table class="tbl"><tr><th>Competitor</th><th class="num">Share</th><th>Positioning</th><th>Strengths</th><th>Weaknesses</th><th>Threat</th></tr>
+      <tr><td><b>SSG</b></td><td class="num">21.4%</td><td>Broad electrical range, mass-premium</td><td>Distribution depth, brand recall, range</td><td>Premium perception gaps in some categories</td><td><span class="badge b-r">High</span></td></tr>
+      <tr><td><b>Walton</b></td><td class="num">11.9%</td><td>Local manufacturing, trust, appliances</td><td>Price, service network, national brand</td><td>Design/innovation perception</td><td><span class="badge b-r">High</span></td></tr>
+      <tr><td><b>RFL</b></td><td class="num">5.4%</td><td>Value / plastics / electrical</td><td>Value pricing, retail reach</td><td>Premium and technical credibility</td><td><span class="badge b-e">Medium</span></td></tr>
+      <tr><td><b>MEP</b></td><td class="num">Gap</td><td>Project / industrial</td><td>Specifier relationships</td><td>Consumer brand</td><td><span class="badge b-e">Medium</span></td></tr>
+      <tr><td><b>ENOVAR</b></td><td class="num">3.9%</td><td>Accessible-premium, Akij legacy</td><td>Quality, legacy, price-value</td><td>Distribution, SOV, consideration</td><td>—</td></tr>
+    </table></div>
+    <div class="card"><h2>How the brand competes to attain KPIs</h2><div class="lead">Competitive lever → action → KPI → gate.</div>
+      <table class="tbl"><tr><th>Competitive lever</th><th>Action</th><th>KPI moved</th><th class="num">FY27 gate</th><th>Owner</th><th>Feasibility</th></tr>
+        <tr><td>Share of voice</td><td>SOV 4→5%; positive ESOV vs share</td><td>SOV, ESOV, market share</td><td class="num">sov 5% · msh 4.5%</td><td>Media</td><td>Financial</td></tr>
+        <tr><td>Differentiation</td><td>Proof vs SSG/Walton on quality and value</td><td>Preference, perceived quality</td><td class="num">pref 35 · pq 60</td><td>Brand</td><td>Commercial</td></tr>
+        <tr><td>Price premium</td><td>Earn premium through proof, not discount</td><td>NPM, ROMI, revenue</td><td class="num">npm 3.5% · romi 2.0x</td><td>SBU head</td><td>Financial</td></tr>
+        <tr><td>Search</td><td>Win branded and category search</td><td>Share of search, consideration</td><td class="num">sos 6% · cons 38</td><td>Digital</td><td>Technical</td></tr>
+        <tr><td>Channel conflict</td><td>Protect dealer margin vs price-led rivals</td><td>Dealer loyalty, share</td><td class="num">dloy 58</td><td>Sales</td><td>Commercial</td></tr>
+      </table>
+    </div>
+  </div>
+
+
+      <!-- ================= CONSUMER ================= -->
   <div class="tabpanel" id="panel-consumer">
+<div class="card"><h2>ICP deep dive — need, barrier, offer, KPI</h2>
+      <table class="tbl"><tr><th>ICP</th><th>Share</th><th>Job to be done</th><th>Barrier</th><th>Influencer</th><th>Offer</th><th>KPI</th><th>Survey question</th></tr>
+        <tr><td><b>01 Home Upgraders</b></td><td>60.1%</td><td>Upgrade quality at a fair price; trust the brand</td><td>Price vs proof; availability</td><td>Electrician / dealer</td><td>Accessible-premium package, warranty, proof</td><td>Preference, trust</td><td>“Which brand would you choose for your home upgrade?”</td></tr>
+        <tr><td><b>02 Dealers</b></td><td>100% invoiced</td><td>Margin, availability, credit, sell-through</td><td>Credit, fill rate, scheme</td><td>Dealer principal</td><td>Trade scheme, fill rate, credit terms</td><td>Dealer loyalty</td><td>“Would you recommend this brand to another dealer?”</td></tr>
+        <tr><td><b>03 Retailers</b></td><td>100% secondary</td><td>Sell-through, footfall, schemes</td><td>Shelf space, incentive</td><td>Retailer counter</td><td>POSM, retailer incentive, fast-moving SKUs</td><td>Distribution, share</td><td>“Is the brand available and selling in your outlet?”</td></tr>
+        <tr><td><b>04 Electricians</b></td><td>20.2%</td><td>Reliable product, easy install, recognition</td><td>Training, incentive, proof</td><td>Electrician recommendation</td><td>Training, loyalty points, certification</td><td>Recommendation</td><td>“Which brand do you recommend to your customers?”</td></tr>
+        <tr><td><b>05 Gen-Z</b></td><td>2.8%</td><td>Design, digital proof, EMI</td><td>Trust, affordability</td><td>Social / search</td><td>Digital-first range, EMI, creator proof</td><td>Digital, search</td><td>“Where did you discover the brand online?”</td></tr>
+      </table>
+    </div>
+
+    <div class="card"><h2>Consumer action plan — how the brand serves consumers</h2>
+      <table class="tbl"><tr><th>Action</th><th>ICP</th><th>Owner</th><th>Timeline</th><th>KPI</th><th class="num">Target</th><th>How measured</th><th>Gate</th></tr>
+        <tr><td>Build aided/TOMA awareness</td><td>Home Upgraders</td><td>Brand</td><td>FY27 Q3–Q4</td><td>Aided, TOMA</td><td class="num">35 / 12</td><td>Tracker n≥400</td><td>Financial</td></tr>
+        <tr><td>Prove quality and value</td><td>Home Upgraders</td><td>Brand</td><td>FY27 Q4</td><td>Preference, PQ</td><td class="num">35 / 60</td><td>Tracker</td><td>Commercial</td></tr>
+        <tr><td>Electrician loyalty program</td><td>Electricians</td><td>Marketing</td><td>FY27 Q3</td><td>Recommendation</td><td class="num">46</td><td>Electrician survey</td><td>Technical</td></tr>
+        <tr><td>Service and NPS</td><td>All</td><td>Service</td><td>Ongoing</td><td>NPS, trust</td><td class="num">26 / 65</td><td>CRM / tracker</td><td>Technical</td></tr>
+        <tr><td>Gen-Z digital</td><td>Gen-Z</td><td>Digital</td><td>FY27 Q4</td><td>Digital, search</td><td class="num">2.0 / 6%</td><td>Analytics</td><td>Technical</td></tr>
+      </table>
+    </div>
+
+    <div class="card"><h2>Consumer measurement — tracker spec</h2>
+      <table class="tbl"><tr><th>Element</th><th>Spec</th></tr>
+        <tr><td>Sample</td><td>n ≥ 400 per reported cut (ICP / region); ±4.9% at 95% (p=0.5)</td></tr>
+        <tr><td>Cadence</td><td>Quarterly core wave; annual deep-dive; wave-to-wave claims sized per D11</td></tr>
+        <tr><td>Questions</td><td>Aided/TOMA, consideration, preference, PQ, trust, NPS, electrician recommendation, purchase channel</td></tr>
+        <tr><td>Cuts</td><td>ICP-01/04/05, region, dealer vs retailer, user vs non-user</td></tr>
+        <tr><td>Status</td><td><span class="badge b-g">Gap</span> — not fielded. No estimates are presented as measured.</td></tr>
+      </table>
+    </div>
+
     <div class="card lens"><h2>Consumer Overview — ICP</h2><div class="lead">Consumer third. Five ICPs with revenue share, need, influencer and offer. ENOVAR pilot; other SBUs are Gap.</div>
       <div class="icps" id="icps"></div>
       <table class="tbl" id="icpTable"></table>
@@ -275,66 +305,9 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
   </div>
 
 
-    <div class="card"><h2>ICP deep dive — need, barrier, offer, KPI</h2>
-      <table class="tbl"><tr><th>ICP</th><th>Share</th><th>Job to be done</th><th>Barrier</th><th>Influencer</th><th>Offer</th><th>KPI</th><th>Survey question</th></tr>
-        <tr><td><b>01 Home Upgraders</b></td><td>60.1%</td><td>Upgrade quality at a fair price; trust the brand</td><td>Price vs proof; availability</td><td>Electrician / dealer</td><td>Accessible-premium package, warranty, proof</td><td>Preference, trust</td><td>“Which brand would you choose for your home upgrade?”</td></tr>
-        <tr><td><b>02 Dealers</b></td><td>100% invoiced</td><td>Margin, availability, credit, sell-through</td><td>Credit, fill rate, scheme</td><td>Dealer principal</td><td>Trade scheme, fill rate, credit terms</td><td>Dealer loyalty</td><td>“Would you recommend this brand to another dealer?”</td></tr>
-        <tr><td><b>03 Retailers</b></td><td>100% secondary</td><td>Sell-through, footfall, schemes</td><td>Shelf space, incentive</td><td>Retailer counter</td><td>POSM, retailer incentive, fast-moving SKUs</td><td>Distribution, share</td><td>“Is the brand available and selling in your outlet?”</td></tr>
-        <tr><td><b>04 Electricians</b></td><td>20.2%</td><td>Reliable product, easy install, recognition</td><td>Training, incentive, proof</td><td>Electrician recommendation</td><td>Training, loyalty points, certification</td><td>Recommendation</td><td>“Which brand do you recommend to your customers?”</td></tr>
-        <tr><td><b>05 Gen-Z</b></td><td>2.8%</td><td>Design, digital proof, EMI</td><td>Trust, affordability</td><td>Social / search</td><td>Digital-first range, EMI, creator proof</td><td>Digital, search</td><td>“Where did you discover the brand online?”</td></tr>
-      </table>
-    </div>
-
-    <div class="card"><h2>Consumer action plan — how the brand serves consumers</h2>
-      <table class="tbl"><tr><th>Action</th><th>ICP</th><th>Owner</th><th>Timeline</th><th>KPI</th><th class="num">Target</th><th>How measured</th><th>Gate</th></tr>
-        <tr><td>Build aided/TOMA awareness</td><td>Home Upgraders</td><td>Brand</td><td>FY27 Q3–Q4</td><td>Aided, TOMA</td><td class="num">35 / 12</td><td>Tracker n≥400</td><td>Financial</td></tr>
-        <tr><td>Prove quality and value</td><td>Home Upgraders</td><td>Brand</td><td>FY27 Q4</td><td>Preference, PQ</td><td class="num">35 / 60</td><td>Tracker</td><td>Commercial</td></tr>
-        <tr><td>Electrician loyalty program</td><td>Electricians</td><td>Marketing</td><td>FY27 Q3</td><td>Recommendation</td><td class="num">46</td><td>Electrician survey</td><td>Technical</td></tr>
-        <tr><td>Service and NPS</td><td>All</td><td>Service</td><td>Ongoing</td><td>NPS, trust</td><td class="num">26 / 65</td><td>CRM / tracker</td><td>Technical</td></tr>
-        <tr><td>Gen-Z digital</td><td>Gen-Z</td><td>Digital</td><td>FY27 Q4</td><td>Digital, search</td><td class="num">2.0 / 6%</td><td>Analytics</td><td>Technical</td></tr>
-      </table>
-    </div>
-
-    <div class="card"><h2>Consumer measurement — tracker spec</h2>
-      <table class="tbl"><tr><th>Element</th><th>Spec</th></tr>
-        <tr><td>Sample</td><td>n ≥ 400 per reported cut (ICP / region); ±4.9% at 95% (p=0.5)</td></tr>
-        <tr><td>Cadence</td><td>Quarterly core wave; annual deep-dive; wave-to-wave claims sized per D11</td></tr>
-        <tr><td>Questions</td><td>Aided/TOMA, consideration, preference, PQ, trust, NPS, electrician recommendation, purchase channel</td></tr>
-        <tr><td>Cuts</td><td>ICP-01/04/05, region, dealer vs retailer, user vs non-user</td></tr>
-        <tr><td>Status</td><td><span class="badge b-g">Gap</span> — not fielded. No estimates are presented as measured.</td></tr>
-      </table>
-    </div>
-
-  <!-- ================= KPI GATES ================= -->
+      <!-- ================= KPI GATES ================= -->
   <div class="tabpanel" id="panel-gates">
-    <div class="card" style="border-left:5px solid var(--gold)"><h2>What the brand must do — the three must-wins</h2><div class="lead">Market → Competition → Consumer, combined. If these three gates are met, the 5-year strategy (402.14 → 2,301.9 Cr; 3.9% → 8.7% share) is on track. Each must pass the Technical + Financial + Commercial gate before Develop.</div>
-      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
-        <div class="kpi"><div class="k">1 · Win the market</div><div class="v">Distribution → 15%</div><div class="s">Share 4.5% · revenue 402.14 Cr · dealer/retailer shelf · FY27</div></div>
-        <div class="kpi"><div class="k">2 · Win consideration</div><div class="v">SOV → 5% · ESOV +</div><div class="s">Preference 35 · perceived quality 60 · proof vs SSG/Walton · FY27-29</div></div>
-        <div class="kpi"><div class="k">3 · Win the consumer</div><div class="v">Electrician rec. → 46</div><div class="s">Aided 35 · NPS 26 · ICP-04 electrician · FY27-29</div></div>
-      </div>
-      <p class="note">Outcome gate: FY31 revenue <b>2,301.9 Cr</b> and share <b>8.7%</b>. Intermediate KPI gates (FY29/FY31) are Gap until the MD sets them; only revenue and share are known today. No invention.</p>
-    </div>
-    <div class="card"><h2>5-year KPI gates — what must be true</h2><div class="lead">The 5-year strategy is 402.14 → 2,301.9 Cr and 3.9% → 8.7% share. Each phase has a market, competition and consumer gate; the feasibility gate sits between Design and Develop. Later-phase KPIs are Gap until set — no invention.</div>
-      <table class="tbl"><tr><th>Phase</th><th>Market gate</th><th>Competition gate</th><th>Consumer gate</th><th>Process</th><th>Feasibility</th><th class="num">Revenue (Cr)</th><th class="num">Share</th></tr>
-        <tr><td><b>FY26-27 Foundation</b></td><td>Distribution 15%; share 4.5%</td><td>SOV 5%; ESOV positive</td><td>Aided 35; preference 35; NPS 26</td><td>Analyze → Design</td><td>Distribution + tracker viable</td><td class="num">402.14</td><td class="num">4.5%</td></tr>
-        <tr><td><b>FY27-28 Differentiation</b></td><td>Deeper retail; numeric distribution up</td><td>Differentiation proof vs SSG/Walton</td><td>Preference and trust up</td><td>Design → Develop</td><td>Gate per initiative</td><td class="num">Gap</td><td class="num">Gap</td></tr>
-        <tr><td><b>FY28-29 Premiumization</b></td><td>Premium range in top outlets</td><td>Price premium earned; ESOV sustained</td><td>Perceived quality and preference</td><td>Develop → Implement</td><td>Techno-commercial viability</td><td class="num">1,512</td><td class="num">Gap</td></tr>
-        <tr><td><b>FY29-30 Portfolio</b></td><td>Category expansion; portfolio width</td><td>Share gains in adjacent categories</td><td>Cross-sell; NPS</td><td>Implement → Analyze</td><td>Gate per category</td><td class="num">Gap</td><td class="num">Gap</td></tr>
-        <tr><td><b>FY30-31 Leadership</b></td><td>Top-tier distribution and availability</td><td>Top-3 share; SOV leadership</td><td>Preference and advocacy leadership</td><td>Implement</td><td>Full-funnel viable</td><td class="num">2,301.9</td><td class="num">8.7%</td></tr>
-      </table>
-    </div>
-    <div class="card"><h2>KPI navigation — each KPI's gate</h2><div class="lead">21 KPIs. FY27 gates are the ALEL scorecard targets; FY29/FY31 are Gap except revenue and share. Direction is the expected movement when the mapped lever is addressed.</div>
-      <div class="filters" id="kpiFilters"></div>
-      <table class="tbl" id="kpiTable"></table>
-    </div>
-    <div class="gate"><h3 style="font-size:13px;color:var(--navy);margin-bottom:2px">Feasibility gate — Technical + Financial + Commercial → techno-commercial viability</h3><div class="note">Draft — not assessed. Blank = not passed; all three pass = viable.</div>
-      <table><thead><tr><th>Initiative</th><th>Technical</th><th>Financial</th><th>Commercial</th><th>Verdict</th><th>Owner</th></tr></thead><tbody id="gateBody"></tbody></table>
-    </div>
-  </div>
-
-
-    <div class="card"><h2>Feasibility criteria — what “pass” means</h2>
+<div class="card"><h2>Feasibility criteria — what “pass” means</h2>
       <table class="tbl"><tr><th>Check</th><th>Criteria</th><th>Evidence required</th><th>Fail action</th></tr>
         <tr><td><b>Technical</b></td><td>Capability, capacity, compliance, data availability</td><td>Plant/line confirmation, BDS/quality certificate, data source</td><td>Redesign or defer</td></tr>
         <tr><td><b>Financial</b></td><td>Budget, payback, ROMI, cash</td><td>Costed plan, budget line, payback model</td><td>Re-scope or stop</td></tr>
@@ -371,7 +344,34 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
       </table>
     </div>
 
-  <!-- ================= FRAMEWORK ================= -->
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>What the brand must do — the three must-wins</h2><div class="lead">Market → Competition → Consumer, combined. If these three gates are met, the 5-year strategy (402.14 → 2,301.9 Cr; 3.9% → 8.7% share) is on track. Each must pass the Technical + Financial + Commercial gate before Develop.</div>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi"><div class="k">1 · Win the market</div><div class="v">Distribution → 15%</div><div class="s">Share 4.5% · revenue 402.14 Cr · dealer/retailer shelf · FY27</div></div>
+        <div class="kpi"><div class="k">2 · Win consideration</div><div class="v">SOV → 5% · ESOV +</div><div class="s">Preference 35 · perceived quality 60 · proof vs SSG/Walton · FY27-29</div></div>
+        <div class="kpi"><div class="k">3 · Win the consumer</div><div class="v">Electrician rec. → 46</div><div class="s">Aided 35 · NPS 26 · ICP-04 electrician · FY27-29</div></div>
+      </div>
+      <p class="note">Outcome gate: FY31 revenue <b>2,301.9 Cr</b> and share <b>8.7%</b>. Intermediate KPI gates (FY29/FY31) are Gap until the MD sets them; only revenue and share are known today. No invention.</p>
+    </div>
+    <div class="card"><h2>5-year KPI gates — what must be true</h2><div class="lead">The 5-year strategy is 402.14 → 2,301.9 Cr and 3.9% → 8.7% share. Each phase has a market, competition and consumer gate; the feasibility gate sits between Design and Develop. Later-phase KPIs are Gap until set — no invention.</div>
+      <table class="tbl"><tr><th>Phase</th><th>Market gate</th><th>Competition gate</th><th>Consumer gate</th><th>Process</th><th>Feasibility</th><th class="num">Revenue (Cr)</th><th class="num">Share</th></tr>
+        <tr><td><b>FY26-27 Foundation</b></td><td>Distribution 15%; share 4.5%</td><td>SOV 5%; ESOV positive</td><td>Aided 35; preference 35; NPS 26</td><td>Analyze → Design</td><td>Distribution + tracker viable</td><td class="num">402.14</td><td class="num">4.5%</td></tr>
+        <tr><td><b>FY27-28 Differentiation</b></td><td>Deeper retail; numeric distribution up</td><td>Differentiation proof vs SSG/Walton</td><td>Preference and trust up</td><td>Design → Develop</td><td>Gate per initiative</td><td class="num">Gap</td><td class="num">Gap</td></tr>
+        <tr><td><b>FY28-29 Premiumization</b></td><td>Premium range in top outlets</td><td>Price premium earned; ESOV sustained</td><td>Perceived quality and preference</td><td>Develop → Implement</td><td>Techno-commercial viability</td><td class="num">1,512</td><td class="num">Gap</td></tr>
+        <tr><td><b>FY29-30 Portfolio</b></td><td>Category expansion; portfolio width</td><td>Share gains in adjacent categories</td><td>Cross-sell; NPS</td><td>Implement → Analyze</td><td>Gate per category</td><td class="num">Gap</td><td class="num">Gap</td></tr>
+        <tr><td><b>FY30-31 Leadership</b></td><td>Top-tier distribution and availability</td><td>Top-3 share; SOV leadership</td><td>Preference and advocacy leadership</td><td>Implement</td><td>Full-funnel viable</td><td class="num">2,301.9</td><td class="num">8.7%</td></tr>
+      </table>
+    </div>
+    <div class="card"><h2>KPI navigation — each KPI's gate</h2><div class="lead">21 KPIs. FY27 gates are the ALEL scorecard targets; FY29/FY31 are Gap except revenue and share. Direction is the expected movement when the mapped lever is addressed.</div>
+      <div class="filters" id="kpiFilters"></div>
+      <table class="tbl" id="kpiTable"></table>
+    </div>
+    <div class="gate"><h3 style="font-size:13px;color:var(--navy);margin-bottom:2px">Feasibility gate — Technical + Financial + Commercial → techno-commercial viability</h3><div class="note">Draft — not assessed. Blank = not passed; all three pass = viable.</div>
+      <table><thead><tr><th>Initiative</th><th>Technical</th><th>Financial</th><th>Commercial</th><th>Verdict</th><th>Owner</th></tr></thead><tbody id="gateBody"></tbody></table>
+    </div>
+  </div>
+
+
+      <!-- ================= FRAMEWORK ================= -->
   <div class="tabpanel" id="panel-framework">
     <div class="card"><h2>Analyze → Design → Develop → Implement</h2><div class="lead">The MD's work cycle. Every MMS feature maps to a lens, a stage or a rail (D32).</div>
       <div class="process">
