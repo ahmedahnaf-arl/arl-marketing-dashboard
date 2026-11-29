@@ -75,6 +75,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
     <button class="tab" data-tab="consumer" onclick="showTab('consumer')">3 · Consumer Overview</button>
     <button class="tab" data-tab="gates" onclick="showTab('gates')">KPI Gates — 5-Year Strategy</button>
     <button class="tab" data-tab="findings" onclick="showTab('findings')">Findings</button>
+    <button class="tab" data-tab="recommendations" onclick="showTab('recommendations')">Recommendations</button>
     <button class="tab" data-tab="simulators" onclick="showTab('simulators')">Simulators</button>
     <button class="tab" data-tab="operate" onclick="showTab('operate')">Operate the Model</button>
     <button class="tab" data-tab="framework" onclick="showTab('framework')">Analyze → Implement</button>
@@ -536,6 +537,95 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
       </table>
       <p class="note">Qualitative sources: 4P marketing mix (product, price, place, promotion; Wikipedia, accessed 2026-11-29); demand generation / buyer journey (awareness → interest → consideration → purchase → advocacy); MMS data and ICP v1.1.</p>
     </div>
+  </div>
+
+  <!-- ================= RECOMMENDATIONS ================= -->
+  <div class="tabpanel" id="panel-recommendations">
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>Recommendations — the ALEL/ENOVAR decision set</h2><div class="lead">These are the decisions the model produces, not activities. Each has a question, evidence, options, a gate verdict, RAPID rights, the KPI it should move, and the open questions still to answer.</div>
+      <table class="tbl"><tr><th>#</th><th>Recommendation</th><th>Verdict</th><th>Index</th><th>Owner</th><th>Date</th><th>Measure</th><th>Next question</th></tr>
+        <tr><td>R1</td><td>Distribution expansion</td><td><span class="badge b-r">Hold</span></td><td>BPI</td><td>SBU Head</td><td>2026-12-19</td><td>Distribution 15%</td><td>What is the cost per outlet and the fill-rate baseline?</td></tr>
+        <tr><td>R2</td><td>Electrician + value pack</td><td><span class="badge b-a">Viable — run first</span></td><td>BEI/BHI</td><td>SBU Head</td><td>2026-12-19</td><td>Recommendation 46; preference 35</td><td>What incentive size and certification standard?</td></tr>
+        <tr><td>R3</td><td>SOV / differentiation</td><td><span class="badge b-r">Hold</span></td><td>BHI/BPI</td><td>SBU Head</td><td>2027-01-15</td><td>SOV 5; ESOV +0.5</td><td>Which channel mix and what proof?</td></tr>
+        <tr><td>R4</td><td>Premium line / premium move</td><td><span class="badge b-e">Gate</span></td><td>BEI/BPI</td><td>Owner D33</td><td>Gate</td><td>NPM 3.5; PQ 60</td><td>What is willingness to pay and cannibalisation?</td></tr>
+        <tr><td>R5</td><td>Competitor response</td><td><span class="badge b-e">Trigger</span></td><td>BPI/BHI</td><td>SBU Head</td><td>On trigger</td><td>NPM, share, SOV</td><td>What are the trigger thresholds and response budget?</td></tr>
+        <tr><td>R6</td><td>Measurement baseline</td><td><span class="badge b-g">Phase 2</span></td><td>All</td><td>SBU Head</td><td>Phase 2</td><td>Coverage ≥40/100</td><td>Which KPIs first, at what sample and cadence?</td></tr>
+      </table>
+    </div>
+
+    <div class="card"><h2>R1 · Distribution expansion</h2>
+      <table class="tbl"><tr><th>Question</th><td>Should ALEL fund a distribution push now (DBs + retailers) to close the 3-point gap?</td></tr>
+        <tr><th>Evidence</th><td>Distribution 12% → 15%; ~5,500 → 9,000 retailers (3,500 gap); 255 DBs; revenue YTD 111.39 Cr vs FY27 402.14 Cr.</td></tr>
+        <tr><th>Options</th><td>A. Add DBs (cost Gap) · B. Retailer activation · C. Fill-rate first (SCM)</td></tr>
+        <tr><th>Gate</th><td>Technical <span class="badge b-a">Pass</span> · Financial <span class="badge b-g">Gap</span> (cost not costed) · Commercial <span class="badge b-a">Pass</span> → <span class="v hold">Hold/Rework</span></td></tr>
+        <tr><th>RAPID</th><td>D: SBU Head · R: Brand Custodian · A: Finance, SCM · I: Sales, BI · P: Sales/RTM</td></tr>
+        <tr><th>KPI effect</th><td>Distribution +3; share +0.4; revenue path to 402.14 Cr (Estimate)</td></tr>
+        <tr><th>Owner/date/measure</th><td>Gap · 2026-12-19 · Distribution 15%</td></tr>
+        <tr><th>Risks</th><td>Cost per outlet unknown; fill rate; channel conflict; cannibalisation</td></tr>
+        <tr><th>Open questions</th><td>Unit economics per outlet? Cost to serve? Fill-rate baseline? Which territories first? What is the exit rule if coverage stalls?</td></tr>
+      </table></div>
+
+    <div class="card"><h2>R2 · Electrician + value pack</h2>
+      <table class="tbl"><tr><th>Question</th><td>Should ALEL run an electrician loyalty and value-pack program first?</td></tr>
+        <tr><th>Evidence</th><td>ICP-04 Electricians 20.2%; recommendation 40 → 46; preference 30 → 35; PQ 55 → 60; budget 14.52 Cr; spend YTD 3.62 vs pack 6.81.</td></tr>
+        <tr><th>Options</th><td>A. Training/certification · B. Loyalty points · C. Value pack + warranty proof</td></tr>
+        <tr><th>Gate</th><td>Technical <span class="badge b-a">Pass</span> · Financial <span class="badge b-a">Pass</span> · Commercial <span class="badge b-a">Pass</span> → <span class="v ok">Techno-commercially viable</span></td></tr>
+        <tr><th>RAPID</th><td>D: SBU Head · R: Brand Custodian · A: Finance · I: MI, Sales, HR · P: Marketing</td></tr>
+        <tr><th>KPI effect</th><td>Recommendation +6; preference +2; share +0.2 (Estimate)</td></tr>
+        <tr><th>Owner/date/measure</th><td>Gap · 2026-12-19 · Recommendation 46; preference 35</td></tr>
+        <tr><th>Risks</th><td>Incentive abuse; training capacity; measurement of recommendation; budget line</td></tr>
+        <tr><th>Open questions</th><td>What incentive size? What certification standard? How many electricians? How is recommendation measured at n≥400? Which budget line?</td></tr>
+      </table></div>
+
+    <div class="card"><h2>R3 · SOV / differentiation</h2>
+      <table class="tbl"><tr><th>Question</th><td>Should ALEL raise SOV and differentiation proof against SSG/Walton now?</td></tr>
+        <tr><th>Evidence</th><td>SOV 4 → 5; ESOV +0.1 → +0.5; share 3.9 → 4.5; gap to SSG 21.4% is 17.5 pts; share of search 5 → 6.</td></tr>
+        <tr><th>Options</th><td>A. Mass TVC · B. Digital/search · C. Differentiation proof (PQ/preference)</td></tr>
+        <tr><th>Gate</th><td>Technical <span class="badge b-a">Pass</span> · Financial <span class="badge b-a">Pass</span> · Commercial <span class="badge b-g">Gap</span> (preference unmeasured) → <span class="v hold">Hold/Rework</span> (tracker first)</td></tr>
+        <tr><th>RAPID</th><td>D: SBU Head · R: Brand Custodian · A: Finance · I: MI · P: Media/Digital</td></tr>
+        <tr><th>KPI effect</th><td>SOV +1; ESOV +0.4; share +0.3 (Estimate)</td></tr>
+        <tr><th>Owner/date/measure</th><td>Gap · 2027-01-15 · SOV 5; ESOV +0.5</td></tr>
+        <tr><th>Risks</th><td>Media inflation; competitor response; weak proof; frequency waste</td></tr>
+        <tr><th>Open questions</th><td>Which channel mix? Reach/frequency target? What proof asset? What ESOV threshold justifies spend?</td></tr>
+      </table></div>
+
+    <div class="card"><h2>R4 · Premium line / premium move</h2>
+      <table class="tbl"><tr><th>Question</th><td>Should ALEL launch a premium line or move price on proven SKUs?</td></tr>
+        <tr><th>Evidence</th><td>PQ 55 → 60; preference 30 → 35; NPM 2.5% → 3.5%; price index 100 vs SSG 105, Walton 95, RFL 90; premium readiness level Gap.</td></tr>
+        <tr><th>Options</th><td>A. Premium SKU · B. Premium pack · C. Price increase on proven SKUs</td></tr>
+        <tr><th>Gate</th><td>Technical <span class="badge b-a">Pass</span> · Financial <span class="badge b-g">Gap</span> (margin/cost) · Commercial <span class="badge b-g">Gap</span> (WTP) → <span class="v hold">Hold</span> until Premium Readiness level 3</td></tr>
+        <tr><th>RAPID</th><td>D: Owner designated (D33) · R: Brand Custodian · A: CFO, Sales · I: MI, ERP · P: Sales</td></tr>
+        <tr><th>KPI effect</th><td>NPM +1; PQ +5; revenue mix shift (Estimate)</td></tr>
+        <tr><th>Owner/date/measure</th><td>Gap · At readiness level 3 · NPM 3.5; PQ 60</td></tr>
+        <tr><th>Risks</th><td>Volume loss; price war; brand dilution; cost not proven</td></tr>
+        <tr><th>Open questions</th><td>What is willingness to pay? Cost to serve? Cannibalisation? Which SKUs? What evidence proves level 3?</td></tr>
+      </table></div>
+
+    <div class="card"><h2>R5 · Competitor response</h2>
+      <table class="tbl"><tr><th>Question</th><td>How should ALEL respond if SSG cuts price, Walton runs a TVC, or RFL runs a dealer scheme?</td></tr>
+        <tr><th>Evidence</th><td>SSG 21.4%, Walton 11.9%, RFL 5.4%; ENOVAR 3.9%; SOV 4%; ESOV +0.1; dealer loyalty 52; price index 100.</td></tr>
+        <tr><th>Options</th><td>A. Hold price + value proof · B. Counter SOV · C. Dealer loyalty program · D. Specifier/electrician program</td></tr>
+        <tr><th>Gate</th><td>Per trigger: Technical Pass; Financial/Commercial checked case by case → <span class="badge b-e">Trigger</span></td></tr>
+        <tr><th>RAPID</th><td>D: SBU Head · R: Brand Custodian · A: Finance · I: MI, Sales · P: Media/Sales</td></tr>
+        <tr><th>KPI effect</th><td>NPM, share, SOV, dealer loyalty (direction depends on trigger)</td></tr>
+        <tr><th>Owner/date/measure</th><td>Gap · On trigger · NPM / share / SOV</td></tr>
+        <tr><th>Risks</th><td>Margin erosion; escalation; response too slow</td></tr>
+        <tr><th>Open questions</th><td>What triggers the response? What is the response budget? Escalation rule? Which competitor first?</td></tr>
+      </table></div>
+
+    <div class="card"><h2>R6 · Measurement baseline</h2>
+      <table class="tbl"><tr><th>Question</th><td>What must we measure first to make R1–R5 real?</td></tr>
+        <tr><th>Evidence</th><td>12/13 SBUs no KPI-level index; ENOVAR coverage 11.67/14.17; tracker absent; SOV/price/CRM absent; marketing 3.62 vs 6.81.</td></tr>
+        <tr><th>Options</th><td>A. Tracker n≥400 · B. SOV/media · C. Price index · D. CRM</td></tr>
+        <tr><th>Gate</th><td>LLN rail (n≥400); Financial checked; Phase-2 tools deferred (D48) → <span class="badge b-g">Phase 2</span></td></tr>
+        <tr><th>RAPID</th><td>D: SBU Head · R: Brand Custodian · A: Finance · I: MI, BI · P: MI</td></tr>
+        <tr><th>KPI effect</th><td>Moves perception KPIs from Estimate/Gap to Actual; raises coverage</td></tr>
+        <tr><th>Owner/date/measure</th><td>Gap · Phase 2 · Coverage ≥40/100</td></tr>
+        <tr><th>Risks</th><td>Budget; sample validity; timing; vendor quality</td></tr>
+        <tr><th>Open questions</th><td>Which KPIs first? Sample per cut? Cadence? Vendor? Budget line? How will the movement log be maintained?</td></tr>
+      </table></div>
+
+    <div class="card"><h2>How to use this tab</h2><p class="note">Open the SBU Workspace to see the same decisions per SBU; open MDMF for the RAPID/evidence/cadence governance; use the Findings tab to see how each activity moves the KPI. Every recommendation ends with an owner, a date and a measure — no decision without them.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="./sbu-workspace.html" style="text-decoration:none">Open SBU Workspace →</a><a class="btn" href="./mdmf.html" style="text-decoration:none">Open MDMF →</a></div></div>
   </div>
 
   <!-- ================= SIMULATORS ================= -->
