@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKIJ MMS — SBU Decision Workspace (13 SBUs)</title>
+<style>
+:root{--navy:#0B1B33;--navy2:#0F2A47;--blue:#1F4E79;--gold:#C9A227;--bg:#F4F6FA;--card:#fff;--ink:#15202B;--mut:#5A6B7C;--line:#E6EBF2;--green:#1E6B3C;--amber:#C87E1A;--red:#A61C1C;--teal:#2E7D6B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .brand{font-weight:800;font-size:15px}.topbar .brand b{color:var(--gold)}
+.topbar .pill{font-size:10px;font-weight:800;background:var(--gold);color:var(--navy);padding:3px 9px;border-radius:20px;letter-spacing:.4px}
+.topbar .spacer{flex:1}.topbar label{font-size:10px;color:#9FB2C8;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+select{border:1px solid #2a4466;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:700;background:#fff;color:var(--navy)}
+.btn{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.portal-nav{display:flex;gap:6px;flex-wrap:wrap;background:#0B1B33;padding:8px 18px;border-bottom:1px solid #1c3350}.portal-nav a{color:#C7D6E8;text-decoration:none;font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px}.portal-nav a:hover{background:rgba(255,255,255,.12);color:#fff}.portal-nav a.on{background:var(--gold);color:var(--navy)}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px 80px}
+.banner{background:linear-gradient(120deg,var(--navy),var(--blue));border-radius:14px;color:#fff;padding:20px 24px;margin-bottom:14px}
+.banner h1{font-size:20px;font-weight:800}.banner .sub{font-size:12.5px;color:#C7D6E8;margin-top:6px;line-height:1.6}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 1px 3px rgba(16,42,67,.08),0 8px 24px rgba(16,42,67,.06);margin-bottom:14px}
+.card h2{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px}.card .lead{font-size:12px;color:var(--mut);line-height:1.55;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:11px;padding:10px 12px}.kpi .k{font-size:9.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.4px}.kpi .v{font-size:19px;font-weight:800;margin-top:3px}.kpi .s{font-size:10px;color:var(--mut)}
+.badge{font-size:9px;font-weight:800;padding:2px 7px;border-radius:10px;white-space:nowrap}.b-a{background:#E4F2EA;color:var(--green)}.b-e{background:#FCF3E2;color:var(--amber)}.b-g{background:#EEF1F6;color:#5A6B7C}.b-r{background:#FCEBEB;color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}.tbl th,.tbl td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{background:var(--navy);color:#fff;font-size:9.5px;text-transform:uppercase;letter-spacing:.3px}.tbl td.num,.tbl th.num{text-align:right}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}@media(max-width:1000px){.three{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}.box h3{font-size:12px;color:var(--navy);margin-bottom:6px}.box p{font-size:11.5px;color:var(--mut);line-height:1.55}
+.note{font-size:11px;color:var(--mut);line-height:1.55}
+.v{font-weight:800;font-size:11px;padding:3px 8px;border-radius:10px;white-space:nowrap}.v.ok{background:#E4F2EA;color:var(--green)}.v.hold{background:#FCEBEB;color:var(--red)}
+
+.hbar{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;margin:4px 0;font-size:11px}
+.hbar .track{background:#EEF1F6;border-radius:5px;height:13px;overflow:hidden}
+.hbar .fill{height:100%;background:var(--blue);border-radius:5px}
+.hbar .fill.t{background:var(--gold)}
+.hbar .val{text-align:right;font-weight:700}
+.track.mini{height:7px}
+
+footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top:1px solid var(--line);margin-top:24px}
+@media print{.topbar,.portal-nav,.btn{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">SBU DECISION WORKSPACE</span><span class="spacer"></span><label for="sbu">SBU</label><select id="sbu" onchange="setSbu(this.value)"></select><button class="btn" onclick="window.print()">Print / PDF</button></div>
+<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-framework.html">MD Framework</a><a href="./mdmf.html">MDMF</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./sbu-decision-base.html">SBU Decision Base</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
+<div class="wrap">
+  <div class="banner"><h1>SBU Decision Workspace — all 13 SBUs</h1><div class="sub">Each Brand Custodian monitors their brand's indicators and gets a clear “what to do next” output tied to <b>Brand Equity (BEI)</b>, <b>Brand Health (BHI)</b> and <b>Brand Performance (BPI)</b>. Market → Competition → Consumer, then Analyze → Design → Develop → Implement. Diagnostic — not the official scorecard (D28).</div></div>
+
+  <div id="groupView">
+    <div class="card"><h2>Portfolio view — choose an SBU</h2><div class="lead">Every SBU, its latest Actuals, health, KPI-index status and the first decision the rules produce. Open an SBU to work its full workspace.</div>
+      <div class="kpis" id="groupKpis"></div>
+      <table class="tbl" id="groupTable"></table>
+      <div id="groupCharts" style="margin-top:12px"></div>
+      <p class="note">Rules engine: share gap, distribution baseline, health program, revenue acceleration, competitor/ICP capture, KPI coverage. Index is shown only where KPI-level data exists (Cement); otherwise Gap + coverage.</p>
+    </div>
+  </div>
+
+  <div id="sbuView" style="display:none">
+    <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 id="sbuName">SBU</h2><button class="btn" onclick="setSbu('group')">← Back to portfolio</button></div>
+      <div class="kpis" id="sbuKpis"></div>
+    </div>
+
+    <div class="card"><h2>Revenue, marketing &amp; share</h2><div id="finCharts"></div></div>
+    <div class="card"><h2>Competition &amp; consumer</h2><div class="two"><div id="compChart"></div><div id="icpChart"></div></div></div>
+    <div class="card"><h2>KPI progress</h2><div id="kpiBars"></div></div>
+
+    <div class="card"><h2>Market · Competition · Consumer — the SBU's current scenario</h2>
+      <div class="three">
+        <div class="box"><h3>Market</h3><p id="lensMarket"></p></div>
+        <div class="box"><h3>Competition</h3><p id="lensCompetition"></p></div>
+        <div class="box"><h3>Consumer (ICP)</h3><p id="lensConsumer"></p></div>
+      </div>
+    </div>
+
+    <div class="card"><h2>Brand KPI index</h2><div class="lead">BEI / BHI / BPI are shown only when KPI-level data exists (D36). Otherwise Gap + coverage; the decision rules still work from the available indicators.</div>
+      <div class="kpis" id="indexCards"></div>
+    </div>
+
+    <div class="card"><h2>KPI monitor — what the custodian tracks</h2>
+      <table class="tbl" id="kpiTable"></table>
+      <p class="note">For SBUs without a KPI baseline, the monitor shows the 21 KPIs as Gap until the custodian sets them (tracker n≥400 / ERP).</p>
+    </div>
+
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>Decision output — what to do next</h2><div class="lead">The rules rank the actions by urgency and map each to the index dimension it should move. Owner, gate and measure are included.</div>
+      <table class="tbl" id="actionTable"></table>
+    </div>
+
+    <div class="card"><h2>Decision brief — the first action</h2>
+      <table class="tbl" id="briefTable"></table>
+      <p class="note">A decision is only real with an owner, a date and a measure. The custodian logs the outcome; the MD approves official score/incentive changes (D28).</p>
+    </div>
+  </div>
+</div>
+<footer>SBU Decision Workspace · 13 SBUs · Market/Competition/Consumer + KPI index + rules-based decisions · Data: 2026-11-29 · Diagnostic, not the official scorecard (D28).</footer>
+<script>
+var D={
+ cement:{name:'Akij Cement (ACCL)',fy:1966.83,ytd:779.11,mkt:53.54,share:4.51,shareT:8.5,health:62,mat:'L1',comp:'Shah, Crown, Seven Rings, Bashundhara',comps:[],icps:[],dist:null,tam:'~42,600 (implied)',idx:{label:'KPI-level · 56/51/51/52',cov:0,kind:'kpi'}},
+ ispot:{name:'Akij Ispat',fy:1348.37,ytd:478.12,mkt:4.22,share:2.9,shareT:10.5,health:63,mat:'L2',comp:'BSRM, AKS, GPH',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}},
+ readymix:{name:'AKIJ Readymix',fy:364.25,ytd:183.99,mkt:0.77,share:4.5,shareT:20,health:60,mat:'L2',comp:'Shah RMC, Lafarge',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}},
+ essential:{name:'AKIJ Essential',fy:3234.75,ytd:823.29,mkt:6.83,share:null,shareT:null,health:64,mat:'L2',comp:'Pran, Fresh, Radhuni',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}},
+ feed:{name:'Akij Feed',fy:920.1,ytd:545.00,mkt:2.82,share:2,shareT:9.2,health:70,mat:'L4',comp:'CP, Nourish, Index, ACI',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}},
+ enovar:{name:'ENOVAR (ALEL)',fy:136.39,ytd:111.39,mkt:3.62,share:3.9,shareT:8.7,health:65,mat:'L2',comp:'SSG, Walton, RFL, MEP',comps:[['SSG',21.4],['Walton',11.9],['ENOVAR',3.9],['RFL',5.4],['MEP',null]],icps:['Home Upgraders 60.1%','Dealers (100% invoiced)','Retailers (100% secondary)','Electricians 20.2%','Gen-Z 2.8%'],dist:12,tam:'14,386',idx:{label:'Gap · 11.67',cov:11.67,kind:'gap'}},
+ benzol:{name:'Benzol Lubricants',fy:123.12,ytd:24.40,mkt:0.63,share:null,shareT:null,health:48,mat:'L2',comp:'Castrol, Shell, Total',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}},
+ tyres:{name:'Tyres (AAIL)',fy:14.65,ytd:-24.02,mkt:0.29,share:0.3,shareT:30,health:46,mat:'L1',comp:'CEAT, MRF, Apollo',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}},
+ orca:{name:'ORCA',fy:4.55,ytd:4.13,mkt:0.13,share:1,shareT:6,health:54,mat:'L1',comp:'Transcom, RANGS, Daraz',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}},
+ air:{name:'AKIJ AIR',fy:1.73,ytd:-2.74,mkt:0.04,share:0.8,shareT:3,health:56,mat:'L2',comp:'ShareTrip, Flyhub, GoZayaan',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}},
+ nextjobz:{name:'Nextjobz',fy:0.22,ytd:1.12,mkt:1.94,share:2,shareT:27,health:50,mat:'L1',comp:'BDJobs, LinkedIn',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}},
+ pharmacy:{name:'AKIJ Pharmacy',fy:34.02,ytd:37.65,mkt:0.19,share:null,shareT:'600 outlets',health:46,mat:'Growth',comp:'Lazz, Agora',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}},
+ mediplex:{name:'Akij Mediplex',fy:0.03,ytd:1.26,mkt:0.25,share:null,shareT:'new entrant',health:44,mat:'L1',comp:'Labaid, Popular',comps:[],icps:[],dist:null,tam:null,idx:{label:'Gap · 0.00',cov:0,kind:'gap'}}
+};
+
+D.cement.budget=22.87; D.ispot.budget=18.91; D.readymix.budget=5.40; D.enovar.budget=14.52;
+D.orca.budget=3.68; D.air.budget=2.46; D.nextjobz.budget=1.46; D.mediplex.budget=1.71;
+D.enovar.icpMix=[['Home Upgraders',60.1],['Electricians',20.2],['Gen-Z',2.8],['Other',16.8]];
+
+var KPI=[['Aided awareness','D1',30,35],['TOMA','D1',8,12],['Perceived quality','D1',55,60],['Brand preference','D1',30,35],['Dealer loyalty','D1',52,58],['Recommendation','D1',40,46],['Brand trust','D1',60,65],['Consideration','D2',32,38],['NPS','D2',20,26],['SOV','D3',4,5],['Share of search','D3',5,6],['Market share','D4',3.9,4.5],['Volume growth','D4',30,40],['Distribution','D4',12,15],['Revenue','D5',136.39,402.14],['NPM','D5',2.5,3.5],['ROMI','D5',1.5,2.0],['Digital','D6',1.5,2.0],['Guideline','D7',70,80],['Campaign','D7',62,68],['Budget efficiency','D7',80,85]];
+var CUR='group';
+function fmt(n,u){if(n==null)return '—';return (typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):n)+(u||'');}
+function badge(s){var c=s==='Actual'?'b-a':s==='Estimate'?'b-e':'b-g';return '<span class="badge '+c+'">'+s+'</span>';}
+function setSbu(k){CUR=k; render();}
+function actions(d){
+ var A=[];
+ if(typeof d.share==='number'&&typeof d.shareT==='number'&&d.share<d.shareT) A.push({p:1,a:'Close share gap',dim:'Market / Competition',kpi:'msh, SOV',dir:'↑',ev:'Actual/Estimate',own:'SBU Head',gate:'Commercial',m:'Share '+d.shareT+'%'});
+ if(d.dist==null) A.push({p:2,a:'Establish distribution baseline',dim:'Market (D4)',kpi:'dist',dir:'Gap',ev:'Gap',own:'Sales + BI',gate:'Data',m:'Outlets billed ÷ universe'});
+ if(d.health<65) A.push({p:3,a:'Brand health program',dim:'Health (D1/D2)',kpi:'aided, pref, NPS',dir:'↑',ev:'Estimate',own:'Brand Custodian',gate:'Financial',m:'Health ≥65'});
+ if(typeof d.fy==='number'&&typeof d.ytd==='number'&&d.ytd<d.fy*0.6) A.push({p:4,a:'Revenue acceleration',dim:'Performance (D5)',kpi:'rev',dir:'↑',ev:'Actual',own:'SBU Head',gate:'Financial',m:'FY target'});
+ if(!d.comps.length) A.push({p:5,a:'Competitor share baseline',dim:'Positioning (D3)',kpi:'sov, msh',dir:'Gap',ev:'Gap',own:'MI',gate:'Data',m:'Competitor shares'});
+ if(!d.icps.length) A.push({p:6,a:'Capture ICP + influencer map',dim:'Health / Equity',kpi:'cons, pref',dir:'Gap',ev:'Gap',own:'Brand Custodian + MI',gate:'Data',m:'ICP coverage'});
+ if(d.idx.cov<40) A.push({p:7,a:'Close KPI coverage gap',dim:'All indices',kpi:'21 KPIs',dir:'Gap',ev:'Gap',own:'MI + BI',gate:'LLN n≥400',m:'Coverage ≥40/100'});
+ return A.sort(function(a,b){return a.p-b.p;}).slice(0,3);
+}
+function render(){
+ var sel=document.getElementById('sbu');
+ sel.innerHTML='<option value="group"'+(CUR==='group'?' selected':'')+'>Group — all 13 SBUs</option>'+Object.keys(D).map(function(k){return '<option value="'+k+'"'+(k===CUR?' selected':'')+'>'+D[k].name+'</option>';}).join('');
+ document.getElementById('groupView').style.display=CUR==='group'?'block':'none';
+ document.getElementById('sbuView').style.display=CUR==='group'?'none':'block';
+ if(CUR==='group'){renderGroup();renderGroupCharts();}else{renderSbu(D[CUR]);renderSbuCharts(D[CUR]);}
+}
+function renderGroup(){
+ var keys=Object.keys(D), fy=0,ytd=0,h=0;
+ keys.forEach(function(k){fy+=D[k].fy;ytd+=D[k].ytd;h+=D[k].health;});
+ document.getElementById('groupKpis').innerHTML=
+  '<div class="kpi"><div class="k">SBUs</div><div class="v">13</div><div class="s">all active</div></div>'+
+  '<div class="kpi"><div class="k">FY25-26 revenue</div><div class="v">'+fy.toLocaleString('en-US',{maximumFractionDigits:0})+' Cr</div><div class="s">ERP</div></div>'+
+  '<div class="kpi"><div class="k">FY26-27 YTD</div><div class="v">'+ytd.toLocaleString('en-US',{maximumFractionDigits:0})+' Cr</div><div class="s">ERP</div></div>'+
+  '<div class="kpi"><div class="k">Avg health</div><div class="v">'+(h/keys.length).toFixed(0)+'</div><div class="s">Estimate</div></div>'+
+  '<div class="kpi"><div class="k">KPI-level indices</div><div class="v">1 / 13</div><div class="s">Cement only</div></div>';
+ document.getElementById('groupTable').innerHTML='<tr><th>SBU</th><th class="num">FY25-26</th><th class="num">YTD</th><th class="num">Share</th><th class="num">Health</th><th>KPI index</th><th>First decision</th><th></th></tr>'+
+  keys.map(function(k){var d=D[k],a=actions(d)[0];return '<tr><td><b>'+d.name+'</b></td><td class="num">'+fmt(d.fy)+'</td><td class="num">'+fmt(d.ytd)+'</td><td class="num">'+(d.share!=null?d.share+'%':'—')+'</td><td class="num">'+d.health+'</td><td>'+d.idx.label+'</td><td>'+a.a+'</td><td><button class="btn" onclick="setSbu(\''+k+'\')">Open</button></td></tr>';}).join('');
+}
+function renderSbu(d){
+ document.getElementById('sbuName').textContent=d.name;
+ document.getElementById('sbuKpis').innerHTML=
+  '<div class="kpi"><div class="k">FY25-26</div><div class="v">'+fmt(d.fy,' Cr')+'</div><div class="s">Actual</div></div>'+
+  '<div class="kpi"><div class="k">FY26-27 YTD</div><div class="v">'+fmt(d.ytd,' Cr')+'</div><div class="s">'+(d.ytd<0?'Flag':'Actual')+'</div></div>'+
+  '<div class="kpi"><div class="k">Share</div><div class="v">'+(d.share!=null?d.share+'%':'—')+'</div><div class="s">'+(d.shareT!=null?'target '+d.shareT:'Gap')+'</div></div>'+
+  '<div class="kpi"><div class="k">Health</div><div class="v">'+d.health+'</div><div class="s">maturity '+d.mat+'</div></div>'+
+  '<div class="kpi"><div class="k">KPI index</div><div class="v">'+(d.idx.kind==='kpi'?d.idx.label.replace('KPI-level · ',''):'Gap')+'</div><div class="s">'+d.idx.label+'</div></div>';
+ document.getElementById('lensMarket').innerHTML='Revenue <b>'+fmt(d.fy,' Cr')+'</b> FY25-26; YTD <b>'+fmt(d.ytd,' Cr')+'</b>. Share <b>'+(d.share!=null?d.share+'%':'Gap')+'</b>'+(d.shareT!=null?' → '+d.shareT:'')+'. TAM '+(d.tam||'Gap')+'. Distribution '+(d.dist!=null?d.dist+'%':'Gap')+'. Marketing YTD '+fmt(d.mkt,' Cr')+'.';
+ document.getElementById('lensCompetition').innerHTML='Competitors: <b>'+d.comp+'</b>. '+(d.comps.length?'Shares: '+d.comps.map(function(c){return c[0]+' '+(c[1]!=null?c[1]+'%':'Gap');}).join(' · ')+'.':'Shares Gap — add in Competitor Repository.')+' SOV/ESOV drives D3 and share.';
+ document.getElementById('lensConsumer').innerHTML=d.icps.length?'ICPs: <b>'+d.icps.join(' · ')+'</b>.':'ICP not shared for this SBU — Gap. Capture the ICP and influencer map before designing the offer.';
+ var idx=d.idx.kind==='kpi'?'KPI-level (Cement)':'Gap — no KPI-level data';
+ document.getElementById('indexCards').innerHTML=
+  '<div class="kpi"><div class="k">BEI · Equity</div><div class="v">'+(d.idx.kind==='kpi'?'56':'Gap')+'</div><div class="s">'+(d.idx.kind==='kpi'?'/100':'baseline needed')+'</div></div>'+
+  '<div class="kpi"><div class="k">BHI · Health</div><div class="v">'+(d.idx.kind==='kpi'?'51':'Gap')+'</div><div class="s">'+(d.idx.kind==='kpi'?'/100':'baseline needed')+'</div></div>'+
+  '<div class="kpi"><div class="k">BPI · Performance</div><div class="v">'+(d.idx.kind==='kpi'?'51':'Gap')+'</div><div class="s">'+(d.idx.kind==='kpi'?'/100':'baseline needed')+'</div></div>'+
+  '<div class="kpi"><div class="k">Composite</div><div class="v">'+(d.idx.kind==='kpi'?'52':'Gap')+'</div><div class="s">coverage '+d.idx.cov.toFixed(2)+'/100</div></div>'+
+  '<div class="kpi"><div class="k">Status</div><div class="v" style="font-size:12px">'+idx+'</div><div class="s">D36</div></div>';
+ var isE=d===D.enovar;
+ document.getElementById('kpiTable').innerHTML='<tr><th>KPI</th><th>Dim</th><th class="num">Base</th><th class="num">FY27</th><th>Status</th></tr>'+
+  KPI.map(function(k){return '<tr><td>'+k[0]+'</td><td>'+k[1]+'</td><td class="num">'+(isE?k[2]:'Gap')+'</td><td class="num">'+(isE?k[3]:'Gap')+'</td><td>'+(isE?badge('Estimate'):badge('Gap'))+'</td></tr>';}).join('');
+ var A=actions(d);
+ document.getElementById('actionTable').innerHTML='<tr><th>#</th><th>Action</th><th>Index dimension</th><th>KPI</th><th>Direction</th><th>Evidence</th><th>Owner</th><th>Gate</th><th>Measure</th></tr>'+
+  A.map(function(a,i){return '<tr><td>'+(i+1)+'</td><td><b>'+a.a+'</b></td><td>'+a.dim+'</td><td>'+a.kpi+'</td><td>'+a.dir+'</td><td>'+a.ev+'</td><td>'+a.own+'</td><td>'+a.gate+'</td><td>'+a.m+'</td></tr>';}).join('');
+ var f=A[0];
+ document.getElementById('briefTable').innerHTML='<tr><th>Question</th><td>'+f.a+' — is this the right first move for '+d.name+'?</td></tr>'+
+  '<tr><th>Evidence</th><td>Revenue '+fmt(d.fy,' Cr')+' / YTD '+fmt(d.ytd,' Cr')+'; share '+(d.share!=null?d.share+'%':'Gap')+'; health '+d.health+'; KPI coverage '+d.idx.cov.toFixed(2)+'/100.</td></tr>'+
+  '<tr><th>Index effect</th><td>'+f.dim+' → '+f.kpi+' ('+f.dir+')</td></tr>'+
+  '<tr><th>Owner / date / measure</th><td>'+f.own+' · Gap · '+f.m+'</td></tr>'+
+  '<tr><th>Gate</th><td>'+f.gate+'</td></tr>';
+}
+function hbar(label,val,max,unit,cls){
+  var v=(val==null)?null:val;
+  var w=(v==null||max<=0)?0:Math.min(100,Math.max(0,v/max*100));
+  return '<div class="hbar"><span>'+label+'</span><div class="track"><div class="fill '+(cls||'')+'" style="width:'+w+'%"></div></div><span class="val">'+(v==null?'Gap':(typeof v==='number'?v.toFixed(1):v)+(unit||''))+'</span></div>';
+}
+function renderGroupCharts(){
+  var keys=Object.keys(D), fy=Math.max.apply(null,keys.map(function(k){return D[k].fy;})), ytd=Math.max.apply(null,keys.map(function(k){return Math.abs(D[k].ytd);}));
+  var rev='<h3>Revenue — FY25-26 vs FY26-27 YTD (Cr)</h3><table class="tbl"><tr><th>SBU</th><th>FY25-26</th><th>FY26-27 YTD</th><th class="num">FY</th><th class="num">YTD</th></tr>';
+  keys.forEach(function(k){var d=D[k];rev+='<tr><td>'+d.name+'</td><td><div class="track"><div class="fill" style="width:'+(d.fy/fy*100)+'%"></div></div></td><td><div class="track"><div class="fill t" style="width:'+(Math.max(0,d.ytd)/ytd*100)+'%"></div></div></td><td class="num">'+fmt(d.fy)+'</td><td class="num">'+fmt(d.ytd)+'</td></tr>';});
+  rev+='</table>';
+  var health='<h3 style="margin-top:12px">Brand health (0–100)</h3>'+keys.map(function(k){return hbar(D[k].name,D[k].health,100,'','');}).join('');
+  var cov='<h3 style="margin-top:12px">KPI coverage (Actual points /100)</h3>'+keys.map(function(k){return hbar(D[k].name,D[k].idx.cov,100,'','t');}).join('');
+  document.getElementById('groupCharts').innerHTML=rev+health+cov;
+}
+function renderSbuCharts(d){
+  var mx=Math.max(d.fy,Math.abs(d.ytd),d.mkt||0,d.budget||0,1);
+  var fin='<h3>Revenue &amp; marketing (Cr)</h3>'+hbar('FY25-26',d.fy,mx,'','')+hbar('FY26-27 YTD',d.ytd,mx,'','t')+hbar('Marketing YTD',d.mkt,mx,'','');
+  if(d.budget) fin+=hbar('Marketing budget',d.budget,mx,'','t');
+  fin+='<h3 style="margin-top:10px">Share vs target</h3>';
+  if(typeof d.share==='number'&&typeof d.shareT==='number'){var sm=Math.max(d.share,d.shareT);fin+=hbar('Share',d.share,sm,'%','')+hbar('Target',d.shareT,sm,'%','t');}
+  else fin+='<p class="note">Share or target is Gap for this SBU.</p>';
+  document.getElementById('finCharts').innerHTML=fin;
+  var comp='<h3>Competitor share</h3>';
+  if(d.comps.length){var cm=Math.max.apply(null,d.comps.map(function(x){return x[1]||0;}));comp+=d.comps.map(function(c){return hbar(c[0],c[1],cm,'%',c[0]==='ENOVAR'?'t':'');}).join('');}
+  else comp+='<p class="note">Competitor shares Gap for this SBU — add them in the Competitor Repository.</p>';
+  document.getElementById('compChart').innerHTML=comp;
+  var icp='<h3>Consumer ICP mix</h3>';
+  if(d.icpMix){icp+=d.icpMix.map(function(x){return hbar(x[0],x[1],100,'%','');}).join('');}
+  else icp+='<p class="note">ICP not shared — Gap.</p>';
+  document.getElementById('icpChart').innerHTML=icp;
+  var kb='<table class="tbl"><tr><th>KPI</th><th>Base → FY27</th><th>Attainment</th><th class="num">Base</th><th class="num">FY27</th></tr>';
+  KPI.forEach(function(k){var base=k[2],tgt=k[3],pct=tgt?Math.min(120,base/tgt*100):0;kb+='<tr><td>'+k[0]+'</td><td><div class="track mini"><div class="fill" style="width:'+pct+'%"></div></div></td><td>'+(tgt?Math.round(pct)+'%':'Gap')+'</td><td class="num">'+base+'</td><td class="num">'+tgt+'</td></tr>';});
+  kb+='</table>';
+  document.getElementById('kpiBars').innerHTML=(d===D.enovar)?kb:'<p class="note">KPI baseline not set for this SBU — Gap. Set the 21 KPIs (tracker n≥400 / ERP) to populate this chart.</p>';
+}
+
+render();
+</script>
+</body>
+</html>
