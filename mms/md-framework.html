@@ -47,6 +47,13 @@ select{border:1px solid #2a4466;border-radius:8px;padding:7px 10px;font-size:12.
 .v{font-weight:800;font-size:11px;padding:3px 8px;border-radius:10px;white-space:nowrap}.v.ok{background:#E4F2EA;color:var(--green)}.v.hold{background:#FCEBEB;color:var(--red)}
 .note{font-size:11px;color:var(--mut);line-height:1.55}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.chain div{background:var(--navy);color:#fff;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700}
+.chain span{color:var(--gold);font-weight:800}
+label.fld{display:block;font-size:11px;color:var(--mut);font-weight:700;margin:8px 0 2px}
+label.fld select,label.fld input{width:100%}
+
 footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top:1px solid var(--line);margin-top:24px}
 @media print{.topbar,.portal-nav,.tabs,.btn,.gate select{display:none}.card{break-inside:avoid}.tabpanel{display:block!important}}
 </style>
@@ -373,7 +380,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
     <div class="card" style="border-left:5px solid var(--gold)"><h2>Is this a decision model? — yes, with one condition</h2>
       <table class="tbl"><tr><th>Test</th><th>Evidence in this model</th><th>Verdict</th></tr>
         <tr><td>Decisions, not dashboards</td><td>Where to play, what value, go/hold, scale/stop</td><td><span class="badge b-a">Yes</span></td></tr>
-        <tr><td>Decision rights</td><td>SBU Head, Brand Custodian, BI, MI, Finance; MD at the score gate</td><td><span class="badge b-a">Yes</span></td></tr>
+        <tr><td>Decision rights</td><td>SBU Head, Brand Custodian, BI, MI, Finance; CEO/CBO at the score gate</td><td><span class="badge b-a">Yes</span></td></tr>
         <tr><td>Evidence gates</td><td>Technical + Financial + Commercial → techno-commercial viability</td><td><span class="badge b-a">Yes</span></td></tr>
         <tr><td>Measurement system</td><td>Leading/lagging indicators, RAG, cadence, sources</td><td><span class="badge b-a">Yes</span></td></tr>
         <tr><td>Decision log</td><td>Owner, date, measure, status</td><td><span class="badge b-a">Yes</span></td></tr>
@@ -425,7 +432,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
         <div class="kpi"><div class="k">2 · Win consideration</div><div class="v">SOV → 5% · ESOV +</div><div class="s">Preference 35 · perceived quality 60 · proof vs SSG/Walton · FY27-29</div></div>
         <div class="kpi"><div class="k">3 · Win the consumer</div><div class="v">Electrician rec. → 46</div><div class="s">Aided 35 · NPS 26 · ICP-04 electrician · FY27-29</div></div>
       </div>
-      <p class="note">Outcome gate: FY31 revenue <b>2,301.9 Cr</b> and share <b>8.7%</b>. Intermediate KPI gates (FY29/FY31) are Gap until the MD sets them; only revenue and share are known today. No invention.</p>
+      <p class="note">Outcome gate: FY31 revenue <b>2,301.9 Cr</b> and share <b>8.7%</b>. Intermediate KPI gates (FY29/FY31) are Gap until the CEO/CBO sets them; only revenue and share are known today. No invention.</p>
     </div>
     <div class="card"><h2>5-year KPI gates — what must be true</h2><div class="lead">The 5-year strategy is 402.14 → 2,301.9 Cr and 3.9% → 8.7% share. Each phase has a market, competition and consumer gate; the feasibility gate sits between Design and Develop. Later-phase KPIs are Gap until set — no invention.</div>
       <table class="tbl"><tr><th>Phase</th><th>Market gate</th><th>Competition gate</th><th>Consumer gate</th><th>Process</th><th>Feasibility</th><th class="num">Revenue (Cr)</th><th class="num">Share</th></tr>
@@ -447,136 +454,87 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 
 
       <!-- ================= FINDINGS ================= -->
-  <div class="tabpanel" id="panel-findings">
-    <div class="card" style="border-left:5px solid var(--gold)"><h2>What we found</h2><div class="lead">The findings from the Market → Competition → Consumer diagnosis, the data reconciliation, the decision tests and the 13-SBU deployment.</div>
-      <table class="tbl"><tr><th>#</th><th>Finding</th><th>Evidence</th><th>Implication</th></tr>
-        <tr><td>1</td><td><b>Market is behind plan.</b> FY26-27 YTD 111.39 Cr; annualised 267.34 Cr vs 402.14 Cr target; gap 134.80 Cr. Distribution 12% vs 15%; ~3,500 retailer gap.</td><td>ERP BU 237; ICP; market file</td><td>Growth must come from distribution + demand, not price.</td></tr>
-        <tr><td>2</td><td><b>Competition is concentrated.</b> SSG 21.4%, Walton 11.9%, RFL 5.4% (top-3 38.7%); ENOVAR 3.9%; gap to leader 17.5 pts. SOV 4% vs 5%; ESOV +0.1 vs +0.5.</td><td>ICP v1.1; market file</td><td>Win consideration and voice; do not fight on price.</td></tr>
-        <tr><td>3</td><td><b>Consumer gaps are large.</b> ICP coverage 83.1%; gaps: awareness +5, TOMA +4, preference +5, recommendation +6, NPS +6. Tracker not fielded.</td><td>ICP v1.1; KPI baseline</td><td>The consumer lens is the least measured — and the most decision-relevant.</td></tr>
-        <tr><td>4</td><td><b>Data is the bottleneck.</b> 12/13 SBUs have no KPI-level index; ENOVAR coverage 11.67/14.17; readiness 31/100; marketing 3.62 vs pack 6.81; share basis D20 open; pack YTD stale vs ERP.</td><td>ERP refresh; reconciliation; D38/D20</td><td>The design is ahead of the evidence.</td></tr>
-        <tr><td>5</td><td><b>The model produces decisions.</b> Electrician + value pack → viable; distribution → hold (cost/fill); SOV → hold (tracker). RAPID approved; Phase 2 tools deferred.</td><td>MDMF; decision log</td><td>The decision model works; the constraint is measurement.</td></tr>
-        <tr><td>6</td><td><b>KPI movement is modelled, not yet measured.</b> Only revenue and share are Actual; perception KPIs are static baseline estimates; simulators show model movement, not observed movement.</td><td>KPI system; simulators</td><td>A KPI movement log is the missing instrument.</td></tr>
+    <div class="tabpanel" id="panel-findings">
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>Findings — how a KPI actually moves</h2><div class="lead">A KPI does not move because we ran an activity. It moves when the activity <b>fits the market</b>, <b>counters the competitor</b>, and <b>appeals to the ICP</b> — delivered through a <b>4P</b> lever. This tab makes that chain interactive.</div>
+      <div class="chain"><div>Activity</div><span>→</span><div>Fits Market</div><span>→</span><div>Counters Competitor</div><span>→</span><div>Appeals to ICP</div><span>→</span><div>4P Lever</div><span>→</span><div>KPI Moves</div><span>→</span><div>BEI / BHI / BPI</div><span>→</span><div>Decision</div></div>
+    </div>
+
+    <div class="card"><h2>Activity → 4P → ICP → KPI simulator</h2><div class="lead">Choose an activity and a 4P lever; set how well it fits the market, counters the competitor and appeals to the ICP. The model returns the KPI movement and the index it feeds.</div>
+      <div class="two">
+        <div>
+          <label class="fld">Activity
+            <select id="fAct" onchange="fPreset()">
+              <option value="distribution">Distribution expansion</option>
+              <option value="electrician">Electrician loyalty</option>
+              <option value="valuepack">Value pack + proof</option>
+              <option value="sov">SOV / differentiation</option>
+              <option value="premium">Premium line</option>
+            </select>
+          </label>
+          <label class="fld">4P lever
+            <select id="f4p" onchange="fRun()">
+              <option value="Product">Product</option>
+              <option value="Price">Price</option>
+              <option value="Place">Place</option>
+              <option value="Promotion">Promotion</option>
+            </select>
+          </label>
+          <div class="note">Market fit <b id="fMV">80</b><br><input id="fM" type="range" min="0" max="100" step="5" value="80" oninput="fRun()" style="width:100%"></div>
+          <div class="note">Competitor counter <b id="fCV">60</b><br><input id="fC" type="range" min="0" max="100" step="5" value="60" oninput="fRun()" style="width:100%"></div>
+          <div class="note">ICP appeal <b id="fIV">70</b><br><input id="fI" type="range" min="0" max="100" step="5" value="70" oninput="fRun()" style="width:100%"></div>
+        </div>
+        <div>
+          <div class="kpis" id="fIdx" style="grid-template-columns:1fr 1fr"></div>
+          <p class="note" id="fVerdict"></p>
+          <p class="note" id="fWhy"></p>
+        </div>
+      </div>
+      <table class="tbl" id="fTable"></table>
+      <p class="note">Model: strength = 0.35 × market fit + 0.30 × competitor counter + 0.35 × ICP appeal; each KPI Δ = strength/100 × 5 × KPI weight. <b>Estimate — not measured.</b></p>
+    </div>
+
+    <div class="card"><h2>4P positioning — the missing link</h2><div class="lead">The 4P is how the activity reaches the customer. Each lever moves a different KPI; the positioning must be coherent across all four.</div>
+      <table class="tbl"><tr><th>4P</th><th>ENOVAR positioning</th><th>Competitor pressure</th><th>ICP need</th><th>What to do</th><th>KPI moved</th></tr>
+        <tr><td><b>Product</b></td><td>Accessible-premium; quality proof; warranty</td><td>SSG range, Walton appliances</td><td>Home Upgraders need quality + trust</td><td>Proof, warranty, range clarity</td><td>PQ, preference</td></tr>
+        <tr><td><b>Price</b></td><td>Accessible-premium (index 100)</td><td>SSG 105, Walton 95, RFL 90</td><td>Value for money; not cheapest</td><td>Value &gt; price; no discount war</td><td>Preference, NPM</td></tr>
+        <tr><td><b>Place</b></td><td>255 DBs; ~5,500 retailers (3.5%)</td><td>Wider competitor coverage</td><td>Dealer/electrician availability</td><td>Distribution 12→15%; 9,000 retailers</td><td>Distribution, share</td></tr>
+        <tr><td><b>Promotion</b></td><td>SOV 4%; electrician-led</td><td>SSG/Walton high SOV</td><td>Electrician recommendation; Gen-Z search</td><td>SOV 5%, electrician program, search</td><td>SOV, recommendation</td></tr>
+      </table>
+      <div class="box" style="margin-top:10px"><b>Draft positioning statement (needs SBU Head approval):</b><br>For home upgraders and electricians who need dependable electrical products at a fair price, ENOVAR is the accessible-premium brand that proves quality through warranty, service and trade trust — because Akij's legacy and light-engineering capability make reliability credible.</div>
+    </div>
+
+    <div class="card"><h2>What we must do at every step — marketing-driven demand</h2><div class="lead">Demand is created when customer needs drive the 4P, not when the activity is chosen first. The sequence below is the operating discipline.</div>
+      <table class="tbl"><tr><th>#</th><th>What we do</th><th>4P lever</th><th>KPI</th><th>Evidence</th><th>Owner</th></tr>
+        <tr><td>1</td><td>Size the market, segment and growth; pick the ICP</td><td>Place / Promotion</td><td>Share, revenue</td><td>T1/T2</td><td>MI</td></tr>
+        <tr><td>2</td><td>Map the competitor move; set SOV/ESOV response</td><td>Promotion / Price</td><td>SOV, ESOV, share</td><td>T2/T5</td><td>MI</td></tr>
+        <tr><td>3</td><td>Define the ICP need, barrier and influencer</td><td>Product / Promotion</td><td>Preference, recommendation</td><td>T2</td><td>Brand Custodian</td></tr>
+        <tr><td>4</td><td>Design the 4P to fit the need (product proof, value price, place, promotion)</td><td>All 4P</td><td>PQ, NPM, distribution, SOV</td><td>T2</td><td>Brand + SBU</td></tr>
+        <tr><td>5</td><td>Choose the activity and set the KPI target</td><td>Selected 4P</td><td>Selected KPI</td><td>T5</td><td>Brand Custodian</td></tr>
+        <tr><td>6</td><td>Test the appeal (pilot / tracker n≥400)</td><td>Promotion</td><td>Perception KPIs</td><td>T3</td><td>MI</td></tr>
+        <tr><td>7</td><td>Measure, log and decide scale/correct/stop</td><td>All</td><td>Movement log</td><td>T1/T2</td><td>BI + MI</td></tr>
       </table>
     </div>
 
-    <div class="card" style="border-left:5px solid var(--teal)"><h2>Are we tracking KPI movements across changing market scenarios, competition and customer needs?</h2>
-      <p class="note" style="font-size:12.5px"><b>Not yet fully.</b> We track the <b>plan</b> (baseline → FY27 gate) and we model the <b>movement</b> in the simulators and scenario table. We do <b>not</b> yet have repeated, measured waves that show how each KPI actually moves when the market, competitors or customer needs change. Only <b>revenue</b> and <b>share</b> are Actual; awareness, preference, NPS, SOV and recommendation are unmeasured estimates.</p>
-      <table class="tbl" style="margin-top:8px"><tr><th>In place</th><th>Missing</th><th>Consequence</th></tr>
-        <tr><td>Baseline → FY27 gates for 21 KPIs; leading/lagging/constraint indicators; cadence; simulators; scenario table; decision rules; RAPID.</td><td>Tracker waves (n≥400); SOV/media; price index; CRM; MMM/incrementality; a scenario-tagged movement log.</td><td>We can decide on models, but we cannot yet prove the KPI moved because of the action.</td></tr>
+    <div class="card"><h2>Activity → KPI decision matrix</h2>
+      <table class="tbl"><tr><th>Activity</th><th class="num">Market fit</th><th class="num">Competitor counter</th><th class="num">ICP appeal</th><th>4P</th><th>KPIs moved</th><th>Index</th><th>Decision</th></tr>
+        <tr><td>Distribution expansion</td><td class="num">80</td><td class="num">60</td><td class="num">70</td><td>Place</td><td>Share, volume, distribution, revenue</td><td>BPI</td><td>Gate cost/fill</td></tr>
+        <tr><td>Electrician loyalty</td><td class="num">70</td><td class="num">50</td><td class="num">90</td><td>Promotion</td><td>Recommendation, preference, NPS, share</td><td>BEI/BHI</td><td>Run first</td></tr>
+        <tr><td>Value pack + proof</td><td class="num">75</td><td class="num">65</td><td class="num">85</td><td>Product</td><td>Preference, PQ, NPS, revenue</td><td>BEI/BHI</td><td>Run</td></tr>
+        <tr><td>SOV / differentiation</td><td class="num">60</td><td class="num">80</td><td class="num">60</td><td>Promotion</td><td>SOV, ESOV, share, preference</td><td>BHI/BPI</td><td>Hold tracker</td></tr>
+        <tr><td>Premium line</td><td class="num">55</td><td class="num">60</td><td class="num">65</td><td>Price</td><td>PQ, preference, NPM, revenue</td><td>BEI/BPI</td><td>Gate premium readiness</td></tr>
       </table>
     </div>
 
-    <div class="card"><h2>KPI movement log — the missing instrument</h2><div class="lead">Every measured movement is logged with the scenario tag. This is what turns the model into tracking.</div>
-      <table class="tbl"><tr><th>Date</th><th>KPI</th><th>Scenario tag</th><th>Baseline</th><th>Actual</th><th>Δ</th><th>Evidence tier</th><th>Decision</th><th>Owner</th></tr>
-        <tr><td>Gap</td><td>Revenue</td><td>Market</td><td>267.34 (annualised)</td><td>111.39 YTD</td><td>—</td><td>T1</td><td>Distribution gated</td><td>BI</td></tr>
-        <tr><td>Gap</td><td>Market share</td><td>Competition</td><td>3.9%</td><td>3.9%</td><td>0.0</td><td>T1</td><td>Hold SOV</td><td>MI</td></tr>
-        <tr><td>Gap</td><td>Recommendation</td><td>Consumer</td><td>40</td><td>Not measured</td><td>—</td><td>T5</td><td>Run electrician</td><td>Brand Custodian</td></tr>
-        <tr><td>Gap</td><td>Awareness / preference / NPS</td><td>Consumer</td><td>30 / 30 / 20</td><td>Not measured</td><td>—</td><td>T5</td><td>Tracker spec</td><td>MI</td></tr>
-        <tr><td>Gap</td><td>Distribution</td><td>Market</td><td>12%</td><td>Not measured</td><td>—</td><td>T1</td><td>Cost/fill gate</td><td>Sales + BI</td></tr>
-        <tr><td>Gap</td><td>SOV / ESOV</td><td>Competition</td><td>4% / +0.1</td><td>Not measured</td><td>—</td><td>T5</td><td>Hold SOV</td><td>MI</td></tr>
+    <div class="card"><h2>Key findings — the short version</h2>
+      <table class="tbl"><tr><th>Finding</th><th>Evidence</th><th>What it means</th></tr>
+        <tr><td>Market is behind plan</td><td>YTD 111.39 Cr vs FY27 402.14 Cr; gap 134.80 Cr; distribution 12% vs 15%</td><td>Distribution and demand must do the work; price cannot close the gap.</td></tr>
+        <tr><td>Competition is concentrated</td><td>SSG 21.4%, Walton 11.9%, RFL 5.4%; gap 17.5 pts; SOV 4% vs 5%; ESOV +0.1 vs +0.5</td><td>Win consideration and voice; avoid a price war.</td></tr>
+        <tr><td>Consumer is unmeasured</td><td>ICP-01 60.1%, ICP-04 20.2%; gaps: awareness +5, preference +5, recommendation +6, NPS +6</td><td>The consumer lens is the most decision-relevant and the least measured.</td></tr>
+        <tr><td>Data is the bottleneck</td><td>12/13 SBUs no KPI-level index; ENOVAR coverage 11.67; readiness 31/100; marketing 3.62 vs 6.81</td><td>We can decide on models; we cannot yet prove movement.</td></tr>
+        <tr><td>Decisions already produced</td><td>Electrician/value pack viable; distribution hold; SOV hold; Phase 2 deferred</td><td>The decision model works; the constraint is evidence.</td></tr>
+        <tr><td>KPI movement is modelled, not measured</td><td>Only revenue and share Actual; perception KPIs static; simulators are models</td><td>A KPI movement log is the next build.</td></tr>
       </table>
-    </div>
-
-    <div class="card"><h2>KPI movement matrix — 12 key KPIs</h2>
-      <table class="tbl"><tr><th>KPI</th><th class="num">Baseline</th><th>Current</th><th class="num">FY27 gate</th><th class="num">Gap</th><th>Tracked?</th><th>Source</th><th>Cadence</th><th>Owner</th></tr>
-        <tr><td>Revenue</td><td class="num">136.39 Cr FY25-26</td><td>111.39 Cr YTD</td><td class="num">402.14 Cr</td><td class="num">290.75</td><td><span class="badge b-a">Yes</span></td><td>ERP</td><td>Monthly</td><td>BI</td></tr>
-        <tr><td>Market share</td><td class="num">3.9%</td><td>3.9%</td><td class="num">4.5%</td><td class="num">+0.6</td><td><span class="badge b-a">Yes</span></td><td>Market file</td><td>Monthly</td><td>MI</td></tr>
-        <tr><td>Distribution</td><td class="num">12%</td><td>Not measured</td><td class="num">15%</td><td class="num">+3</td><td><span class="badge b-g">No</span></td><td>ERP/retail audit</td><td>Monthly</td><td>Sales + BI</td></tr>
-        <tr><td>SOV</td><td class="num">4%</td><td>Not measured</td><td class="num">5%</td><td class="num">+1</td><td><span class="badge b-g">No</span></td><td>Media</td><td>Quarterly</td><td>MI</td></tr>
-        <tr><td>ESOV</td><td class="num">+0.1</td><td>Not measured</td><td class="num">+0.5</td><td class="num">+0.4</td><td><span class="badge b-g">No</span></td><td>Media + market</td><td>Quarterly</td><td>MI</td></tr>
-        <tr><td>Awareness</td><td class="num">30</td><td>Not measured</td><td class="num">35</td><td class="num">+5</td><td><span class="badge b-g">No</span></td><td>Tracker</td><td>Quarterly</td><td>Brand Custodian</td></tr>
-        <tr><td>TOMA</td><td class="num">8</td><td>Not measured</td><td class="num">12</td><td class="num">+4</td><td><span class="badge b-g">No</span></td><td>Tracker</td><td>Quarterly</td><td>Brand Custodian</td></tr>
-        <tr><td>Preference</td><td class="num">30</td><td>Not measured</td><td class="num">35</td><td class="num">+5</td><td><span class="badge b-g">No</span></td><td>Tracker</td><td>Quarterly</td><td>Brand Custodian</td></tr>
-        <tr><td>Recommendation</td><td class="num">40</td><td>Not measured</td><td class="num">46</td><td class="num">+6</td><td><span class="badge b-g">No</span></td><td>Electrician survey</td><td>Quarterly</td><td>MI</td></tr>
-        <tr><td>NPS</td><td class="num">20</td><td>Not measured</td><td class="num">26</td><td class="num">+6</td><td><span class="badge b-g">No</span></td><td>CRM/tracker</td><td>Quarterly</td><td>Service + MI</td></tr>
-        <tr><td>Perceived quality</td><td class="num">55</td><td>Not measured</td><td class="num">60</td><td class="num">+5</td><td><span class="badge b-g">No</span></td><td>Tracker</td><td>Quarterly</td><td>Brand Custodian</td></tr>
-        <tr><td>ROMI</td><td class="num">1.5x</td><td>Not measured</td><td class="num">2.0x</td><td class="num">+0.5</td><td><span class="badge b-g">No</span></td><td>ERP + spend</td><td>Quarterly</td><td>Finance</td></tr>
-      </table>
-    </div>
-
-    <div class="card"><h2>Scenario → KPI impact</h2><div class="lead">What changes, and which KPI should move. Model/Estimate until measured; the movement log above is where it becomes evidence.</div>
-      <table class="tbl"><tr><th>Scenario</th><th>Trigger</th><th>KPI</th><th>Direction</th><th>Evidence</th><th>Tracked?</th><th>Owner</th></tr>
-        <tr><td><b>Market — upside/base/downside</b></td><td>Distribution 17 / 15 / 13; revenue 480 / 402 / 320</td><td>Revenue, share, volume</td><td>↑ / → / ↓</td><td>Model</td><td>Revenue yes; share yes</td><td>SBU Head</td></tr>
-        <tr><td><b>Competition — price cut</b></td><td>SSG cuts price</td><td>NPM, share</td><td>NPM ↓; share pressure</td><td>Model</td><td>No</td><td>SBU Head + Finance</td></tr>
-        <tr><td><b>Competition — mass media</b></td><td>Walton TVC</td><td>SOV, share, search</td><td>SOV pressure; share ↓ if unmatched</td><td>Model</td><td>No</td><td>MI + Media</td></tr>
-        <tr><td><b>Competition — dealer scheme</b></td><td>RFL scheme</td><td>Dealer loyalty, share</td><td>Loyalty ↓; share pressure</td><td>Model</td><td>No</td><td>Sales</td></tr>
-        <tr><td><b>Consumer — value</b></td><td>Inflation / value-seeking</td><td>Preference, NPS</td><td>Value &gt; price; preference ↑</td><td>Model</td><td>No</td><td>Brand Custodian</td></tr>
-        <tr><td><b>Consumer — electrification</b></td><td>Near-universal electricity</td><td>Awareness, consideration</td><td>↑</td><td>Model</td><td>No</td><td>Brand Custodian</td></tr>
-        <tr><td><b>Consumer — Gen-Z</b></td><td>Digital/search</td><td>Digital, share of search</td><td>↑</td><td>Model</td><td>No</td><td>Digital</td></tr>
-      </table>
-    </div>
-
-    <div class="card"><h2>Findings by lens — the detail</h2>
-      <table class="tbl"><tr><th>Lens</th><th>Finding</th><th>Numbers</th><th>Why it matters</th></tr>
-        <tr><td><b>Market</b></td><td>Revenue is behind the FY27 plan and the gap is structural, not seasonal.</td><td>FY25-26 136.39 Cr; YTD 111.39 Cr; annualised 267.34 Cr; target 402.14 Cr; gap 134.80 Cr. H2 run-rate needed 41.54 Cr/month vs YTD 22.28 Cr/month (+86%).</td><td>Distribution and demand must do the work; price cannot close a 135 Cr gap.</td></tr>
-        <tr><td><b>Market</b></td><td>The share basis does not reconcile.</td><td>3.9% Electricals; whole-SBU 0.95%; TAM 14,386 Cr; implied Electricals market 3,497 Cr; FY31 8.7% does not reconcile with 2,301.9 Cr.</td><td>Share cannot carry incentives until D20 is fixed.</td></tr>
-        <tr><td><b>Market</b></td><td>Distribution is the binding market lever.</td><td>12% vs 15%; ~5,500 vs 9,000 retailers; 3,500 outlet gap; 255 DBs.</td><td>Every +1 pt distribution is a direct share/revenue input.</td></tr>
-        <tr><td><b>Market</b></td><td>Marketing spend does not reconcile.</td><td>ERP YTD 3.62 Cr vs pack 6.81 Cr (−46.8%); intensity 3.2%; budget 14.52 Cr (24.9% used).</td><td>ROMI and budget efficiency are not usable until reconciled.</td></tr>
-        <tr><td><b>Competition</b></td><td>The category is concentrated and ENOVAR is a distant challenger.</td><td>SSG 21.4%, Walton 11.9%, RFL 5.4% (top-3 38.7%); ENOVAR 3.9%; gap to leader 17.5 pts.</td><td>Win a narrow consideration space; do not fight a broad price war.</td></tr>
-        <tr><td><b>Competition</b></td><td>Voice is below the level needed to gain share.</td><td>SOV 4% vs 5% target; ESOV +0.1 vs +0.5 target; share of search 5% vs 6%.</td><td>Positive ESOV is the leading signal; today it is almost neutral.</td></tr>
-        <tr><td><b>Consumer</b></td><td>The ICPs are clear, but the consumer KPIs are unmeasured.</td><td>ICP-01 60.1%, ICP-04 20.2%, ICP-05 2.8%, other 16.8%; gaps: awareness +5, TOMA +4, preference +5, recommendation +6, NPS +6.</td><td>The consumer lens is the most decision-relevant and the least measured.</td></tr>
-        <tr><td><b>Consumer</b></td><td>Electricians are the recommendation engine.</td><td>20.2% of revenue; recommendation 40 → 46 target; preference 30 → 35; PQ 55 → 60.</td><td>The electrician/value-pack decision is the fastest measurable move.</td></tr>
-      </table></div>
-
-    <div class="card"><h2>13-SBU findings — the portfolio read</h2>
-      <table class="tbl"><tr><th>SBU</th><th class="num">FY25-26 (Cr)</th><th class="num">YTD (Cr)</th><th class="num">Share</th><th class="num">Health</th><th>KPI index</th><th>First decision</th></tr>
-        <tr><td>Akij Cement</td><td class="num">1,966.83</td><td class="num">779.11</td><td class="num">4.51%</td><td class="num">62</td><td>KPI-level 56/51/51/52</td><td>Close share gap (4.51 → 8.5)</td></tr>
-        <tr><td>Akij Ispat</td><td class="num">1,348.37</td><td class="num">478.12</td><td class="num">2.9%</td><td class="num">63</td><td>Gap · 0</td><td>Close share gap (2.9 → 10.5)</td></tr>
-        <tr><td>AKIJ Readymix</td><td class="num">364.25</td><td class="num">183.99</td><td class="num">4.5%</td><td class="num">60</td><td>Gap · 0</td><td>Close share gap (4.5 → 20)</td></tr>
-        <tr><td>AKIJ Essential</td><td class="num">3,234.75</td><td class="num">823.29</td><td class="num">Gap</td><td class="num">64</td><td>Gap · 0</td><td>Establish distribution baseline</td></tr>
-        <tr><td>Akij Feed</td><td class="num">920.10</td><td class="num">545.00</td><td class="num">2%</td><td class="num">70</td><td>Gap · 0</td><td>Close share gap (2 → 9.2)</td></tr>
-        <tr><td>ENOVAR</td><td class="num">136.39</td><td class="num">111.39</td><td class="num">3.9%</td><td class="num">65</td><td>Gap · 11.67</td><td>Close share gap (3.9 → 8.7)</td></tr>
-        <tr><td>Benzol</td><td class="num">123.12</td><td class="num">24.40</td><td class="num">Gap</td><td class="num">48</td><td>Gap · 0</td><td>Establish distribution baseline</td></tr>
-        <tr><td>Tyres (AAIL)</td><td class="num">14.65</td><td class="num">−24.02</td><td class="num">0.3%</td><td class="num">46</td><td>Gap · 0</td><td>Close share gap; fix negative YTD</td></tr>
-        <tr><td>ORCA</td><td class="num">4.55</td><td class="num">4.13</td><td class="num">1%</td><td class="num">54</td><td>Gap · 0</td><td>Close share gap (1 → 6)</td></tr>
-        <tr><td>AKIJ AIR</td><td class="num">1.73</td><td class="num">−2.74</td><td class="num">0.8%</td><td class="num">56</td><td>Gap · 0</td><td>Close share gap; fix negative YTD</td></tr>
-        <tr><td>Nextjobz</td><td class="num">0.22</td><td class="num">1.12</td><td class="num">2%</td><td class="num">50</td><td>Gap · 0</td><td>Close share gap (2 → 27)</td></tr>
-        <tr><td>AKIJ Pharmacy</td><td class="num">34.02</td><td class="num">37.65</td><td class="num">Gap</td><td class="num">46</td><td>Gap · 0</td><td>Establish distribution baseline</td></tr>
-        <tr><td>Akij Mediplex</td><td class="num">0.03</td><td class="num">1.26</td><td class="num">Gap</td><td class="num">44</td><td>Gap · 0</td><td>Establish distribution baseline</td></tr>
-      </table>
-      <p class="note">Portfolio FY25-26 ≈ 8,149 Cr; YTD ≈ 2,963 Cr. Only Cement has KPI-level indices; 12/13 are Gap. Health averages ~57 (Estimate).</p></div>
-
-    <div class="card"><h2>Reconciliation findings — pack vs ERP</h2>
-      <table class="tbl"><tr><th>SBU</th><th class="num">Pack YTD</th><th class="num">ERP YTD</th><th class="num">Diff</th><th>Flag</th><th>Action</th></tr>
-        <tr><td>Cement</td><td class="num">480.80</td><td class="num">779.11</td><td class="num">+62.0%</td><td><span class="badge b-r">Flag</span></td><td>Reconcile</td></tr>
-        <tr><td>Ispat</td><td class="num">291.70</td><td class="num">478.12</td><td class="num">+63.9%</td><td><span class="badge b-r">Flag</span></td><td>Reconcile</td></tr>
-        <tr><td>Readymix</td><td class="num">109.20</td><td class="num">183.99</td><td class="num">+68.5%</td><td><span class="badge b-r">Flag</span></td><td>Reconcile</td></tr>
-        <tr><td>Essential</td><td class="num">572.20</td><td class="num">823.29</td><td class="num">+43.9%</td><td><span class="badge b-r">Flag</span></td><td>Reconcile</td></tr>
-        <tr><td>Feed</td><td class="num">328.60</td><td class="num">545.00</td><td class="num">+65.9%</td><td><span class="badge b-r">Flag</span></td><td>Reconcile</td></tr>
-        <tr><td>ENOVAR</td><td class="num">108.73</td><td class="num">111.39</td><td class="num">+2.4%</td><td><span class="badge b-r">Flag</span></td><td>Minor refresh</td></tr>
-        <tr><td>ORCA</td><td class="num">2.24</td><td class="num">4.13</td><td class="num">+84.4%</td><td><span class="badge b-r">Flag</span></td><td>D21 resolved</td></tr>
-        <tr><td>AIR</td><td class="num">2.24</td><td class="num">−2.74</td><td class="num">−222.3%</td><td><span class="badge b-r">Flag</span></td><td>Negative; verify</td></tr>
-        <tr><td>Nextjobz</td><td class="num">0.58</td><td class="num">1.12</td><td class="num">+93.1%</td><td><span class="badge b-r">Flag</span></td><td>Reconcile</td></tr>
-        <tr><td>Pharmacy</td><td class="num">21.40</td><td class="num">37.65</td><td class="num">+75.9%</td><td><span class="badge b-r">Flag</span></td><td>Reconcile</td></tr>
-        <tr><td>Mediplex</td><td class="num">0.52</td><td class="num">1.26</td><td class="num">+142.3%</td><td><span class="badge b-r">Flag</span></td><td>Reconcile</td></tr>
-      </table>
-      <p class="note">Benzol and Tyres were Gap; ERP gives 24.40 and −24.02. Marketing spend: pack 6.81 vs ERP 3.62 (−46.8%). The pack's YTD figures were partial/stale; only ENOVAR is close (+2.4%).</p></div>
-
-    <div class="card" style="border-left:5px solid var(--teal)"><h2>KPI tracking design — how movement will be measured</h2>
-      <table class="tbl"><tr><th>What exists</th><th>What it tells us</th><th>What it cannot tell us</th></tr>
-        <tr><td>Baseline → FY27 gates (21 KPIs)</td><td>The plan and the decision thresholds</td><td>Whether the KPI moved</td></tr>
-        <tr><td>Revenue and share (Actual)</td><td>Lagging commercial outcome</td><td>Why it moved (perception/competition)</td></tr>
-        <tr><td>Simulators and scenario table</td><td>How the KPI <i>could</i> move under assumptions</td><td>Observed movement</td></tr>
-        <tr><td>Decision log</td><td>What was decided, by whom</td><td>Outcome vs expectation</td></tr>
-      </table>
-      <table class="tbl" style="margin-top:10px"><tr><th>KPI</th><th>Source</th><th>Cadence</th><th>Evidence tier</th><th>Scenario tag</th><th>Threshold</th><th>Owner</th><th>Today</th></tr>
-        <tr><td>Revenue</td><td>ERP</td><td>Monthly</td><td>T1</td><td>Market</td><td>&lt;360 Cr red</td><td>BI</td><td><span class="badge b-a">Tracked</span></td></tr>
-        <tr><td>Market share</td><td>Market file</td><td>Monthly</td><td>T1</td><td>Competition</td><td>&lt;4.0 red</td><td>MI</td><td><span class="badge b-a">Tracked</span></td></tr>
-        <tr><td>Distribution</td><td>ERP/retail audit</td><td>Monthly</td><td>T1</td><td>Market</td><td>&lt;13 red</td><td>Sales + BI</td><td><span class="badge b-g">Gap</span></td></tr>
-        <tr><td>SOV / ESOV</td><td>Media</td><td>Quarterly</td><td>T2/T5</td><td>Competition</td><td>&lt;4.5 / &lt;0 red</td><td>MI</td><td><span class="badge b-g">Gap</span></td></tr>
-        <tr><td>Awareness / TOMA</td><td>Tracker</td><td>Quarterly</td><td>T2</td><td>Consumer</td><td>&lt;31.5 / &lt;10.8 red</td><td>Brand Custodian</td><td><span class="badge b-g">Gap</span></td></tr>
-        <tr><td>Preference / PQ</td><td>Tracker</td><td>Quarterly</td><td>T2</td><td>Consumer</td><td>&lt;31.5 / &lt;54 red</td><td>Brand Custodian</td><td><span class="badge b-g">Gap</span></td></tr>
-        <tr><td>Recommendation</td><td>Electrician survey</td><td>Quarterly</td><td>T2</td><td>Consumer</td><td>&lt;42 red</td><td>MI</td><td><span class="badge b-g">Gap</span></td></tr>
-        <tr><td>NPS</td><td>CRM/tracker</td><td>Quarterly</td><td>T2</td><td>Consumer</td><td>&lt;22 red</td><td>Service + MI</td><td><span class="badge b-g">Gap</span></td></tr>
-        <tr><td>ROMI</td><td>ERP + spend</td><td>Quarterly</td><td>T3/T4</td><td>Market</td><td>&lt;1.6x red</td><td>Finance</td><td><span class="badge b-g">Gap</span></td></tr>
-      </table>
-      <p class="note">Scenario tags: <b>Market</b> (base/downside/upside), <b>Competition</b> (price cut, media, dealer scheme, specifier), <b>Consumer</b> (value, electrification, Gen-Z). Full tracking requires repeated measures; until then, movement is modelled, not measured.</p></div>
-
-    <div class="card" style="border-left:5px solid var(--gold)"><h2>The main outcome — and the gap</h2>
-      <table class="tbl"><tr><th>What works</th><th>What is missing</th><th>What to do next</th></tr>
-        <tr><td>Market → Competition → Consumer; Analyze → Design → Develop → Implement; T/F/C gate; KPI system; RAPID; decisions for 13 SBUs.</td><td>A longitudinal KPI movement tracker across scenarios; tracker (n≥400); SOV; price index; CRM; MMM.</td><td>Open the KPI movement log; baseline distribution/SOV/price; field the tracker; review monthly by scenario.</td></tr>
-      </table>
-      <p class="note" style="margin-top:8px"><b>Bottom line:</b> we can show <b>how the KPI should move</b> and <b>which decision moves it</b>. We cannot yet show <b>that it moved</b>, because the measurement layer is still Gap. The movement log is the next build.</p>
+      <p class="note">Qualitative sources: 4P marketing mix (product, price, place, promotion; Wikipedia, accessed 2026-11-29); demand generation / buyer journey (awareness → interest → consideration → purchase → advocacy); MMS data and ICP v1.1.</p>
     </div>
   </div>
 
@@ -665,7 +623,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
     <div class="card" style="border-left:5px solid var(--teal)"><h2>Internal decision base — open the SBU dossier</h2><p class="note" style="margin-bottom:8px">The external lenses are not enough. The SBU's strengths, weaknesses, current scenario, capabilities, constraints, financials, scenarios and early warnings are the other half of the decision.</p><a class="btn" href="./sbu-decision-base.html" style="display:inline-block;text-decoration:none;background:var(--navy);color:#fff;border-color:var(--navy)">Open SBU Decision Base →</a></div>
     <div class="card" style="border-left:5px solid var(--gold)"><h2>MDMF — decision governance</h2><p class="note" style="margin-bottom:8px">The 7 recurring decisions, RAPID rights, evidence tiers, cadence, ALEL pilot decision briefs and the quantitative People/Process/Technology readiness score.</p><a class="btn" href="./mdmf.html" style="display:inline-block;text-decoration:none;background:var(--gold);color:var(--navy);border-color:var(--gold)">Open MDMF →</a></div>
     <div class="card" style="border-left:5px solid var(--gold)"><h2>This is a decision model — operated by the SBU’s own resources</h2>
-      <div class="lead">Every lens and stage ends in a decision with an owner, a date and a measure. All work is done by the SBU's own resources: <b>Brand Custodian, BI, MI</b>, Sales, Finance, Digital and Service, with the <b>SBU Head</b> accountable and the <b>MD</b> at the approval gate.</div>
+      <div class="lead">Every lens and stage ends in a decision with an owner, a date and a measure. All work is done by the SBU's own resources: <b>Brand Custodian, BI, MI</b>, Sales, Finance, Digital and Service, with the <b>SBU Head</b> accountable and the <b>CEO/CBO</b> at the approval gate.</div>
       <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
         <div class="kpi"><div class="k">Decision 1</div><div class="v">Where to play</div><div class="s">Market → Competition → Consumer · SBU Head decides · Brand Custodian + BI/MI evidence</div></div>
         <div class="kpi"><div class="k">Decision 2</div><div class="v">What value</div><div class="s">Design · Brand Custodian owns · SBU Head approves · Value &gt; Price</div></div>
@@ -683,18 +641,18 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
         <tr><td><b>Finance</b></td><td>Budget, ROMI, payback, feasibility financials</td><td>Gap</td><td>Pass/fail on Financial</td></tr>
         <tr><td><b>Digital</b></td><td>Search, SOV, digital engagement</td><td>Gap</td><td>Executes digital actions</td></tr>
         <tr><td><b>Service</b></td><td>NPS, CSAT, after-sales</td><td>Gap</td><td>Executes service actions</td></tr>
-        <tr><td><b>MD</b></td><td>Official scorecard, incentives, final approval</td><td>MD</td><td>Approves score/incentive changes (D28)</td></tr>
+        <tr><td><b>CEO/CBO</b></td><td>Official scorecard, incentives, final approval</td><td>Gap</td><td>Approves score/incentive changes (D28/D50)</td></tr>
       </table>
     </div>
 
     <div class="card"><h2>Decision rights</h2>
       <table class="tbl"><tr><th>Decision</th><th>Owner</th><th>Consulted</th><th>Cadence</th><th>Evidence</th></tr>
         <tr><td>Where to play (market / segment / ICP)</td><td>SBU Head</td><td>Brand Custodian, BI, MI</td><td>Annual + quarterly review</td><td>Market, competition, consumer diagnosis</td></tr>
-        <tr><td>Target setting (KPI / revenue / share)</td><td>SBU Head + MD</td><td>Brand Custodian, BI</td><td>Annual</td><td>Baseline + capacity</td></tr>
+        <tr><td>Target setting (KPI / revenue / share)</td><td>SBU Head + CEO/CBO</td><td>Brand Custodian, BI</td><td>Annual</td><td>Baseline + capacity</td></tr>
         <tr><td>Campaign / activity plan</td><td>Brand Custodian</td><td>SBU Head, Sales</td><td>Quarterly</td><td>Brief + budget availability</td></tr>
         <tr><td>Go / hold on an initiative</td><td>SBU Head</td><td>Finance, Brand Custodian</td><td>Per initiative</td><td>Technical + Financial + Commercial</td></tr>
         <tr><td>Budget reallocation</td><td>SBU Head / Finance</td><td>Brand Custodian</td><td>Monthly</td><td>ROMI + spend</td></tr>
-        <tr><td>Official score / incentive change</td><td>MD</td><td>SBU Head, Brand Custodian</td><td>Annual</td><td>D28 frozen model</td></tr>
+        <tr><td>Official score / incentive change</td><td>CEO/CBO</td><td>SBU Head, Brand Custodian</td><td>Annual</td><td>D28 frozen model</td></tr>
         <tr><td>Data source / definition change</td><td>BI / MI</td><td>Brand Custodian</td><td>As needed</td><td>Lineage + D30</td></tr>
       </table>
     </div>
@@ -705,7 +663,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
         <tr><td>Monthly</td><td>Market share, competitor activity, SOV, search</td><td>MI</td><td>Market/competition brief</td><td>Course correction</td></tr>
         <tr><td>Quarterly</td><td>Consumer tracker, preference, NPS, dealer loyalty</td><td>Brand Custodian + MI</td><td>Consumer brief</td><td>Campaign/offer decision</td></tr>
         <tr><td>Per initiative</td><td>Feasibility (Technical / Financial / Commercial)</td><td>SBU Head + Finance</td><td>Gate verdict</td><td>Go / hold</td></tr>
-        <tr><td>Annual</td><td>Baseline, targets, KPI model</td><td>SBU Head + MD</td><td>Approved plan</td><td>Target reset</td></tr>
+        <tr><td>Annual</td><td>Baseline, targets, KPI model</td><td>SBU Head + CEO/CBO</td><td>Approved plan</td><td>Target reset</td></tr>
       </table>
     </div>
 
@@ -855,9 +813,9 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
         <tr><td>Market diagnosis</td><td>Brand Custodian</td><td>SBU head</td><td>Sales, Finance</td><td>Marketing</td></tr>
         <tr><td>Competition</td><td>Brand Custodian + MI</td><td>SBU head</td><td>Marketing</td><td>Sales</td></tr>
         <tr><td>Consumer / ICP</td><td>Brand Custodian</td><td>SBU head</td><td>Sales, Service</td><td>BI / MI</td></tr>
-        <tr><td>Feasibility</td><td>SBU head</td><td>MD</td><td>Finance, Ops</td><td>Marketing</td></tr>
-        <tr><td>Execution</td><td>Marketing</td><td>SBU head</td><td>Sales</td><td>MD</td></tr>
-        <tr><td>Measurement</td><td>BI</td><td>SBU head</td><td>Finance</td><td>MD</td></tr>
+        <tr><td>Feasibility</td><td>SBU head</td><td>CEO/CBO</td><td>Finance, Ops</td><td>Marketing</td></tr>
+        <tr><td>Execution</td><td>Marketing</td><td>SBU head</td><td>Sales</td><td>CEO/CBO</td></tr>
+        <tr><td>Measurement</td><td>BI</td><td>SBU head</td><td>Finance</td><td>CEO/CBO</td></tr>
       </table>
     </div>
 
@@ -866,7 +824,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
         <tr><td>Leading</td><td>Distribution, SOV, search, electrician activity</td><td>Monthly</td><td>ERP / media / search</td><td>Marketing</td></tr>
         <tr><td>Lagging</td><td>Share, revenue, volume, NPS</td><td>Monthly–quarterly</td><td>ERP / market file / tracker</td><td>BI / MI</td></tr>
         <tr><td>Gate</td><td>Technical / Financial / Commercial</td><td>Per initiative</td><td>Business case</td><td>SBU head</td></tr>
-        <tr><td>Outcome</td><td>402.14 → 2,301.9 Cr; 3.9% → 8.7%</td><td>Annual</td><td>ERP + market file</td><td>MD</td></tr>
+        <tr><td>Outcome</td><td>402.14 → 2,301.9 Cr; 3.9% → 8.7%</td><td>Annual</td><td>ERP + market file</td><td>CEO/CBO</td></tr>
       </table>
     </div>
 
@@ -998,6 +956,40 @@ function feasRun(){
   document.getElementById('simWeak').textContent=w;
 }
 simRun(); distRun(); esovRun(); feasRun();
+</script>
+
+
+<script>
+var F_ACT={
+ distribution:{name:'Distribution expansion',p:'Place',m:80,c:60,i:70,k:[['msh','D4',0.6],['vol','D4',0.5],['dist','D4',1.0],['rev','D5',0.7]]},
+ electrician:{name:'Electrician loyalty',p:'Promotion',m:70,c:50,i:90,k:[['cont','D1',1.0],['pref','D1',0.6],['nps','D2',0.4],['msh','D4',0.3]]},
+ valuepack:{name:'Value pack + proof',p:'Product',m:75,c:65,i:85,k:[['pref','D1',0.7],['pq','D1',0.6],['nps','D2',0.5],['rev','D5',0.4]]},
+ sov:{name:'SOV / differentiation',p:'Promotion',m:60,c:80,i:60,k:[['sov','D3',1.0],['sos','D3',0.6],['msh','D4',0.4],['pref','D1',0.3]]},
+ premium:{name:'Premium line',p:'Price',m:55,c:60,i:65,k:[['pq','D1',0.6],['pref','D1',0.5],['npm','D5',0.8],['rev','D5',0.4]]}
+};
+var F_NAME={msh:'Market share',vol:'Volume growth',dist:'Distribution',rev:'Revenue',cont:'Recommendation',pref:'Preference',nps:'NPS',pq:'Perceived quality',sov:'SOV',sos:'Share of search',npm:'Net profit margin'};
+function fPreset(){
+ var a=document.getElementById('fAct').value,o=F_ACT[a];
+ document.getElementById('f4p').value=o.p;
+ document.getElementById('fM').value=o.m;document.getElementById('fC').value=o.c;document.getElementById('fI').value=o.i;
+ fRun();
+}
+function fRun(){
+ var a=document.getElementById('fAct').value,o=F_ACT[a];
+ var m=+document.getElementById('fM').value,c=+document.getElementById('fC').value,i=+document.getElementById('fI').value;
+ document.getElementById('fMV').textContent=m;document.getElementById('fCV').textContent=c;document.getElementById('fIV').textContent=i;
+ var s=0.35*m+0.30*c+0.35*i;
+ var d={},rows='';
+ o.k.forEach(function(k){var delta=s/100*5*k[2];d[k[1]]=(d[k[1]]||0)+delta;rows+='<tr><td><b>'+F_NAME[k[0]]+'</b></td><td>'+k[1]+'</td><td class="dir">↑</td><td class="num">+'+delta.toFixed(2)+'</td><td><span class="badge b-e">Estimate</span></td><td>'+document.getElementById('f4p').value+' · fit '+m+' / counter '+c+' / ICP '+i+'</td></tr>';});
+ document.getElementById('fTable').innerHTML='<tr><th>KPI</th><th>Dim</th><th>Direction</th><th class="num">Δ modelled</th><th>Evidence</th><th>Why</th></tr>'+rows;
+ var bei=(d.D1||0),bhi=(d.D2||0)+(d.D3||0)+(d.D6||0),bpi=(d.D4||0)+(d.D5||0)+(d.D7||0);
+ function card(l,v){return '<div class="kpi"><div class="k">'+l+'</div><div class="v">+'+v.toFixed(2)+'</div><div class="s">modelled points</div></div>';}
+ document.getElementById('fIdx').innerHTML=card('BEI',bei)+card('BHI',bhi)+card('BPI',bpi)+card('Strength',s/20);
+ var v=s>=70?'Move now':(s>=50?'Test / pilot':'Hold / redesign');
+ document.getElementById('fVerdict').innerHTML='<b>Verdict: '+v+'</b> (strength '+s.toFixed(0)+'/100)';
+ document.getElementById('fWhy').textContent='Activity "'+o.name+'" via '+document.getElementById('f4p').value+': fits market '+m+'%, counters competitor '+c+'%, appeals to ICP '+i+'%.';
+}
+fPreset();
 </script>
 
 </body>
