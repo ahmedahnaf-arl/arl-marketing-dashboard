@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 </head>
 <body>
 <div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">SBU DECISION WORKSPACE</span><span class="spacer"></span><label for="sbu">SBU</label><select id="sbu" onchange="setSbu(this.value)"></select><button class="btn" onclick="window.print()">Print / PDF</button></div>
-<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-brief.html">MD Brief</a><a href="./md-framework.html">MD Framework</a><a href="./mdmf.html">MDMF</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./sbu-decision-base.html">SBU Decision Base</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
+<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-brief.html">MD Brief</a><a href="./md-framework.html">MD Framework</a><a href="./mdmf.html">MDMF</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./icp-analytics.html">ICP Analytics</a><a href="./gtm-offers.html">GTM &amp; Offers</a><a href="./sbu-decision-base.html">SBU Decision Base</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
 <div class="wrap">
   <div class="banner"><h1>SBU Decision Workspace — all 13 SBUs</h1><div class="sub">Each Brand Custodian monitors their brand's indicators and gets a clear “what to do next” output tied to <b>Brand Equity (BEI)</b>, <b>Brand Health (BHI)</b> and <b>Brand Performance (BPI)</b>. Market → Competition → Consumer, then Analyze → Design → Develop → Implement. Diagnostic — not the official scorecard (D28).</div></div>
 
@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
   </div>
 
   <div id="sbuView" style="display:none">
-    <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 id="sbuName">SBU</h2><button class="btn" onclick="setSbu('group')">← Back to portfolio</button> <a class="btn" id="icpLink" href="https://icpdashboard.vercel.app/#/sbu/enovar" target="_blank" rel="noopener">ICP dashboard ↗</a></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 id="sbuName">SBU</h2><button class="btn" onclick="setSbu('group')">← Back to portfolio</button> <a class="btn" id="icpLink" href="icp-analytics.html?sbu=enovar">ICP analytics →</a> <a class="btn" id="gtmLink" href="gtm-offers.html" style="display:none">GTM &amp; offer lab →</a></div>
       <div class="kpis" id="sbuKpis"></div>
     </div>
 
@@ -138,7 +138,7 @@ function render(){
  if(CUR==='group'){renderGroup();renderGroupCharts();}else{renderSbu(D[CUR]);renderSbuCharts(D[CUR]);}
 }
 var ICP_SLUG={cement:'cement',ispot:'ispat',readymix:'readymix',essential:'essential',enovar:'enovar',benzol:'benzol',orca:'orca',air:'air',nextjobz:'nextjobz',pharmacy:'pharmacy',mediplex:'mediplex'};
-function icpUrl(k){var s=ICP_SLUG[k];return 'https://icpdashboard.vercel.app/#/'+(s?'sbu/'+s:'overview');}
+function icpUrl(k){var s=ICP_SLUG[k];return 'icp-analytics.html'+(s?'?sbu='+s:'');}
 function renderGroup(){
  var keys=Object.keys(D), fy=0,ytd=0,h=0;
  keys.forEach(function(k){fy+=D[k].fy;ytd+=D[k].ytd;h+=D[k].health;});
@@ -149,11 +149,12 @@ function renderGroup(){
   '<div class="kpi"><div class="k">Avg health</div><div class="v">'+(h/keys.length).toFixed(0)+'</div><div class="s">Estimate</div></div>'+
   '<div class="kpi"><div class="k">KPI-level indices</div><div class="v">1 / 13</div><div class="s">Cement only</div></div>';
  document.getElementById('groupTable').innerHTML='<tr><th>SBU</th><th class="num">FY25-26</th><th class="num">YTD</th><th class="num">Share</th><th class="num">Health</th><th>KPI index</th><th>First decision</th><th>ICP</th><th></th></tr>'+
-  keys.map(function(k){var d=D[k],a=actions(d)[0];return '<tr><td><b>'+d.name+'</b></td><td class="num">'+fmt(d.fy)+'</td><td class="num">'+fmt(d.ytd)+'</td><td class="num">'+(d.share!=null?d.share+'%':'—')+'</td><td class="num">'+d.health+'</td><td>'+d.idx.label+'</td><td>'+a.a+'</td><td><a class="btn" target="_blank" rel="noopener" href="'+icpUrl(k)+'">ICP</a></td><td><button class="btn" onclick="setSbu(\''+k+'\')">Open</button></td></tr>';}).join('');
+  keys.map(function(k){var d=D[k],a=actions(d)[0];return '<tr><td><b>'+d.name+'</b></td><td class="num">'+fmt(d.fy)+'</td><td class="num">'+fmt(d.ytd)+'</td><td class="num">'+(d.share!=null?d.share+'%':'—')+'</td><td class="num">'+d.health+'</td><td>'+d.idx.label+'</td><td>'+a.a+'</td><td><a class="btn" href="'+icpUrl(k)+'">ICP</a></td><td><button class="btn" onclick="setSbu(\''+k+'\')">Open</button></td></tr>';}).join('');
 }
 function renderSbu(d){
  document.getElementById('sbuName').textContent=d.name;
  document.getElementById('icpLink').href=icpUrl(CUR);
+ document.getElementById('gtmLink').style.display=CUR==='enovar'?'inline-block':'none';
  document.getElementById('sbuKpis').innerHTML=
   '<div class="kpi"><div class="k">FY25-26</div><div class="v">'+fmt(d.fy,' Cr')+'</div><div class="s">Actual</div></div>'+
   '<div class="kpi"><div class="k">FY26-27 YTD</div><div class="v">'+fmt(d.ytd,' Cr')+'</div><div class="s">'+(d.ytd<0?'Flag':'Actual')+'</div></div>'+
