@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKIJ MMS — Marketing Decision Making Framework (MDMF · ALEL Pilot)</title>
+<style>
+:root{--navy:#0B1B33;--navy2:#0F2A47;--blue:#1F4E79;--gold:#C9A227;--bg:#F4F6FA;--card:#fff;--ink:#15202B;--mut:#5A6B7C;--line:#E6EBF2;--green:#1E6B3C;--amber:#C87E1A;--red:#A61C1C;--teal:#2E7D6B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .brand{font-weight:800;font-size:15px}.topbar .brand b{color:var(--gold)}
+.topbar .pill{font-size:10px;font-weight:800;background:var(--gold);color:var(--navy);padding:3px 9px;border-radius:20px;letter-spacing:.4px}
+.topbar .spacer{flex:1}.btn{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.portal-nav{display:flex;gap:6px;flex-wrap:wrap;background:#0B1B33;padding:8px 18px;border-bottom:1px solid #1c3350}.portal-nav a{color:#C7D6E8;text-decoration:none;font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px}.portal-nav a:hover{background:rgba(255,255,255,.12);color:#fff}.portal-nav a.on{background:var(--gold);color:var(--navy)}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px 80px}
+.banner{background:linear-gradient(120deg,var(--navy),var(--blue));border-radius:14px;color:#fff;padding:20px 24px;margin-bottom:14px}
+.banner h1{font-size:20px;font-weight:800}.banner .sub{font-size:12.5px;color:#C7D6E8;margin-top:6px;line-height:1.6}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.flow span{font-size:11px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:20px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:800;color:var(--navy);cursor:pointer}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabpanel{display:none}.tabpanel.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 1px 3px rgba(16,42,67,.08),0 8px 24px rgba(16,42,67,.06);margin-bottom:14px}
+.card h2{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px}.card .lead{font-size:12px;color:var(--mut);line-height:1.55;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:11px;padding:10px 12px}.kpi .k{font-size:9.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.4px}.kpi .v{font-size:19px;font-weight:800;margin-top:3px}.kpi .s{font-size:10px;color:var(--mut)}
+.badge{font-size:9px;font-weight:800;padding:2px 7px;border-radius:10px;white-space:nowrap}.b-a{background:#E4F2EA;color:var(--green)}.b-e{background:#FCF3E2;color:var(--amber)}.b-g{background:#EEF1F6;color:#5A6B7C}.b-r{background:#FCEBEB;color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}.tbl th,.tbl td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{background:var(--navy);color:#fff;font-size:9.5px;text-transform:uppercase;letter-spacing:.3px}.tbl td.num,.tbl th.num{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.box h3{font-size:13px;color:var(--navy);margin-bottom:8px}
+.note{font-size:11px;color:var(--mut);line-height:1.55}
+.v{font-weight:800;font-size:11px;padding:3px 8px;border-radius:10px;white-space:nowrap}.v.ok{background:#E4F2EA;color:var(--green)}.v.hold{background:#FCEBEB;color:var(--red)}
+.score{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin:8px 0 12px}@media(max-width:900px){.score{grid-template-columns:1fr 1fr}}
+.big{font-size:24px;font-weight:800}
+footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top:1px solid var(--line);margin-top:24px}
+@media print{.topbar,.portal-nav,.tabs,.btn{display:none}.card{break-inside:avoid}.tabpanel{display:block!important}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">MDMF · ALEL PILOT</span><span class="spacer"></span><button class="btn" onclick="window.print()">Print / PDF</button></div>
+<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-framework.html">MD Framework</a><a href="./mdmf.html">MDMF</a><a href="./sbu-decision-base.html">SBU Decision Base</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
+<div class="wrap">
+  <div class="banner"><h1>Marketing Decision Making Framework — ALEL / ENOVAR pilot</h1><div class="sub">Decisions × rights × evidence × cadence. Market → Competition → Consumer; Analyze → Design → Develop → Implement; gate Technical + Financial + Commercial → techno-commercial viability. SBU-owned: Brand Custodian, BI, MI, SBU Head, Finance, HR, SCM. Diagnostic — not the official scorecard (D28).</div>
+    <div class="flow"><span>7 recurring decisions</span><span>RAPID rights</span><span>Evidence T1–T5</span><span>Annual / Quarterly / Monthly</span><span>ALEL pilot</span><span>People · Process · Technology</span></div></div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="framework" onclick="showTab('framework')">Framework</button>
+    <button class="tab" data-tab="rights" onclick="showTab('rights')">Decision Rights</button>
+    <button class="tab" data-tab="evidence" onclick="showTab('evidence')">Evidence &amp; Cadence</button>
+    <button class="tab" data-tab="alel" onclick="showTab('alel')">ALEL Pilot</button>
+    <button class="tab" data-tab="gaps" onclick="showTab('gaps')">People · Process · Technology</button>
+    <button class="tab" data-tab="roadmap" onclick="showTab('roadmap')">Roadmap &amp; Reuse</button>
+  </div>
+
+  <!-- FRAMEWORK -->
+  <div class="tabpanel on" id="panel-framework">
+    <div class="card"><h2>The 5 layers + 4 rails</h2><div class="lead">This page is the governance/decision layer. The lenses, stages, gate, worked analysis and simulators live in the MD Framework page.</div>
+      <table class="tbl"><tr><th>Layer</th><th>What it contains</th><th>Artefact</th></tr>
+        <tr><td><b>Rails</b></td><td>Ethics · 1P/3P data · Law of Large Numbers · Reward or Punish</td><td>Compliance, lineage, n≥400, owner/date/measure</td></tr>
+        <tr><td><b>A Evidence</b></td><td>ERP/DWH, market, tracker, CRM, MMM/incrementality</td><td>Evidence tier T1–T5</td></tr>
+        <tr><td><b>B Lenses</b></td><td>Market → Competition → Consumer (+ internal constraints)</td><td>Diagnosis (MD Framework)</td></tr>
+        <tr><td><b>C Decision engine</b></td><td>Analyze → Design → Develop → Implement</td><td>Gate T/F/C → techno-commercial viability</td></tr>
+        <tr><td><b>D Governance</b></td><td>Decision rights, cadence, decision log, escalation</td><td>RAPID + decision brief</td></tr>
+        <tr><td><b>E Capability</b></td><td>People, Process, Technology</td><td>Readiness score + gap register</td></tr>
+      </table></div>
+    <div class="card"><h2>The 7 recurring decisions</h2><div class="lead">From the existing framework design (`MARKETING_DECISION_FRAMEWORK.md`). Roles are drafts; names are Gap until assigned.</div>
+      <table class="tbl"><tr><th>#</th><th>Decision</th><th>Lens</th><th>Stage</th><th>Cadence</th><th>Decide</th><th>Recommend</th><th>Agree (narrow veto)</th><th>Input</th><th>Perform</th></tr>
+        <tr><td>1</td><td><b>Portfolio allocation</b> — marketing investment per SBU/brand</td><td>Market</td><td>Design → Gate</td><td>Annual + Q review</td><td>MD</td><td>CBDO</td><td>CFO</td><td>SBU Heads, MI</td><td>CBDO team</td></tr>
+        <tr><td>2</td><td><b>Positioning &amp; 4P</b> — statement and posture</td><td>Competition, Consumer</td><td>Design → Gate</td><td>Annual + trigger</td><td>SBU Head</td><td>Brand Custodian</td><td>CBDO</td><td>MI, Sales</td><td>Brand team</td></tr>
+        <tr><td>3</td><td><b>Price / premium move</b></td><td>Consumer</td><td>Design → Gate → Implement</td><td>At premium readiness</td><td>Owner user designates (D33)</td><td>Brand Custodian</td><td>CFO, Sales</td><td>MI, ERP</td><td>Sales</td></tr>
+        <tr><td>4</td><td><b>Budget mix</b> — brand/activation; ATL/BTL/digital/trade</td><td>Market, Competition</td><td>Design → Develop</td><td>Annual + Q</td><td>CBDO</td><td>Brand Custodian</td><td>Finance</td><td>Effectiveness analyst</td><td>Media</td></tr>
+        <tr><td>5</td><td><b>Campaign go/no-go</b></td><td>Any</td><td>Gate → Implement</td><td>Per campaign</td><td>DoA</td><td>Brand Custodian</td><td>Guideline owner, Finance</td><td>MI, agency</td><td>Brand team</td></tr>
+        <tr><td>6</td><td><b>In-flight optimisation</b></td><td>Competition, Consumer</td><td>Implement</td><td>Weekly / Monthly</td><td>Brand Custodian</td><td>Digital/media lead</td><td>—</td><td>Platform data</td><td>Media</td></tr>
+        <tr><td>7</td><td><b>Scorecard consequences</b> — Reward or Punish</td><td>All</td><td>Implement</td><td>Q / Annual</td><td>MD</td><td>CBDO</td><td>HR</td><td>Data owner, verification</td><td>HR, SBU Heads</td></tr>
+      </table></div>
+    <div class="card"><h2>MD keywords — where they act</h2>
+      <table class="tbl"><tr><th>MD keyword</th><th>Where it acts</th></tr>
+        <tr><td>First Market → Second Competition → Consumer</td><td>Evidence order for decisions 1, 2, 4</td></tr>
+        <tr><td>Analyze → Design → Develop → Implement</td><td>Stage column of every decision</td></tr>
+        <tr><td>Feasibility: Technical / Financial / Commercial</td><td>The Gate in decisions 1–5</td></tr>
+        <tr><td>Value &gt; Price, Pricing Strategy, Price/Demand/Volume</td><td>Decision 3 (premium)</td></tr>
+        <tr><td>4P Position Control, 7P</td><td>Decision 2 (positioning and 4P/7P)</td></tr>
+        <tr><td>Demand Plan vs Sales Plan</td><td>Decision 4 and quarterly review (volume risk)</td></tr>
+        <tr><td>CLV, CAC</td><td>Decisions 1 and 4 (Gap until CRM)</td></tr>
+        <tr><td>Creative (generative) / Analytical (deductive)</td><td>Options in Design; tests in Develop</td></tr>
+        <tr><td>1P/3P data, Law of Large Numbers</td><td>Evidence tiers T1–T2</td></tr>
+        <tr><td>Ethics</td><td>T5 decisions logged as judgement calls</td></tr>
+        <tr><td>Reward or Punish</td><td>Decision 7; owner/date/measure</td></tr>
+      </table></div>
+  </div>
+
+  <!-- RIGHTS -->
+  <div class="tabpanel" id="panel-rights">
+    <div class="card"><h2>RAPID — who decides what</h2><div class="lead">R = Recommend · A = Agree (narrow veto) · P = Perform · I = Input · D = Decide. SBU-owned; no central Strategy Team.</div>
+      <table class="tbl"><tr><th>Decision</th><th>D — Decide</th><th>R — Recommend</th><th>A — Agree</th><th>I — Input</th><th>P — Perform</th></tr>
+        <tr><td>1 Portfolio allocation</td><td>MD</td><td>CBDO</td><td>CFO (affordability)</td><td>SBU Heads, MI</td><td>CBDO team</td></tr>
+        <tr><td>2 Positioning &amp; 4P</td><td>SBU Head</td><td>Brand Custodian</td><td>CBDO (architecture)</td><td>MI, Sales</td><td>Brand team</td></tr>
+        <tr><td>3 Price / premium</td><td>Owner user designates (D33)</td><td>Brand Custodian</td><td>CFO (margin), Sales (volume)</td><td>MI, ERP</td><td>Sales</td></tr>
+        <tr><td>4 Budget mix</td><td>CBDO</td><td>Brand Custodian</td><td>Finance (envelope)</td><td>Effectiveness analyst</td><td>Media</td></tr>
+        <tr><td>5 Campaign go/no-go</td><td>Per DoA</td><td>Brand Custodian</td><td>Guideline owner, Finance</td><td>MI, agency</td><td>Brand team</td></tr>
+        <tr><td>6 In-flight optimisation</td><td>Brand Custodian</td><td>Digital/media lead</td><td>—</td><td>Platform data</td><td>Media</td></tr>
+        <tr><td>7 Scorecard consequences</td><td>MD</td><td>CBDO</td><td>HR</td><td>Data owner, verification</td><td>HR, SBU Heads</td></tr>
+      </table></div>
+    <div class="card"><h2>ALEL roles — named owners</h2><div class="lead">Names are Gap until the SBU assigns them. Finance, HR and SCM are included where the decision needs cost, capability or supply.</div>
+      <table class="tbl"><tr><th>Role</th><th>Owns</th><th>ALEL holder</th><th>Decisions</th></tr>
+        <tr><td>MD</td><td>Official score, final approval</td><td>MD</td><td>1, 7</td></tr>
+        <tr><td>CBDO</td><td>Marketing governance, budget mix</td><td>Gap</td><td>1, 4</td></tr>
+        <tr><td>SBU Head</td><td>P&amp;L, positioning, go/hold</td><td>Gap</td><td>2, 3, 5</td></tr>
+        <tr><td>Brand Custodian</td><td>Brand KPIs, brief, competitor/consumer</td><td>Gap</td><td>2, 6</td></tr>
+        <tr><td>BI</td><td>ERP data, baseline, scorecard</td><td>Gap</td><td>Input 1–5</td></tr>
+        <tr><td>MI</td><td>Market, competitor, consumer evidence</td><td>Gap</td><td>Input 2–4</td></tr>
+        <tr><td>Finance</td><td>Budget, ROMI, payback, margin</td><td>Gap</td><td>Agree 1, 3, 4</td></tr>
+        <tr><td>HR</td><td>Incentives, capability, consequences</td><td>Gap</td><td>Agree 7</td></tr>
+        <tr><td>SCM</td><td>Fill rate, capacity, supply</td><td>Gap</td><td>Input 1, 4</td></tr>
+      </table>
+      <p class="note">DoA/SoD source: `Marketing_DoA_SoD/` and `Marketing_SoD/` (function and SBU approvals). The RAPID map is a draft for user approval.</p></div>
+  </div>
+
+  <!-- EVIDENCE -->
+  <div class="tabpanel" id="panel-evidence">
+    <div class="card"><h2>Evidence standard — what is good enough for which decision</h2>
+      <table class="tbl"><tr><th>Tier</th><th>Evidence</th><th>Examples</th><th>Allowed for</th></tr>
+        <tr><td>T1</td><td><b>Actual</b> with lineage</td><td>ERP revenue, volume, distribution, spend</td><td>All decisions</td></tr>
+        <tr><td>T2</td><td><b>Measured survey</b>, n≥400 per cut</td><td>Tracker: awareness, preference, differentiation, WTP</td><td>All decisions</td></tr>
+        <tr><td>T3</td><td><b>Experiment / incrementality</b></td><td>Geo test vs control; pre/post with control</td><td>Budget mix, scale-up, MMM calibration</td></tr>
+        <tr><td>T4</td><td><b>Model</b> (MMM) calibrated by T3</td><td>ROMI curves, scenarios</td><td>Allocation, budget mix</td></tr>
+        <tr><td>T5</td><td><b>Estimate / benchmark</b></td><td>Industry norms, expert judgement</td><td>Only reversible low-stakes decisions; labelled</td></tr>
+      </table>
+      <p class="note">Rules: irreversible/high-stakes decisions (1, 3, 7) need T1–T4. A T5 decision is logged as a judgement call with its owner. Every decision record holds the options, expected KPI effect, review date and outcome.</p></div>
+    <div class="card"><h2>Operating cadence</h2>
+      <table class="tbl"><tr><th>Rhythm</th><th>Forum</th><th>Decisions</th><th>Inputs</th></tr>
+        <tr><td>Annual (Apr–Jun, next FY)</td><td>Brand plan &amp; allocation review</td><td>1, 2, 4</td><td>Scorecard actuals, positioning ladder, ROMI/MMM, market growth</td></tr>
+        <tr><td>Quarterly</td><td>Marketing performance review</td><td>4 (±10% band), 7</td><td>Parallel run, KPI movement, test results</td></tr>
+        <tr><td>Monthly</td><td>SBU marketing review</td><td>5, 6</td><td>Campaign results, digital, ERP sales</td></tr>
+        <tr><td>Continuous</td><td>Test-and-learn backlog</td><td>3 (evidence), 4 (calibration)</td><td>Experiments (T3)</td></tr>
+      </table></div>
+    <div class="card"><h2>Decision guidance</h2>
+      <table class="tbl"><tr><th>Guidance</th><th>Starting rule</th><th>Source logic</th></tr>
+        <tr><td>Brand vs activation</td><td>Tag every activity; start near 60:40; adjust by category</td><td>Binet &amp; Field</td></tr>
+        <tr><td>ESOV</td><td>Where share growth is targeted, SOV &gt; SOM</td><td>IPA ESOV</td></tr>
+        <tr><td>Premium</td><td>Recommend/decide premium only at Premium Readiness level 3</td><td>Kantar MDS</td></tr>
+        <tr><td>Reach</td><td>Set target-audience reach goal; cap frequency</td><td>P&amp;G</td></tr>
+        <tr><td>Reallocation</td><td>Move to high marginal ROMI only with T3/T4 evidence; else test</td><td>Diageo / MMM</td></tr>
+      </table></div>
+  </div>
+
+  <!-- ALEL -->
+  <div class="tabpanel" id="panel-alel">
+    <div class="card"><h2>ALEL pilot — all 3 decisions through the gate</h2><div class="lead">Each decision is a one-page brief: question → evidence → options → gate → RAPID → KPI effect → owner/date/measure. Numbers are Actual (ERP) or labelled Estimate.</div></div>
+
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>Decision 1 — Distribution expansion</h2>
+      <table class="tbl"><tr><th>Question</th><td>Should ALEL fund a distribution push (DBs + retailers) to close the 3-point gap?</td></tr>
+      <tr><th>Lens evidence</th><td>Distribution 12% → 15% target; ~5,500 → 9,000 retailers (3,500 gap); 255 DBs; TAM 14,386 Cr; share 3.9% Electricals (0.95% whole); YTD revenue 111.38 Cr vs FY27 402.14 Cr.</td></tr>
+      <tr><th>Options</th><td>A. Add DBs (cost Gap) · B. Retailer activation · C. Fill-rate first (SCM)</td></tr>
+      <tr><th>Gate</th><td>Technical <span class="badge b-a">Pass</span> · Financial <span class="badge b-g">Gap</span> (cost not costed) · Commercial <span class="badge b-a">Pass</span> → <span class="v hold">Hold/Rework</span></td></tr>
+      <tr><th>RAPID</th><td>D: SBU Head · R: Brand Custodian · A: Finance, SCM · I: Sales, BI · P: Sales/RTM</td></tr>
+      <tr><th>KPI effect</th><td>Distribution +3 pts; share +0.4; revenue path to 402.14 Cr (Estimate)</td></tr>
+      <tr><th>Owner/date/measure</th><td>Gap · 2026-12-19 · Distribution 15%</td></tr></table></div>
+
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>Decision 2 — Electrician + value pack</h2>
+      <table class="tbl"><tr><th>Question</th><td>Should ALEL run an electrician loyalty and value-pack program first?</td></tr>
+      <tr><th>Lens evidence</th><td>ICP-04 Electricians 20.2%; recommendation 40 → 46; preference 30 → 35; perceived quality 55 → 60; marketing budget 14.52 Cr (spend YTD 3.47 vs pack 6.81 — flag).</td></tr>
+      <tr><th>Options</th><td>A. Training/certification · B. Loyalty points · C. Value pack + warranty proof</td></tr>
+      <tr><th>Gate</th><td>Technical <span class="badge b-a">Pass</span> · Financial <span class="badge b-a">Pass</span> (within budget) · Commercial <span class="badge b-a">Pass</span> → <span class="v ok">Techno-commercially viable</span></td></tr>
+      <tr><th>RAPID</th><td>D: SBU Head · R: Brand Custodian · A: Finance · I: MI, Sales, HR · P: Marketing</td></tr>
+      <tr><th>KPI effect</th><td>Recommendation +6; preference +2; share +0.2 (Estimate)</td></tr>
+      <tr><th>Owner/date/measure</th><td>Gap · 2026-12-19 · Recommendation 46; preference 35</td></tr></table></div>
+
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>Decision 3 — SOV / differentiation</h2>
+      <table class="tbl"><tr><th>Question</th><td>Should ALEL raise SOV and differentiation proof against SSG/Walton now?</td></tr>
+      <tr><th>Lens evidence</th><td>SOV 4 → 5; ESOV +0.1 → +0.5; share 3.9 → 4.5; gap to SSG 21.4% is 17.5 pts; share of search 5 → 6.</td></tr>
+      <tr><th>Options</th><td>A. Mass TVC · B. Digital/search · C. Differentiation proof (PQ/preference)</td></tr>
+      <tr><th>Gate</th><td>Technical <span class="badge b-a">Pass</span> · Financial <span class="badge b-a">Pass</span> · Commercial <span class="badge b-g">Gap</span> (preference unmeasured) → <span class="v hold">Hold/Rework</span> (tracker first)</td></tr>
+      <tr><th>RAPID</th><td>D: SBU Head · R: Brand Custodian · A: Finance · I: MI · P: Media/Digital</td></tr>
+      <tr><th>KPI effect</th><td>SOV +1; ESOV +0.4; share +0.3 (Estimate)</td></tr>
+      <tr><th>Owner/date/measure</th><td>Gap · 2027-01-15 · SOV 5; ESOV +0.5</td></tr></table></div>
+
+    <div class="card"><h2>Decision log — ALEL</h2>
+      <table class="tbl"><tr><th>Date</th><th>Decision</th><th>Evidence tier</th><th>Owner</th><th>Measure</th><th>Status</th></tr>
+        <tr><td>Gap</td><td>Distribution expansion</td><td>T1/T5</td><td>SBU Head</td><td>Distribution 15%</td><td>Hold (Finance gap)</td></tr>
+        <tr><td>Gap</td><td>Electrician + value pack</td><td>T1</td><td>SBU Head</td><td>Recommendation 46</td><td>Viable</td></tr>
+        <tr><td>Gap</td><td>SOV / differentiation</td><td>T1/T5</td><td>SBU Head</td><td>SOV 5</td><td>Hold (tracker)</td></tr>
+      </table></div>
+  </div>
+
+  <!-- GAPS -->
+  <div class="tabpanel" id="panel-gaps">
+    <div class="card"><h2>Decision Readiness Score — ALEL baseline</h2><div class="lead">Each domain scores 1–5; 0–100 = score ÷ 5 × 100; weighted People 40 / Process 30 / Technology 30.</div>
+      <div class="score">
+        <div class="kpi"><div class="k">People</div><div class="big">32<span style="font-size:12px">/100</span></div><div class="s">avg 1.6 / 5 · weight 40%</div></div>
+        <div class="kpi"><div class="k">Process</div><div class="big">35<span style="font-size:12px">/100</span></div><div class="s">avg 1.75 / 5 · weight 30%</div></div>
+        <div class="kpi"><div class="k">Technology</div><div class="big">24<span style="font-size:12px">/100</span></div><div class="s">avg 1.2 / 5 · weight 30%</div></div>
+        <div class="kpi"><div class="k">Overall</div><div class="big">31<span style="font-size:12px">/100</span></div><div class="s">baseline; Target Phase 1: 54</div></div>
+      </div>
+      <div class="two">
+        <div class="box"><h3>Readiness calculator</h3>
+          <div class="note">People <input id="rPeople" type="range" min="1" max="5" step="0.05" value="1.6" oninput="calcReady()" style="width:100%"> <b id="rPeopleV">1.6</b></div>
+          <div class="note">Process <input id="rProcess" type="range" min="1" max="5" step="0.05" value="1.75" oninput="calcReady()" style="width:100%"> <b id="rProcessV">1.75</b></div>
+          <div class="note">Technology <input id="rTech" type="range" min="1" max="5" step="0.05" value="1.2" oninput="calcReady()" style="width:100%"> <b id="rTechV">1.2</b></div>
+          <p class="note" style="margin-top:8px">Weighted score: <b id="rOut">31</b>/100</p>
+        </div>
+        <div class="box"><h3>What moves the score</h3><ul>
+          <li>Name owners (People +1)</li>
+          <li>Approve RAPID (People +1)</li>
+          <li>Enforce cadence (Process +1)</li>
+          <li>Reconcile data/D20 (Process +1)</li>
+          <li>Data catalog/workflow (Tech +1)</li>
+        </ul><p class="note">CRM, tracker and MMM are Phase 2; they stay Gap now.</p></div>
+      </div>
+    </div>
+
+    <div class="card"><h2>Quantitative scorecard</h2>
+      <table class="tbl"><tr><th>Domain</th><th>Element</th><th class="num">Current</th><th class="num">Target</th><th class="num">Score</th><th>Owner</th></tr>
+        <tr><td>People</td><td>Decision rights (RAPID coverage)</td><td class="num">2</td><td class="num">4</td><td class="num">40</td><td>SBU Head</td></tr>
+        <tr><td>People</td><td>Named owners (incl. Finance/HR/SCM)</td><td class="num">1</td><td class="num">4</td><td class="num">20</td><td>SBU Head</td></tr>
+        <tr><td>People</td><td>Skills (MMM, experiments, storytelling)</td><td class="num">1</td><td class="num">3</td><td class="num">20</td><td>HR + BI</td></tr>
+        <tr><td>People</td><td>Capacity (dedicated decision analyst)</td><td class="num">2</td><td class="num">4</td><td class="num">40</td><td>SBU Head</td></tr>
+        <tr><td>People</td><td>Incentives (Reward/Punish)</td><td class="num">2</td><td class="num">4</td><td class="num">40</td><td>HR</td></tr>
+        <tr><td>Process</td><td>Cadence enforced</td><td class="num">2</td><td class="num">4</td><td class="num">40</td><td>Brand Custodian</td></tr>
+        <tr><td>Process</td><td>Gate + portfolio review</td><td class="num">2</td><td class="num">4</td><td class="num">40</td><td>SBU Head</td></tr>
+        <tr><td>Process</td><td>Data lineage / reconciliation</td><td class="num">2</td><td class="num">4</td><td class="num">40</td><td>BI + Finance</td></tr>
+        <tr><td>Process</td><td>Test-and-learn / post-mortems</td><td class="num">1</td><td class="num">3</td><td class="num">20</td><td>Brand Custodian</td></tr>
+        <tr><td>Technology</td><td>ERP/DWH stability</td><td class="num">2</td><td class="num">4</td><td class="num">40</td><td>BI</td></tr>
+        <tr><td>Technology</td><td>CRM</td><td class="num">1</td><td class="num">3</td><td class="num">20</td><td>Phase 2</td></tr>
+        <tr><td>Technology</td><td>Tracker (n≥400)</td><td class="num">1</td><td class="num">3</td><td class="num">20</td><td>Phase 2</td></tr>
+        <tr><td>Technology</td><td>MMM / incrementality</td><td class="num">1</td><td class="num">3</td><td class="num">20</td><td>Phase 2</td></tr>
+        <tr><td>Technology</td><td>Data catalog / workflow</td><td class="num">1</td><td class="num">3</td><td class="num">20</td><td>BI</td></tr>
+      </table></div>
+
+    <div class="card"><h2>Gap register</h2>
+      <table class="tbl"><tr><th>Gap</th><th>Domain</th><th>Severity</th><th>Owner</th><th>Action</th><th>Date</th><th>Status</th></tr>
+        <tr><td>RAPID not approved</td><td>People</td><td><span class="badge b-r">High</span></td><td>SBU Head</td><td>Approve the 7-decision map</td><td>2026-12-05</td><td>Open</td></tr>
+        <tr><td>Owners unnamed</td><td>People</td><td><span class="badge b-r">High</span></td><td>SBU Head</td><td>Name Brand Custodian, BI, MI, Finance, HR, SCM</td><td>2026-12-05</td><td>Open</td></tr>
+        <tr><td>No MMM/experiment skills</td><td>People</td><td><span class="badge b-e">Medium</span></td><td>HR</td><td>Capability plan</td><td>2027-03-31</td><td>Open</td></tr>
+        <tr><td>Cadence not enforced</td><td>Process</td><td><span class="badge b-e">Medium</span></td><td>Brand Custodian</td><td>Weekly/monthly/quarterly calendar</td><td>2026-12-19</td><td>Open</td></tr>
+        <tr><td>D20 share basis</td><td>Process</td><td><span class="badge b-r">High</span></td><td>BI + MI</td><td>Fix basis/TAM before incentives</td><td>2026-12-05</td><td>Open</td></tr>
+        <tr><td>Marketing spend 3.47 vs 6.81</td><td>Process</td><td><span class="badge b-r">High</span></td><td>Finance</td><td>Reconcile</td><td>2026-12-05</td><td>Open</td></tr>
+        <tr><td>No tracker</td><td>Technology</td><td><span class="badge b-r">High</span></td><td>Phase 2</td><td>Spec now; field later</td><td>Phase 2</td><td>Gap</td></tr>
+        <tr><td>No CRM/CLV</td><td>Technology</td><td><span class="badge b-e">Medium</span></td><td>Phase 2</td><td>Phase 2</td><td>Phase 2</td><td>Gap</td></tr>
+        <tr><td>No MMM</td><td>Technology</td><td><span class="badge b-e">Medium</span></td><td>Phase 2</td><td>Phase 2</td><td>Phase 2</td><td>Gap</td></tr>
+      </table></div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="tabpanel" id="panel-roadmap">
+    <div class="card"><h2>Roadmap — ALEL pilot</h2>
+      <table class="tbl"><tr><th>Phase</th><th>When</th><th>Deliverables</th><th>Readiness target</th></tr>
+        <tr><td><b>0. Decide how we decide</b></td><td>Dec 2026</td><td>RAPID approved; owners named; data inventory + reconciliation; D20 and spend fixed</td><td>31 → 40</td></tr>
+        <tr><td><b>1. Evidence foundation</b></td><td>FY27 Q3</td><td>3 ALEL decision briefs through gate; decision log live; tracker spec (no fielding)</td><td>40 → 54</td></tr>
+        <tr><td><b>2. First planning cycle</b></td><td>FY27 Q4</td><td>FY28 allocation + budget mix with evidence tiers; ±10% quarterly band</td><td>54 → 65</td></tr>
+        <tr><td><b>3. Phase 2 tools (not funded now)</b></td><td>FY28</td><td>CRM, tracker, MMM/incrementality — recorded as Gap</td><td>—</td></tr>
+      </table></div>
+    <div class="card"><h2>Reuse map — we are not starting from scratch</h2>
+      <table class="tbl"><tr><th>Existing asset</th><th>Used for</th></tr>
+        <tr><td>`collab/builds/MARKETING_DECISION_FRAMEWORK.md`</td><td>7 decisions, RAPID, T1–T5, cadence, roadmap, sources</td></tr>
+        <tr><td>`CBDO_TOM_Functional_Annex_v3.md` §10–§13</td><td>Maturity, current-state gaps, decision rights/DoA/SoD, roles</td></tr>
+        <tr><td>`Marketing_DoA_SoD/` + `Marketing_SoD/`</td><td>DoA/SoD validation</td></tr>
+        <tr><td>`marketing-planning-kit/01,04,06,07,08,09`</td><td>Annual/quarterly plan, OKR, KPI governance, forecasting, market/competitor intel</td></tr>
+        <tr><td>`Marketing_Strategy/…5-Year…html`</td><td>Balanced scorecard, roadmap, risk</td></tr>
+        <tr><td>`mms/md-framework.html`</td><td>Lenses, stages, gate, KPI system, worked analysis, simulators</td></tr>
+        <tr><td>`mms/sbu-decision-base.html`</td><td>ALEL strengths/weaknesses/scenarios/constraints</td></tr>
+        <tr><td>`mms/alel-scorecard`, `enovar-icp`, `enovar-differentiation`, `4p-evolution`, `gap-mitigation`</td><td>ALEL KPIs, ICP, 4P, gaps</td></tr>
+        <tr><td>`ael-price-analysis/`, `ael-price-cockpit/` (BU 144, pattern only)</td><td>Premium decision design reference</td></tr>
+      </table></div>
+    <div class="card"><h2>What is not built now</h2>
+      <table class="tbl"><tr><th>Item</th><th>Reason</th><th>Recorded as</th></tr>
+        <tr><td>CRM / CDP</td><td>No access; Phase 2</td><td>Gap (D38)</td></tr>
+        <tr><td>Brand tracker</td><td>No budget; Phase 2</td><td>Gap (LLN spec only)</td></tr>
+        <tr><td>MMM / incrementality</td><td>No data depth/budget; Phase 2</td><td>Gap</td></tr>
+        <tr><td>All 13 SBUs</td><td>ALEL pilot first</td><td>Out of scope</td></tr>
+      </table></div>
+  </div>
+</div>
+<footer>MDMF · ALEL pilot · Reuses `MARKETING_DECISION_FRAMEWORK.md`, CBDO TOM, DoA/SoD, planning kit and MMS pages · Diagnostic, not the official scorecard (D28).</footer>
+<script>
+function showTab(t){document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t);});document.querySelectorAll('.tabpanel').forEach(function(p){p.classList.toggle('on',p.id==='panel-'+t);});window.scrollTo({top:0,behavior:'smooth'});}
+function calcReady(){
+  var p=+document.getElementById('rPeople').value,pr=+document.getElementById('rProcess').value,t=+document.getElementById('rTech').value;
+  document.getElementById('rPeopleV').textContent=p;document.getElementById('rProcessV').textContent=pr;document.getElementById('rTechV').textContent=t;
+  var score=(p/5*100)*0.4+(pr/5*100)*0.3+(t/5*100)*0.3;
+  document.getElementById('rOut').textContent=score.toFixed(0);
+}
+calcReady();
+</script>
+</body>
+</html>
