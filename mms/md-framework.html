@@ -67,6 +67,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
     <button class="tab" data-tab="competitor" onclick="showTab('competitor')">2 · Competitor Overview</button>
     <button class="tab" data-tab="consumer" onclick="showTab('consumer')">3 · Consumer Overview</button>
     <button class="tab" data-tab="gates" onclick="showTab('gates')">KPI Gates — 5-Year Strategy</button>
+    <button class="tab" data-tab="simulators" onclick="showTab('simulators')">Simulators</button>
     <button class="tab" data-tab="operate" onclick="showTab('operate')">Operate the Model</button>
     <button class="tab" data-tab="framework" onclick="showTab('framework')">Analyze → Implement</button>
   </div>
@@ -308,6 +309,78 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 
       <!-- ================= KPI GATES ================= -->
   <div class="tabpanel" id="panel-gates">
+
+    <div class="card" style="border-left:5px solid var(--teal)"><h2>KPI system — how the indicators connect</h2><div class="lead">The KPIs are not a list; they are a system. Inputs drive activities, activities move outputs, outputs move outcomes. Leading indicators tell you early; lagging indicators tell you whether it worked.</div>
+      <table class="tbl"><tr><th>Layer</th><th>Indicators</th><th>Type</th><th>Decision it enables</th></tr>
+        <tr><td><b>Input</b></td><td>Marketing spend, distribution, SOV, fill rate, electrician activity</td><td>Leading</td><td>Where to put resource</td></tr>
+        <tr><td><b>Activity</b></td><td>Campaigns, dealer activation, retailer schemes, electrician training</td><td>Leading</td><td>What to execute</td></tr>
+        <tr><td><b>Output</b></td><td>Awareness, TOMA, consideration, preference, recommendation, NPS</td><td>Leading → lagging</td><td>What to design / fix</td></tr>
+        <tr><td><b>Outcome</b></td><td>Market share, revenue, volume, ROMI, margin</td><td>Lagging</td><td>Scale / correct / stop</td></tr>
+      </table>
+      <p class="note">Rule: never judge an outcome KPI without the leading indicator that moved it. If distribution did not move, a share miss is an execution miss, not a brand miss.</p>
+    </div>
+
+    <div class="card"><h2>KPI indicators — definitions, gates, triggers, sources</h2><div class="lead">RAG is against the FY27 gate: Red &lt;90%, Amber 90–99%, Green ≥100% (inverted for lower-better). Specific red triggers are shown where they matter. All consumer figures are Estimate until the tracker runs (n≥400).</div>
+      <table class="tbl"><tr><th>KPI</th><th>Type</th><th>Definition / formula</th><th class="num">Base</th><th class="num">FY27 gate</th><th>Red trigger</th><th>Source</th><th>Cadence</th><th>Owner</th></tr>
+        <tr><td>Aided awareness</td><td>Leading</td><td>% recognise when prompted</td><td class="num">30</td><td class="num">35</td><td>&lt;31.5</td><td>Tracker</td><td>Quarterly</td><td>Brand Custodian</td></tr>
+        <tr><td>TOMA</td><td>Leading</td><td>% first mention</td><td class="num">8</td><td class="num">12</td><td>&lt;10.8</td><td>Tracker</td><td>Quarterly</td><td>Brand Custodian</td></tr>
+        <tr><td>Perceived quality</td><td>Output</td><td>Quality score /100 vs competitors</td><td class="num">55</td><td class="num">60</td><td>&lt;54</td><td>Tracker</td><td>Quarterly</td><td>Brand Custodian</td></tr>
+        <tr><td>Brand preference</td><td>Output</td><td>% choose brand over alternatives</td><td class="num">30</td><td class="num">35</td><td>&lt;31.5</td><td>Tracker</td><td>Quarterly</td><td>Brand Custodian</td></tr>
+        <tr><td>Dealer loyalty</td><td>Output</td><td>Dealer recommendation / repeat /100</td><td class="num">52</td><td class="num">58</td><td>&lt;54</td><td>Dealer survey + ERP</td><td>Quarterly</td><td>BI + Sales</td></tr>
+        <tr><td>Recommendation</td><td>Output</td><td>% electrician/contractor recommend</td><td class="num">40</td><td class="num">46</td><td>&lt;42</td><td>Electrician survey</td><td>Quarterly</td><td>MI + Brand</td></tr>
+        <tr><td>Brand trust</td><td>Output</td><td>% agree “trust the brand”</td><td class="num">60</td><td class="num">65</td><td>&lt;62</td><td>Tracker</td><td>Annual</td><td>Brand Custodian</td></tr>
+        <tr><td>Consideration</td><td>Output</td><td>% would consider</td><td class="num">32</td><td class="num">38</td><td>&lt;34</td><td>Tracker</td><td>Quarterly</td><td>Brand Custodian</td></tr>
+        <tr><td>NPS</td><td>Outcome</td><td>Promoters − detractors</td><td class="num">20</td><td class="num">26</td><td>&lt;22</td><td>CRM / tracker</td><td>Quarterly</td><td>Service + MI</td></tr>
+        <tr><td>SOV</td><td>Leading</td><td>Brand share of category media voice</td><td class="num">4</td><td class="num">5</td><td>&lt;4.5</td><td>Media monitoring</td><td>Quarterly</td><td>MI</td></tr>
+        <tr><td>ESOV</td><td>Leading</td><td>SOV − SOM</td><td class="num">+0.1</td><td class="num">+0.5</td><td>&lt;0</td><td>Media + market file</td><td>Quarterly</td><td>MI</td></tr>
+        <tr><td>Share of search</td><td>Leading</td><td>Branded search ÷ category search</td><td class="num">5</td><td class="num">6</td><td>&lt;5.4</td><td>Search console</td><td>Monthly</td><td>Digital</td></tr>
+        <tr><td>Market share</td><td>Outcome</td><td>Revenue ÷ market (basis defined)</td><td class="num">3.9</td><td class="num">4.5</td><td>&lt;4.0</td><td>Market file</td><td>Monthly</td><td>MI</td></tr>
+        <tr><td>Distribution</td><td>Leading</td><td>Outlets billed ÷ target universe</td><td class="num">12</td><td class="num">15</td><td>&lt;13</td><td>ERP / retail audit</td><td>Monthly</td><td>BI + Sales</td></tr>
+        <tr><td>Volume growth</td><td>Outcome</td><td>Volume YoY</td><td class="num">30</td><td class="num">40</td><td>&lt;36</td><td>ERP</td><td>Monthly</td><td>BI</td></tr>
+        <tr><td>Revenue</td><td>Outcome</td><td>Net revenue</td><td class="num">136.39 Cr</td><td class="num">402.14 Cr</td><td>&lt;360 Cr</td><td>ERP GL 3010001+</td><td>Monthly</td><td>BI</td></tr>
+        <tr><td>NPM</td><td>Outcome</td><td>Net profit ÷ revenue</td><td class="num">2.5%</td><td class="num">3.5%</td><td>&lt;3.0%</td><td>ERP / Finance</td><td>Quarterly</td><td>Finance</td></tr>
+        <tr><td>ROMI</td><td>Outcome</td><td>Incremental revenue ÷ spend</td><td class="num">1.5x</td><td class="num">2.0x</td><td>&lt;1.6x</td><td>ERP + spend</td><td>Quarterly</td><td>Finance</td></tr>
+        <tr><td>Digital engagement</td><td>Leading</td><td>Engagement rate on owned channels</td><td class="num">1.5</td><td class="num">2.0</td><td>&lt;1.7</td><td>Platform analytics</td><td>Monthly</td><td>Digital</td></tr>
+        <tr><td>Guideline compliance</td><td>Leading</td><td>% assets compliant</td><td class="num">70</td><td class="num">80</td><td>&lt;72</td><td>Asset audit</td><td>Quarterly</td><td>Brand Custodian</td></tr>
+        <tr><td>Campaign effectiveness</td><td>Output</td><td>% campaigns meeting objective</td><td class="num">62</td><td class="num">68</td><td>&lt;63</td><td>Post-campaign review</td><td>Per campaign</td><td>Brand Custodian</td></tr>
+        <tr><td>Budget efficiency</td><td>Leading</td><td>Planned activities delivered ÷ plan</td><td class="num">80</td><td class="num">85</td><td>&lt;81</td><td>Campaign lifecycle</td><td>Monthly</td><td>Finance</td></tr>
+      </table>
+    </div>
+
+    <div class="card"><h2>Constraint indicators — not scored, but they decide</h2><div class="lead">These are the internal inputs that tell you whether the KPI plan is possible. They are Gap today; they belong in the SBU Decision Base.</div>
+      <table class="tbl"><tr><th>Constraint</th><th>Question it answers</th><th>Source</th><th>Status</th></tr>
+        <tr><td>Capacity / yield</td><td>Can we supply the upside?</td><td>Operations</td><td><span class="badge b-g">Gap</span></td></tr>
+        <tr><td>Fill rate / stock cover</td><td>Can the channel sell what we ask?</td><td>Supply chain</td><td><span class="badge b-g">Gap</span></td></tr>
+        <tr><td>COGS / SKU margin</td><td>Which products fund the plan?</td><td>Finance</td><td><span class="badge b-g">Gap</span></td></tr>
+        <tr><td>Cash / working capital</td><td>Can we fund the plan?</td><td>Finance</td><td><span class="badge b-g">Gap</span></td></tr>
+        <tr><td>Org capability</td><td>Who executes?</td><td>SBU Head</td><td><span class="badge b-g">Gap</span></td></tr>
+        <tr><td>Data readiness</td><td>Can we trust the numbers?</td><td>BI / MI</td><td><span class="badge b-r">Partial</span></td></tr>
+      </table>
+    </div>
+
+    <div class="card"><h2>KPI alignment — lens → KPI → stage → decision</h2>
+      <table class="tbl"><tr><th>Lens / stage</th><th>KPIs</th><th>Decision</th><th>Measure</th></tr>
+        <tr><td><b>Market</b> (Analyze)</td><td>Market share, volume, distribution, revenue, ROMI</td><td>Where to play; distribution push</td><td>Monthly</td></tr>
+        <tr><td><b>Competition</b> (Analyze → Design)</td><td>SOV, ESOV, share of search, market share</td><td>Compete on voice/differentiation, not price</td><td>Quarterly</td></tr>
+        <tr><td><b>Consumer</b> (Analyze → Design)</td><td>Aided, TOMA, PQ, preference, trust, consideration, NPS, loyalty, recommendation</td><td>Value proposition and ICP focus</td><td>Quarterly</td></tr>
+        <tr><td><b>Design</b></td><td>Preference, PQ, NPM</td><td>What value; pricing and 7P</td><td>Per initiative</td></tr>
+        <tr><td><b>Develop</b></td><td>Volume, revenue, ROMI</td><td>Go / hold (Technical + Financial + Commercial)</td><td>Gate</td></tr>
+        <tr><td><b>Implement</b></td><td>Guideline, campaign effectiveness, budget efficiency, revenue</td><td>Scale / correct / stop</td><td>Monthly</td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>Is this a decision model? — yes, with one condition</h2>
+      <table class="tbl"><tr><th>Test</th><th>Evidence in this model</th><th>Verdict</th></tr>
+        <tr><td>Decisions, not dashboards</td><td>Where to play, what value, go/hold, scale/stop</td><td><span class="badge b-a">Yes</span></td></tr>
+        <tr><td>Decision rights</td><td>SBU Head, Brand Custodian, BI, MI, Finance; MD at the score gate</td><td><span class="badge b-a">Yes</span></td></tr>
+        <tr><td>Evidence gates</td><td>Technical + Financial + Commercial → techno-commercial viability</td><td><span class="badge b-a">Yes</span></td></tr>
+        <tr><td>Measurement system</td><td>Leading/lagging indicators, RAG, cadence, sources</td><td><span class="badge b-a">Yes</span></td></tr>
+        <tr><td>Decision log</td><td>Owner, date, measure, status</td><td><span class="badge b-a">Yes</span></td></tr>
+        <tr><td>Internal constraint data</td><td>Capacity, fill rate, COGS, cash, org are Gap</td><td><span class="badge b-e">Condition</span></td></tr>
+      </table>
+      <p class="note"><b>Condition:</b> until the constraint indicators are filled by BI/MI/Finance/Ops, the model decides with external evidence only. That is a data gap, not a design gap.</p>
+    </div>
+
 <div class="card"><h2>Feasibility criteria — what “pass” means</h2>
       <table class="tbl"><tr><th>Check</th><th>Criteria</th><th>Evidence required</th><th>Fail action</th></tr>
         <tr><td><b>Technical</b></td><td>Capability, capacity, compliance, data availability</td><td>Plant/line confirmation, BDS/quality certificate, data source</td><td>Redesign or defer</td></tr>
@@ -372,7 +445,87 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
   </div>
 
 
-      <!-- ================= OPERATE ================= -->
+      <!-- ================= SIMULATORS ================= -->
+  <div class="tabpanel" id="panel-simulators">
+    <div class="card" style="border-left:5px solid var(--teal)"><h2>Simulators — the model working</h2><div class="lead">Set the levers, see the modelled consequence, then test it against the gate. Every output is a <b>model estimate</b> with the formula shown; none is measured or official.</div></div>
+
+    <div class="card"><h2>1 · Scenario &amp; KPI simulator</h2><div class="lead">Move distribution, SOV, awareness, recommendation and NPS; see the modelled share, revenue and KPI index.</div>
+      <div class="two">
+        <div>
+          <label class="note">Scenario preset
+            <select id="simPreset" onchange="simPreset()" style="margin-left:6px">
+              <option value="base">Base (plan)</option><option value="down">Downside</option><option value="up">Upside</option>
+            </select>
+          </label>
+          <div style="margin-top:10px" class="note">Distribution % <b id="simDistV">12</b><br><input id="simDist" type="range" min="10" max="20" step="0.5" value="12" oninput="simRun()" style="width:100%"></div>
+          <div class="note">SOV % <b id="simSovV">4</b><br><input id="simSov" type="range" min="3" max="7" step="0.1" value="4" oninput="simRun()" style="width:100%"></div>
+          <div class="note">Aided awareness <b id="simAidV">30</b><br><input id="simAid" type="range" min="25" max="45" step="1" value="30" oninput="simRun()" style="width:100%"></div>
+          <div class="note">Electrician recommendation <b id="simRecV">40</b><br><input id="simRec" type="range" min="35" max="55" step="1" value="40" oninput="simRun()" style="width:100%"></div>
+          <div class="note">NPS <b id="simNpsV">20</b><br><input id="simNps" type="range" min="15" max="35" step="1" value="20" oninput="simRun()" style="width:100%"></div>
+        </div>
+        <div>
+          <div class="kpis" style="grid-template-columns:1fr 1fr">
+            <div class="kpi"><div class="k">Modelled share</div><div class="v" id="simShare">3.9%</div><div class="s">gate 4.5%</div></div>
+            <div class="kpi"><div class="k">Modelled revenue</div><div class="v" id="simRev">267.3 Cr</div><div class="s">gate 402.14 Cr</div></div>
+            <div class="kpi"><div class="k">KPI index</div><div class="v" id="simIdx">30</div><div class="s">0–100 model</div></div>
+            <div class="kpi"><div class="k">Gate</div><div class="v" id="simGate">Hold</div><div class="s">vs FY27</div></div>
+          </div>
+          <p class="note" id="simNote">Move the levers.</p>
+        </div>
+      </div>
+      <p class="note">Model: Δshare = 0.08×(dist−12) + 0.15×(SOV−4) + 0.04×(aided−30) + 0.03×(rec−40) + 0.02×(NPS−20); share = 3.9 + Δ; revenue = 267.31 × (1 + Δ/3.9 × 1.2); index = 30 + (aided−30) + 1.5×(SOV−4) + 0.8×(rec−40) + 0.7×(NPS−20).</p>
+    </div>
+
+    <div class="card"><h2>2 · Distribution simulator</h2><div class="lead">DBs × retailers per DB → outlets → coverage → revenue potential. Universe derived from 5,500 retailers at 3.5%.</div>
+      <div class="two">
+        <div>
+          <div class="note">Distributors <b id="simDbV">255</b><br><input id="simDb" type="range" min="200" max="400" step="5" value="255" oninput="distRun()" style="width:100%"></div>
+          <div class="note">Retailers per DB <b id="simRpDV">22</b><br><input id="simRpD" type="range" min="15" max="35" step="1" value="22" oninput="distRun()" style="width:100%"></div>
+        </div>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi"><div class="k">Outlets</div><div class="v" id="simOutlets">5,610</div><div class="s">DBs × retailers</div></div>
+          <div class="kpi"><div class="k">Coverage</div><div class="v" id="simCov">3.6%</div><div class="s">gate 15%</div></div>
+          <div class="kpi"><div class="k">Revenue potential</div><div class="v" id="simPot">139.1 Cr</div><div class="s">outlets × 0.0248 Cr</div></div>
+          <div class="kpi"><div class="k">Gate</div><div class="v" id="simDistGate">Hold</div><div class="s">vs 15%</div></div>
+        </div>
+      </div>
+      <p class="note">Universe ≈ 157,143 outlets (5,500 ÷ 3.5%). Revenue per outlet ≈ 0.0248 Cr (136.39 ÷ 5,500). Model only.</p>
+    </div>
+
+    <div class="card"><h2>3 · ESOV simulator</h2><div class="lead">ESOV = SOV − SOM. Positive ESOV is the leading signal for share gain; the model converts it to an expected share change.</div>
+      <div class="two">
+        <div>
+          <div class="note">SOV % <b id="simESovV">4</b><br><input id="simESov" type="range" min="2" max="10" step="0.1" value="4" oninput="esovRun()" style="width:100%"></div>
+          <div class="note">SOM (share) % <b id="simESomV">3.9</b><br><input id="simESom" type="range" min="1" max="10" step="0.1" value="3.9" oninput="esovRun()" style="width:100%"></div>
+        </div>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi"><div class="k">ESOV</div><div class="v" id="simEsov">+0.1</div><div class="s">gate +0.5</div></div>
+          <div class="kpi"><div class="k">Expected share</div><div class="v" id="simEsovShare">3.9%</div><div class="s">model</div></div>
+          <div class="kpi"><div class="k">Share Δ</div><div class="v" id="simEsovDelta">0.0</div><div class="s">pts</div></div>
+          <div class="kpi"><div class="k">Signal</div><div class="v" id="simEsovSig">Neutral</div><div class="s">leading</div></div>
+        </div>
+      </div>
+      <p class="note">Model: expected share change = 0.25 × ESOV. Positive ESOV is necessary, not sufficient; distribution and availability must follow.</p>
+    </div>
+
+    <div class="card"><h2>4 · Feasibility scoring simulator</h2><div class="lead">Score Technical, Financial and Commercial 1–5; the weighted score and verdict follow the gate rule.</div>
+      <div class="two">
+        <div>
+          <div class="note">Technical <b id="simTechV">3</b><br><input id="simTech" type="range" min="1" max="5" step="1" value="3" oninput="feasRun()" style="width:100%"></div>
+          <div class="note">Financial <b id="simFinV">3</b><br><input id="simFin" type="range" min="1" max="5" step="1" value="3" oninput="feasRun()" style="width:100%"></div>
+          <div class="note">Commercial <b id="simCommV">3</b><br><input id="simComm" type="range" min="1" max="5" step="1" value="3" oninput="feasRun()" style="width:100%"></div>
+        </div>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi"><div class="k">Weighted score</div><div class="v" id="simScore">3.00</div><div class="s">0.3 / 0.3 / 0.4</div></div>
+          <div class="kpi"><div class="k">Verdict</div><div class="v" id="simVerdict">Hold</div><div class="s">all ≥3 and weighted ≥3.5</div></div>
+          <div class="kpi"><div class="k">Weakest check</div><div class="v" id="simWeak">—</div><div class="s">fix first</div></div>
+          <div class="kpi"><div class="k">Rule</div><div class="v" style="font-size:12px">T+F+C</div><div class="s">techno-commercial</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= OPERATE ================= -->
   <div class="tabpanel" id="panel-operate">
     <div class="card" style="border-left:5px solid var(--teal)"><h2>Internal decision base — open the SBU dossier</h2><p class="note" style="margin-bottom:8px">The external lenses are not enough. The SBU's strengths, weaknesses, current scenario, capabilities, constraints, financials, scenarios and early warnings are the other half of the decision.</p><a class="btn" href="./sbu-decision-base.html" style="display:inline-block;text-decoration:none;background:var(--navy);color:#fff;border-color:var(--navy)">Open SBU Decision Base →</a></div>
     <div class="card" style="border-left:5px solid var(--gold)"><h2>This is a decision model — operated by the SBU’s own resources</h2>
@@ -469,6 +622,79 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 
   <!-- ================= FRAMEWORK ================= -->
   <div class="tabpanel" id="panel-framework">
+
+    <div class="card" style="border-left:5px solid var(--gold)"><h2>Worked example — ENOVAR FY27 (the model running)</h2><div class="lead">This is the analysis, not the outline. Every number below is either Actual (ERP) or a labelled derived/model value.</div>
+      <div class="two">
+        <table class="tbl"><tr><th>Market math</th><th class="num">Value</th><th>How</th></tr>
+          <tr><td>FY25-26 revenue</td><td class="num">136.39 Cr</td><td>ERP</td></tr>
+          <tr><td>FY26-27 YTD</td><td class="num">111.38 Cr</td><td>ERP Jul–Nov</td></tr>
+          <tr><td>YTD annualised</td><td class="num">267.31 Cr</td><td>111.38 ÷ 5 × 12</td></tr>
+          <tr><td>FY27 target</td><td class="num">402.14 Cr</td><td>Plan</td></tr>
+          <tr><td>Gap to annualised</td><td class="num">134.83 Cr</td><td>402.14 − 267.31</td></tr>
+          <tr><td>H2 monthly run-rate needed</td><td class="num">41.54 Cr</td><td>290.76 ÷ 7 months</td></tr>
+          <tr><td>YTD monthly average</td><td class="num">22.28 Cr</td><td>111.38 ÷ 5</td></tr>
+          <tr><td>Required lift</td><td class="num">+86%</td><td>41.54 ÷ 22.28</td></tr>
+          <tr><td>Electricals market implied</td><td class="num">3,497 Cr</td><td>136.39 ÷ 3.9%</td></tr>
+          <tr><td>Whole-SBU share</td><td class="num">0.95%</td><td>136.39 ÷ 14,386</td></tr>
+          <tr><td>FY27 whole-SBU share</td><td class="num">2.8%</td><td>402.14 ÷ 14,386</td></tr>
+          <tr><td>Distribution gap</td><td class="num">+3 pts</td><td>12% → 15%</td></tr>
+          <tr><td>Retailer gap</td><td class="num">3,500</td><td>5,500 → 9,000</td></tr>
+          <tr><td>Marketing intensity</td><td class="num">3.1%</td><td>3.47 ÷ 111.38</td></tr>
+          <tr><td>Budget used YTD</td><td class="num">23.9%</td><td>3.47 ÷ 14.52</td></tr>
+        </table>
+        <table class="tbl"><tr><th>Competition math</th><th class="num">Value</th><th>How</th></tr>
+          <tr><td>ENOVAR share</td><td class="num">3.9%</td><td>Electricals</td></tr>
+          <tr><td>SSG / Walton / RFL</td><td class="num">38.7%</td><td>21.4 + 11.9 + 5.4</td></tr>
+          <tr><td>Gap to leader</td><td class="num">17.5 pts</td><td>21.4 − 3.9</td></tr>
+          <tr><td>ESOV now</td><td class="num">+0.1</td><td>SOV 4 − SOM 3.9</td></tr>
+          <tr><td>ESOV target</td><td class="num">+0.5</td><td>SOV 5 − SOM 4.5</td></tr>
+          <tr><td>FY27 share gain</td><td class="num">+0.6 pts</td><td>3.9 → 4.5</td></tr>
+          <tr><td>FY31 share gain</td><td class="num">+4.8 pts</td><td>3.9 → 8.7</td></tr>
+          <tr><td>Top-3 concentration</td><td class="num">38.7%</td><td>SSG + Walton + RFL</td></tr>
+        </table>
+      </div>
+      <div class="two" style="margin-top:12px">
+        <table class="tbl"><tr><th>Consumer math</th><th class="num">Value</th><th>How</th></tr>
+          <tr><td>ICP coverage</td><td class="num">83.1%</td><td>60.1 + 20.2 + 2.8</td></tr>
+          <tr><td>Unassigned</td><td class="num">16.8%</td><td>Other</td></tr>
+          <tr><td>Awareness gap</td><td class="num">+5</td><td>30 → 35</td></tr>
+          <tr><td>TOMA gap</td><td class="num">+4</td><td>8 → 12</td></tr>
+          <tr><td>Preference gap</td><td class="num">+5</td><td>30 → 35</td></tr>
+          <tr><td>Recommendation gap</td><td class="num">+6</td><td>40 → 46</td></tr>
+          <tr><td>NPS gap</td><td class="num">+6</td><td>20 → 26</td></tr>
+          <tr><td>Tracker MoE (n=400)</td><td class="num">±4.9</td><td>1.96 × √(.25/400)</td></tr>
+          <tr><td>Wave-to-wave sizing</td><td class="num">~600</td><td>D11</td></tr>
+        </table>
+        <table class="tbl"><tr><th>Option</th><th>Impact</th><th>Feasibility</th><th class="num">Score /5</th></tr>
+          <tr><td><b>A. Distribution-first</b> — add 3,500 retailers</td><td>Share +0.4; revenue +?</td><td>Cost + fill rate Gap</td><td class="num">3</td></tr>
+          <tr><td><b>B. SOV / differentiation</b> — SOV 4→5</td><td>Share +0.3; preference +2</td><td>Budget available</td><td class="num">3</td></tr>
+          <tr><td><b>C. Electrician + value pack</b> — rec 40→46</td><td>Preference +2; share +0.2</td><td>Within budget; ICP-04</td><td class="num">4</td></tr>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px"><b>Decision from the analysis:</b> run <b>Option C</b> first (highest score, feasible now); gate <b>Option A</b> on cost and fill-rate evidence (Financial / Commercial checks); hold Option B until the tracker baseline shows the preference gap. Expected KPI movement (model, Estimate): recommendation +6, preference +2, share +0.4, revenue path toward 402.14 Cr. Measure weekly revenue, monthly share/distribution, quarterly tracker.</p>
+    </div>
+
+    <div class="card"><h2>Feasibility scoring — the worked gate</h2>
+      <table class="tbl"><tr><th>Option</th><th>Technical</th><th>Financial</th><th>Commercial</th><th>Verdict</th><th>Why</th></tr>
+        <tr><td>A. Distribution-first</td><td>Pass (channel exists)</td><td>Gap (cost not costed)</td><td>Pass (demand)</td><td><span class="v hold">Hold/Rework</span></td><td>Needs cost and fill-rate evidence</td></tr>
+        <tr><td>B. SOV / differentiation</td><td>Pass</td><td>Pass (budget 14.52)</td><td>Gap (preference unmeasured)</td><td><span class="v hold">Hold/Rework</span></td><td>Tracker baseline needed</td></tr>
+        <tr><td>C. Electrician + value pack</td><td>Pass (ICP-04 base)</td><td>Pass (within budget)</td><td>Pass (recommendation 40→46)</td><td><span class="v ok">Techno-commercially viable</span></td><td>Run first</td></tr>
+      </table>
+      <p class="note">This is the model working: the analysis produces a ranked option, the gate removes the unviable, and the decision is explicit. The same logic applies to any SBU once its internal constraints are filled.</p>
+    </div>
+
+    <div class="card"><h2>Lens → KPI → stage → decision trace</h2>
+      <table class="tbl"><tr><th>Lens</th><th>What the analysis found</th><th>KPI it moves</th><th>Stage</th><th>Decision</th></tr>
+        <tr><td><b>Market</b></td><td>Annualised 267.31 vs 402.14; distribution 12% vs 15%; 3,500 retailer gap</td><td>Distribution, share, revenue</td><td>Analyze</td><td>Where to play; distribution-first (gated)</td></tr>
+        <tr><td><b>Competition</b></td><td>Gap 17.5 pts; ESOV +0.1 vs +0.5; top-3 38.7%</td><td>SOV, ESOV, share, search</td><td>Analyze → Design</td><td>Compete on voice/proof, not price</td></tr>
+        <tr><td><b>Consumer</b></td><td>ICP coverage 83.1%; gaps: aided +5, pref +5, rec +6, NPS +6</td><td>Awareness, preference, recommendation, NPS</td><td>Analyze → Design</td><td>Electrician + value pack first</td></tr>
+        <tr><td><b>Design</b></td><td>Option C scores 4/5; A and B 3/5</td><td>Preference, PQ, NPM</td><td>Design</td><td>Select Option C</td></tr>
+        <tr><td><b>Develop</b></td><td>A and B fail the gate; C passes</td><td>Volume, revenue, ROMI</td><td>Develop</td><td>Go C; hold A/B</td></tr>
+        <tr><td><b>Implement</b></td><td>Measure weekly/monthly/quarterly</td><td>Guideline, campaign, budget efficiency</td><td>Implement</td><td>Scale/correct/stop</td></tr>
+      </table>
+    </div>
+
+
     <div class="card"><h2>Analyze → Design → Develop → Implement</h2><div class="lead">The MD's work cycle. Every MMS feature maps to a lens, a stage or a rail (D32).</div>
       <div class="process">
         <div class="stage"><div class="n">STAGE 1</div><h3>Analyze (Diagnosis)</h3><p>Market → Competition → Consumer.</p><ul><li>Market Analyst</li><li>Competition</li><li>Consumer Analyst</li><li>Price / Demand / Volume</li><li>4P as-is · CLV · CAC</li></ul></div>
@@ -579,5 +805,64 @@ function renderKpis(){
 }
 render();
 </script>
+
+<script>
+function simRun(){
+  var dist=+document.getElementById('simDist').value, sov=+document.getElementById('simSov').value,
+      aid=+document.getElementById('simAid').value, rec=+document.getElementById('simRec').value,
+      nps=+document.getElementById('simNps').value;
+  document.getElementById('simDistV').textContent=dist; document.getElementById('simSovV').textContent=sov;
+  document.getElementById('simAidV').textContent=aid; document.getElementById('simRecV').textContent=rec;
+  document.getElementById('simNpsV').textContent=nps;
+  var d=0.08*(dist-12)+0.15*(sov-4)+0.04*(aid-30)+0.03*(rec-40)+0.02*(nps-20);
+  var share=Math.max(0,3.9+d), rev=267.31*(1+d/3.9*1.2), idx=30+(aid-30)+1.5*(sov-4)+0.8*(rec-40)+0.7*(nps-20);
+  document.getElementById('simShare').textContent=share.toFixed(1)+'%';
+  document.getElementById('simRev').textContent=rev.toFixed(1)+' Cr';
+  document.getElementById('simIdx').textContent=idx.toFixed(0);
+  var gate=(share>=4.5&&rev>=402.14);
+  document.getElementById('simGate').textContent=gate?'Viable':'Hold';
+  document.getElementById('simGate').style.color=gate?'#1E6B3C':'#B42318';
+  document.getElementById('simNote').textContent='Δshare '+d.toFixed(2)+' pts; revenue gap '+(402.14-rev).toFixed(1)+' Cr; index '+idx.toFixed(0)+'/100.';
+}
+function simPreset(){
+  var v=document.getElementById('simPreset').value, s={base:[12,4,30,40,20],down:[13,4.5,32,42,22],up:[17,5.5,38,46,28]}[v];
+  document.getElementById('simDist').value=s[0]; document.getElementById('simSov').value=s[1];
+  document.getElementById('simAid').value=s[2]; document.getElementById('simRec').value=s[3];
+  document.getElementById('simNps').value=s[4]; simRun();
+}
+function distRun(){
+  var db=+document.getElementById('simDb').value, rpd=+document.getElementById('simRpD').value;
+  document.getElementById('simDbV').textContent=db; document.getElementById('simRpDV').textContent=rpd;
+  var outlets=db*rpd, cov=outlets/157143*100, pot=outlets*0.0248;
+  document.getElementById('simOutlets').textContent=outlets.toLocaleString();
+  document.getElementById('simCov').textContent=cov.toFixed(1)+'%';
+  document.getElementById('simPot').textContent=pot.toFixed(1)+' Cr';
+  var gate=cov>=15;
+  document.getElementById('simDistGate').textContent=gate?'Viable':'Hold';
+  document.getElementById('simDistGate').style.color=gate?'#1E6B3C':'#B42318';
+}
+function esovRun(){
+  var sov=+document.getElementById('simESov').value, som=+document.getElementById('simESom').value;
+  document.getElementById('simESovV').textContent=sov; document.getElementById('simESomV').textContent=som;
+  var e=sov-som, ds=0.25*e, share=som+ds;
+  document.getElementById('simEsov').textContent=(e>=0?'+':'')+e.toFixed(1);
+  document.getElementById('simEsovShare').textContent=share.toFixed(1)+'%';
+  document.getElementById('simEsovDelta').textContent=(ds>=0?'+':'')+ds.toFixed(1);
+  document.getElementById('simEsovSig').textContent=e>0?'Positive':(e<0?'Negative':'Neutral');
+  document.getElementById('simEsovSig').style.color=e>0?'#1E6B3C':(e<0?'#B42318':'#5A6B7C');
+}
+function feasRun(){
+  var t=+document.getElementById('simTech').value,f=+document.getElementById('simFin').value,c=+document.getElementById('simComm').value;
+  document.getElementById('simTechV').textContent=t; document.getElementById('simFinV').textContent=f; document.getElementById('simCommV').textContent=c;
+  var s=0.3*t+0.3*f+0.4*c, ok=(t>=3&&f>=3&&c>=3&&s>=3.5);
+  document.getElementById('simScore').textContent=s.toFixed(2);
+  document.getElementById('simVerdict').textContent=ok?'Viable':'Hold';
+  document.getElementById('simVerdict').style.color=ok?'#1E6B3C':'#B42318';
+  var w=t<=f&&t<=c?'Technical':(f<=c?'Financial':'Commercial');
+  document.getElementById('simWeak').textContent=w;
+}
+simRun(); distRun(); esovRun(); feasRun();
+</script>
+
 </body>
 </html>
