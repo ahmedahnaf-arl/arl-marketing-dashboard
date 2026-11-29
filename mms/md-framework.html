@@ -1112,8 +1112,8 @@ function fRun(){
  var bei=(d.D1||0),bhi=(d.D2||0)+(d.D3||0)+(d.D6||0),bpi=(d.D4||0)+(d.D5||0)+(d.D7||0);
  function card(l,v){return '<div class="kpi"><div class="k">'+l+'</div><div class="v">+'+v.toFixed(2)+'</div><div class="s">modelled points</div></div>';}
  document.getElementById('fIdx').innerHTML=card('BEI',bei)+card('BHI',bhi)+card('BPI',bpi)+card('Strength',s/20);
- var v=s>=70?'Move now':(s>=50?'Test / pilot':'Hold / redesign');
  var all=bm.a+bc.a+bi.a, tot=12, grade=(bm.g+bc.g+bi.g)>0?'Estimate':((bm.e+bc.e+bi.e)>0?'Mixed':'Actual');
+ var v=s>=70?(grade==='Actual'?'Move now':'Promising — validate'):(s>=50?'Test / pilot':'Hold / redesign');
  var conf=all>=10?'High':(all>=6?'Medium':'Low');
  document.getElementById('fVerdict').innerHTML='<b>Verdict: '+v+'</b> (strength '+s.toFixed(0)+'/100)';
  document.getElementById('fWhy').innerHTML='Evidence: <b>'+all+'/12 Actual</b>, '+(12-all)+' Estimate/Gap → <b>'+grade+' ('+conf+' confidence)</b>. Market '+m.toFixed(0)+' · competitor '+c.toFixed(0)+' · ICP '+i.toFixed(0)+'.';
