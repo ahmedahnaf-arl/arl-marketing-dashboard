@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>AKIJ MMS — GTM/RTM (market-level, ENOVAR pilot)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--navy:#0b2340;--navy2:#12345c;--gold:#c8a24a;--ink:#142033;--mut:#64748b;--line:#e2e8f0;--bg:#f5f7fa;--green:#15803d;--greenbg:#ecfdf3;--amber:#b45309;--amberbg:#fffbeb;--red:#b91c1c;--redbg:#fef2f2;--blue:#1d4ed8;--bluebg:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+a{color:var(--blue);text-decoration:none}
+.topbar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.brand{font-weight:800}.brand b{color:var(--gold)}.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.6px}.pill.gold{background:rgba(200,162,74,.22);border-color:rgba(200,162,74,.55);color:#f7e7bd}.spacer{flex:1}
+.btn{background:#fff;color:var(--navy);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.portal-nav{background:#fff;border-bottom:1px solid var(--line);padding:9px 20px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:700;position:sticky;top:52px;z-index:19}.portal-nav a{color:var(--mut)}.portal-nav a.on{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 20px 40px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:0;color:#dbe7f3;max-width:980px}
+.lock{margin-top:12px;background:rgba(200,162,74,.16);border:1px solid rgba(200,162,74,.45);border-radius:9px;padding:9px 12px;font-size:12px;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}.card h2{margin:0 0 6px;font-size:17px}.card h3{margin:0 0 6px;font-size:14px}
+.lead{color:var(--mut);font-size:12.5px;margin-bottom:10px}.note{font-size:11px;color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}.tbl th{background:#f1f5f9;text-align:left;padding:7px 8px;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);border-bottom:1px solid var(--line)}.tbl td{padding:7px 8px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+.num{text-align:right}.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;white-space:nowrap;border:1px solid transparent}.b-a{background:var(--greenbg);color:var(--green);border-color:#bbf7d0}.b-e{background:var(--amberbg);color:var(--amber);border-color:#fde68a}.b-g{background:#f8fafc;color:var(--mut);border-color:#e2e8f0}.b-r{background:var(--redbg);color:var(--red);border-color:#fecaca}.b-blue{background:var(--bluebg);color:var(--blue);border-color:#bfdbfe}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px}.kpi .k{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);font-weight:800}.kpi .v{font-size:20px;font-weight:800;color:var(--navy);margin-top:2px}.kpi .s{font-size:9.5px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{border:1px solid var(--line);border-radius:9px;padding:10px;background:#f8fafc}.box b{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:2px}.box p{margin:0;font-size:12px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.flow span{background:#f1f5f9;border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:11px;font-weight:700}.flow i{color:var(--gold);font-style:normal;font-weight:800}
+.rule{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:10px 12px;font-size:12px;color:#7c2d12}
+footer{color:var(--mut);font-size:11px;text-align:center;padding:18px}
+@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">GTM / RTM</span><span class="pill gold">MARKET-LEVEL · SALES/RTM-OWNED</span><span class="spacer"></span><a class="btn" href="./md-flow.html">MD Flow →</a><button class="btn" onclick="window.print()">Print / PDF</button></div>
+<div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-brief.html">MD Brief</a><a href="./md-flow.html">MD Framework</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./gtm-offers.html">Offer Lab</a><a href="./gtm-rtm.html" class="on">GTM/RTM</a><a href="./evidence.html">Evidence</a></div>
+<div class="wrap">
+  <div class="hero"><h1>GTM/RTM — market-level route to market</h1><p>This page is the <b>market-level GTM/RTM</b>: channel × territory, coverage, capacity, cost and ownership. It is <b>not</b> the ICP offer lab. Sales/RTM owns this page; Brand Custodian owns the offers.</p>
+    <div class="lock"><b>Speed:</b> Offer design — ENOVAR first. GTM v0 is a hypothesis tested at Gate A, not a final channel decision. Territories and channel costs are Gap until Sales/RTM provides them.</div>
+  </div>
+
+  <div class="card"><h2>1 · GTM v0 — testable market claims</h2><div class="lead">Before Competitor/Consumer, write claims that can be kept, changed or killed. A claim without a test and a kill criterion is a slogan.</div>
+    <div class="kpis"><div class="kpi"><div class="k">Claims</div><div class="v">3</div><div class="s">testable</div></div><div class="kpi"><div class="k">Dealers</div><div class="v">255</div><div class="s">coverage base</div></div><div class="kpi"><div class="k">Retailers</div><div class="v">5,500</div><div class="s">of ~60,000</div></div><div class="kpi"><div class="k">Electricians</div><div class="v">6,000</div><div class="s">of ~2.5 lakh</div></div><div class="kpi"><div class="k">Territory pairs</div><div class="v">Gap</div><div class="s">Sales/RTM input</div></div></div>
+    <table class="tbl" style="margin-top:10px"><tr><th>#</th><th>Claim</th><th>Test</th><th>Kill criterion</th><th>Owner</th></tr><tr><td>G1</td><td>Dealer channel can carry the electrician program in Dhaka + Chattogram.</td><td>Enrolment and active electricians by territory</td><td>&lt;30% active by week 6</td><td>Sales/RTM</td></tr><tr><td>G2</td><td>Retail numeric distribution can rise +3 pts in priority territories.</td><td>Outlets billed vs control</td><td>No movement vs control by week 10</td><td>Sales/RTM</td></tr><tr><td>G3</td><td>SOV +1 pt can be bought at current media efficiency.</td><td>SOV and spend; ROMI</td><td>ROMI below Finance floor</td><td>MI + Finance</td></tr></table>
+  </div>
+
+  <div class="card"><h2>2 · Channel architecture — channel × territory</h2><div class="lead">Each channel has a role, a partner, a coverage target and an economic constraint. No channel gets a target without capacity.</div>
+    <table class="tbl"><tr><th>Channel</th><th>Role in RTM</th><th>Coverage today</th><th>Target</th><th>Capacity / economics</th><th>Owner</th></tr>
+      <tr><td><b>Dealer</b></td><td>Stock, credit, dealer network</td><td>255 DBs</td><td>Defend; 4–10% slab</td><td>Cost per outlet / credit = Gap</td><td>Sales/RTM</td></tr>
+      <tr><td><b>Retailer</b></td><td>Sell-through, display, consumer access</td><td>~5,500 of ~60,000</td><td>9,000 (+3,500)</td><td>Cost to serve / fill = Gap</td><td>Sales/RTM</td></tr>
+      <tr><td><b>Electrician</b></td><td>Recommendation and installation</td><td>~6,000 of ~2.5 lakh</td><td>Activation, not coverage</td><td>Program cost = Gap</td><td>Sales/RTM + Brand</td></tr>
+      <tr><td><b>Modern retail / e-commerce</b></td><td>Gen-Z reach and trial</td><td>Gap</td><td>Test only</td><td>CAC = Gap</td><td>Sales/RTM</td></tr>
+    </table>
+    <div class="rule" style="margin-top:10px"><b>Interface with Offer Lab:</b> every offer names its channel; GTM states whether that channel has the capacity. If the channel cannot serve the offer, the offer is not feasible — regardless of the consumer need.</div>
+  </div>
+
+  <div class="card"><h2>3 · Territory plan — test vs control</h2><div class="lead">Matched pairs are required for causal read-out. They are <b>Gap</b> until Sales/RTM provides the list; no territory is invented here.</div>
+    <table class="tbl"><tr><th>Pair</th><th>Test territory</th><th>Control territory</th><th>Match variables</th><th>Status</th></tr><tr><td>1</td><td>Gap</td><td>Gap</td><td>Dealer density, outlet count, electrician base</td><td><span class="badge b-g">Gap</span></td></tr><tr><td>2</td><td>Gap</td><td>Gap</td><td>Urban/rural, competitor strength, fill rate</td><td><span class="badge b-g">Gap</span></td></tr></table>
+    <p class="note">Required before G-F: territory list, baseline outlets billed, fill rate, dealer count, electrician count. Owner: Sales/RTM; data truth: BI.</p>
+  </div>
+
+  <div class="card"><h2>4 · GTM KPIs — leading indicators</h2><table class="tbl"><tr><th>KPI</th><th>Definition</th><th class="num">Baseline</th><th>Cadence</th><th>Owner</th></tr><tr><td>Numeric distribution</td><td>Outlets billing / universe</td><td class="num">12%</td><td>Monthly</td><td>Sales/RTM</td></tr><tr><td>Outlets billed</td><td>Active outlets in period</td><td class="num">5,500 est.</td><td>Monthly</td><td>Sales/RTM</td></tr><tr><td>Dealer coverage</td><td>Active DBs / target</td><td class="num">255</td><td>Monthly</td><td>Sales/RTM</td></tr><tr><td>Fill rate</td><td>Lines filled / ordered</td><td class="num">Gap</td><td>Weekly</td><td>SCM</td></tr><tr><td>Cost to serve</td><td>Channel cost / outlet</td><td class="num">Gap</td><td>Quarterly</td><td>Finance</td></tr></table></div>
+
+  <div class="card"><h2>What this page does not do</h2><p class="note">It does not design the ICP offer, set consumer pricing, or compute share points. Those belong to the Offer Lab (Brand Custodian) and the Design stage. It does not sum ICP revenue; the bases overlap.</p><div class="btnrow"><a class="btn" href="./gtm-offers.html">Open ICP Offer Lab →</a><a class="btn" href="./md-flow.html">Back to MD Flow →</a><a class="btn" href="./evidence.html">Evidence & gaps →</a></div></div>
+</div>
+<footer>MMS · GTM/RTM · ENOVAR pilot · Market-level, Sales/RTM-owned · All figures labelled Actual / Estimate / Gap · Draft for SBU Head review.</footer>
+</body>
+</html>

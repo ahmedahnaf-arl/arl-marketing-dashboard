@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>AKIJ MMS — Offer Lab (ICP-level, ENOVAR pilot)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--navy:#0b2340;--navy2:#12345c;--gold:#c8a24a;--ink:#142033;--mut:#64748b;--line:#e2e8f0;--bg:#f5f7fa;--green:#15803d;--greenbg:#ecfdf3;--amber:#b45309;--amberbg:#fffbeb;--red:#b91c1c;--redbg:#fef2f2;--blue:#1d4ed8;--bluebg:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+a{color:var(--blue);text-decoration:none}
+.topbar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.brand{font-weight:800;letter-spacing:.4px}.brand b{color:var(--gold)}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;font-size:11px;letter-spacing:.8px;font-weight:700}
+.pill.gold{background:rgba(200,162,74,.22);border-color:rgba(200,162,74,.55);color:#f7e7bd}.spacer{flex:1}
+.btn{background:#fff;color:var(--navy);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.portal-nav{background:#fff;border-bottom:1px solid var(--line);padding:9px 20px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:700;position:sticky;top:52px;z-index:19}
+.portal-nav a{color:var(--mut)}.portal-nav a.on{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 20px 40px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}
+.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:-.3px}.hero p{margin:0;color:#dbe7f3;max-width:960px}
+.lock{margin-top:12px;background:rgba(200,162,74,.16);border:1px solid rgba(200,162,74,.45);border-radius:9px;padding:9px 12px;font-size:12px;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h2{margin:0 0 6px;font-size:17px}.card h3{margin:0 0 6px;font-size:14px}
+.lead{color:var(--mut);font-size:12.5px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px}
+.kpi .k{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);font-weight:800}
+.kpi .v{font-size:24px;font-weight:800;color:var(--navy);line-height:1.15;margin-top:2px}.kpi .s{font-size:10.5px;color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{background:#f1f5f9;text-align:left;padding:7px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.tbl td{padding:7px 8px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+.num{text-align:right}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.3px;white-space:nowrap;border:1px solid transparent}
+.b-a{background:var(--greenbg);color:var(--green);border-color:#bbf7d0}.b-e{background:var(--amberbg);color:var(--amber);border-color:#fde68a}.b-g{background:#f8fafc;color:var(--mut);border-color:#e2e8f0}
+.b-blue{background:var(--bluebg);color:var(--blue);border-color:#bfdbfe}.b-red{background:var(--redbg);color:var(--red);border-color:#fecaca}
+.icpbar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.icpbtn{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer;font:inherit}
+.icpbtn:hover{border-color:var(--gold)}
+.icpbtn.on{border-color:var(--gold);border-left:4px solid var(--gold);background:#fffdf7}
+.icpbtn .c{font-size:9px;font-weight:800;color:var(--mut);letter-spacing:.5px}
+.icpbtn .t{font-size:11.5px;font-weight:800;line-height:1.25;margin:2px 0}
+.icpbtn .m{font-size:10px;color:var(--mut)}
+.icpbtn .o{font-size:10px;color:var(--navy);font-weight:700;margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.box{border:1px solid var(--line);border-radius:9px;padding:10px;background:#f8fafc}
+.box b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:2px}
+.box p{margin:0;font-size:12px}
+.offer-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:10px}
+.offer-head h3{font-size:18px;margin:0}.offer-head .sub{font-size:12px;color:var(--mut)}
+.price{background:#fffbeb;border-left:4px solid var(--gold);padding:9px 11px;border-radius:8px;font-size:12px;margin-top:8px}
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.stage{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff}
+.stage .s{font-size:9px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.stage .v{font-size:18px;font-weight:800;color:var(--navy);margin:3px 0}
+.stage .v small{font-size:10px;color:var(--mut);font-weight:600}
+.stage .arrow{color:var(--green);font-weight:800;font-size:11px}
+.stage .m{font-size:10px;color:var(--mut);margin-top:4px}
+.bottleneck{display:inline-block;background:var(--redbg);color:var(--red);border:1px solid #fecaca;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:800;margin-top:6px}
+.calc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;margin-top:8px}
+.calc label{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.calc input{width:100%;margin-top:3px;padding:6px 7px;border:1px solid var(--line);border-radius:7px;font-size:12px}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.out .kpi .v{font-size:22px}
+.note{font-size:11px;color:var(--mut)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;font-size:11px;font-weight:700}
+.flow span{background:#f1f5f9;border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+.flow i{color:var(--gold);font-style:normal;font-weight:800}
+.rule{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:10px 12px;font-size:12px;color:#7c2d12}
+details{margin-top:8px}summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--navy)}
+footer{color:var(--mut);font-size:11px;text-align:center;padding:18px}
+@media(max-width:1000px){.kpis,.icpbar{grid-template-columns:1fr 1fr}.two,.three,.journey,.calc,.out{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">OFFER LAB · ICP-LEVEL</span><span class="pill gold">ENOVAR PILOT · 1 SBU</span><span class="pill">OFFER DESIGN — ENOVAR FIRST</span><span class="spacer"></span><button class="btn" onclick="window.print()">Print / PDF</button></div>
+<div class="portal-nav">
+  <a href="./index.html">Hub</a><a href="./md-brief.html">MD Brief</a><a href="./md-framework.html">MD Framework</a><a href="./icp-analytics.html">ICP Analytics</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./gtm-offers.html" class="on">GTM &amp; Offers</a><a href="./mdmf.html">MDMF</a>
+</div>
+<div class="wrap">
+  <div class="hero"><h1>Offer Lab — ENOVAR (ICP-level)</h1><p>ICP-level Offer Lab, owned by the Brand Custodian. Market-level GTM/RTM is separate (<a href="gtm-rtm.html">open GTM/RTM</a>). Build a <b>separate offer per ICP</b> and evaluate it through the customer journey. One SBU first: ENOVAR.</p>
+    <div class="lock"><b>Pilot scope:</b> ENOVAR only. Other SBUs are read-only until this SBU is perfected. All uplift figures below are <b>test hypotheses, not forecasts (T5)</b>. <b>Custodian:</b> ENOVAR custodian to confirm (Naymur Rahman / Ariful Islam).</div>
+  </div>
+
+  <div class="card"><h2>Step 1 · Market &amp; share starting point</h2><div class="lead">The offer is the variable we control; distribution and SOV are the constraints. Share is <b>Electricals basis</b> (D20 open).</div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Current share</div><div class="v">3.9%</div><div class="s">Electricals, Sep–Oct 2026</div></div>
+      <div class="kpi"><div class="k">FY27 target</div><div class="v">4.5%</div><div class="s">+0.6 pts</div></div>
+      <div class="kpi"><div class="k">Electricals market</div><div class="v">6,176</div><div class="s">BDT Cr, FY26-27</div></div>
+      <div class="kpi"><div class="k">Target math</div><div class="v">37.1</div><div class="s">BDT Cr = 0.6% × 6,176</div></div>
+      <div class="kpi"><div class="k">FY27 revenue</div><div class="v">402.14</div><div class="s">BDT Cr target</div></div>
+      <div class="kpi"><div class="k">YTD</div><div class="v">111.39</div><div class="s">BDT Cr (ERP)</div></div>
+    </div>
+    <p class="note" style="margin-top:8px"><b>Basis:</b> Electricals market ≈6,176 Cr FY26-27 (ENOVAR ICP v1.1 / market file; FY25-26 ≈5,567 Cr). The whole-category 14,386 Cr is reference only and is <b>not</b> used for share points. The old 3,497 Cr implied figure is withdrawn: it divided total ENOVAR revenue by an Electricals-only share.</p>
+    <p class="note">ICP shares are not additive: ICP-02 is 100% of invoiced, ICP-03 100% of secondary, ICP-01/04/05 are end-buyer splits. Only the Electricals portion of each offer is share-eligible. HAP gas stove/cooker in the ICP-01 bundle is non-Electricals.</p>
+  </div>
+
+  <div class="card"><h2>Step 2 · Choose the ICP</h2><div class="lead">The offer is built from the ICP's need, barrier and buying role — not from the product catalogue.</div>
+    <div class="icpbar" id="icpBar"></div>
+    <div class="rule"><b>Rule:</b> one ICP → one offer → one buying journey → one set of KPIs. Do not copy the Home Upgrader bundle to a dealer, or the electrician points to a retailer.</div>
+  </div>
+
+  <div class="card"><h2>Step 3 · Offer canvas — <span id="offerName">…</span></h2>
+    <div id="offerCanvas"></div>
+  </div>
+
+  <div class="card"><h2>Step 4 · Customer journey — where the offer bites</h2><div class="lead">The offer must remove a specific bottleneck in the journey; otherwise it is a discount with no share effect.</div>
+    <div class="flow"><span>Need</span><i>→</i><span>Awareness</span><i>→</i><span>Consideration</span><i>→</i><span>Purchase</span><i>→</i><span>Use / install</span><i>→</i><span>Advocacy / repeat</span></div>
+    <div class="journey" id="journey"></div>
+    <p class="note" id="journeyNote" style="margin-top:8px"></p>
+    <h3 style="margin-top:12px">Impact model — adjust the assumptions</h3>
+    <div class="calc">
+      <label>Target population<input id="cPop" type="number" oninput="calc()"></label>
+      <label>Reach %<input id="cReach" type="number" min="0" max="100" oninput="calc()"></label>
+      <label>Offer lift (pp)<input id="cLift" type="number" step="0.5" oninput="calc()"></label>
+      <label>Revenue / buyer (BDT)<input id="cRev" type="number" oninput="calc()"></label>
+      <label>Basis<span id="cBasis" class="note" style="display:block;margin-top:8px"></span></label>
+    </div>
+    <div class="out" id="cOut"></div>
+    <p class="note">Formula: incremental revenue = population × reach × offer lift × revenue per buyer. Share contribution = incremental revenue ÷ TAM. This is a directional model, not a forecast; baseline conversion is shown in the journey above.</p>
+  </div>
+
+  <div class="card"><h2>Step 5 · GTM / RTM for this ICP</h2><div class="lead">How the offer reaches the ICP, who sells it, and what the channel is paid to do.</div>
+    <div class="flow"><span>ENOVAR</span><i>→</i><span id="flow1">Channel</span><i>→</i><span id="flow2">Partner</span><i>→</i><span id="flow3">ICP</span></div>
+    <table class="tbl" id="gtm"></table>
+  </div>
+
+  <div class="card"><h2>Step 6 · One offer per ICP — no copy-paste</h2>
+    <table class="tbl" id="offerCompare"></table>
+    <p class="note">The five offers differ by need, proof, price mechanism and channel. Reusing one offer across ICPs destroys the segmentation and the ability to attribute share.</p>
+  </div>
+
+  <div class="card"><h2>Step 7 · Portfolio impact &amp; decision</h2>
+    <table class="tbl" id="rollup"></table>
+    <div class="out" id="rollupOut" style="margin-top:10px"></div>
+    <p class="note">Offer set contribution is directional. The remainder to +0.6 pts must come from distribution coverage, SOV and dealer/retailer execution — not from deeper discounts.</p>
+    <h3 style="margin-top:12px">Run order (proposed)</h3>
+    <table class="tbl"><tr><th>#</th><th>Offer</th><th>Why first</th><th>Gate</th><th>Measure</th></tr>
+      <tr><td>1</td><td><b>Pro Electrician</b> (ICP-04)</td><td>Fast to activate, low media cost, direct recommendation effect</td><td>Commercial / budget</td><td>Recommendation +6; activation +6 pp</td></tr>
+      <tr><td>2</td><td><b>Retailer sell-through kit</b> (ICP-03)</td><td>Coverage already exists; fixes dead stock and display</td><td>Trade spend</td><td>Sell-through +5 pp; reorder +5 pp</td></tr>
+      <tr><td>3</td><td><b>Room-complete bundle</b> (ICP-01)</td><td>Largest end-buyer pool; needs A&amp;P and install proof</td><td>Financial / A&amp;P</td><td>Consideration +5 pp; attach rate</td></tr>
+      <tr><td>4</td><td><b>Dealer growth partnership</b> (ICP-02)</td><td>Defend the 100% invoiced base while others grow</td><td>Finance / credit</td><td>Dealer retention; sell-through</td></tr>
+      <tr><td>5</td><td><b>Gen-Z starter kit</b> (ICP-05)</td><td>Small base; digital test before scaling</td><td>Digital / brand</td><td>Awareness; purchase; CAC</td></tr>
+    </table>
+    <div class="rule" style="margin-top:10px"><b>Decision rule:</b> scale an offer only if it moves the bottleneck KPI and the journey stage it was designed to move. If it moves revenue but not the stage, it is a discount, not a share strategy.</div>
+    <details><summary>What would make this wrong</summary><p class="note">If the ICP population, reach or lift assumptions are wrong; if dealers/retailers do not pass the offer to the end buyer; if the offer is copied across ICPs; if the tracker cannot measure the stage; or if distribution cannot physically serve the demand. These are the tests, not the answers.</p></details>
+  </div>
+
+  <div class="card"><h2>What to fix before scaling</h2><table class="tbl"><tr><th>Gap</th><th>Why it matters</th><th>Owner</th></tr>
+    <tr><td>No ICP-level revenue for all 5</td><td>Shares are not additive; end-buyer split is an estimate</td><td>Brand Custodian + Finance</td></tr>
+    <tr><td>No journey baseline</td><td>We cannot prove stage movement</td><td>MI (tracker n≥400)</td></tr>
+    <tr><td>No dealer/retailer sell-through data</td><td>Push offers can load stock, not sell it</td><td>Sales + SCM</td></tr>
+    <tr><td>No offer cost / ROMI</td><td>Cannot compare offers on economics</td><td>Finance</td></tr>
+  </table></div>
+</div>
+<footer>MMS · Offer Lab (ICP-level) · ENOVAR pilot · Test hypothesis, not a forecast (T5) · Source: ENOVAR ICP v1.1 + MMS data · Draft for SBU Head review.</footer>
+<script src="icp-data.js"></script>
+<script>
+var O={
+'ALEL-ICP-01':{name:'Home Upgraders',offer:'Room-complete bundle',share:'60.1%',rev:'BDT 241.87 Cr',role:'Grow +0.30 pts',pop:690000,unit:'buyers',reach:60,lift:5,revPer:3505,
+ need:'A complete, reliable room upgrade without choosing 20 SKUs and doubting the installation.',
+ barrier:'Complexity, installation doubt, and price stacking across switches, bulbs and appliances.',
+ offer:'Room-complete bundle: GSS switches + AC/DC bulbs + HAP stove; free installation check; 5-year warranty.',
+ price:'Bundle price + seasonal 5–10%; no permanent discount.',proof:'5-year warranty, installation check, in-store demo.',
+ channel:'Dealer → retailer → homeowner; electrician installs.',motion:'Pull: retail demo + electrician recommendation.',kpi:'Bundle attach rate, consideration, preference.',
+ not:'Not a dealer slab, not electrician points, not a Gen-Z starter kit.',
+ bottleneck:'Consideration',
+ journey:[['Awareness',35,40,'A&P + bundle demo','Aided awareness'],['Consideration',25,30,'Bundle clarity + proof','Consideration'],['Purchase',18,20,'Seasonal 5–10%','Purchase'],['Use / install',90,95,'Install check','Install completion'],['Advocacy',20,25,'Warranty + referral','Referral / repeat']],
+ gtm:[['Dealer + retailer','Demand creation and fulfilment','255 DBs; 5,500 retailers','Electrician install','Retail demo; bundle display','Search + social proof','A&P 8.03 Cr; bundle margin'],['Electrician','Installer and recommender','6,000 of ~2.5 lakh','Install check','Recommend the bundle','How-to content','Install check cost'],['Homeowner','Buyer','6.9 lakh buyers','—','One room at a time','Before/after UGC','5–10% seasonal']]},
+'ALEL-ICP-02':{name:'Authorised Dealers',offer:'Growth partnership',share:'100% invoiced',rev:'BDT 402.14 Cr',role:'Defend the base',pop:255,unit:'dealers',reach:100,lift:2,revPer:15770000,
+ need:'Predictable margin and sell-through, not another discount or loaded inventory.',
+ barrier:'Inventory risk, credit, slow movers and unclear territory economics.',
+ offer:'Growth partnership: 4–10% volume slab, signboard, DB gifts, joint business plan, sell-through support.',
+ price:'Slab 4–10% on volume; no extra consumer discount.',proof:'Sell-through data, territory plan, quarterly review.',
+ channel:'Direct dealer account.',motion:'Key account: joint business plan and quarterly review.',kpi:'Dealer retention, sell-through, reorder rate.',
+ not:'Not a consumer bundle, not electrician points, not a retailer POSM kit.',
+ bottleneck:'Sell-through',
+ journey:[['Awareness',100,100,'Account coverage','Dealer coverage'],['Consideration',80,85,'Joint business plan','JBP signed'],['Purchase',70,75,'Slab + signboard','Order volume'],['Sell-through',60,65,'Sell-through support','Sell-out'],['Reorder',55,60,'Quarterly review','Reorder rate']],
+ gtm:[['Direct dealer','Account ownership','255 dealers','Dealer owner','JBP + quarterly review','Dealer portal / WhatsApp','4–10% slab; credit'],['Retailer','Pull-through','5,500 retailers','Dealer + ENOVAR','Sell-through support','POSM','Trade spend'],['ENOVAR','Supply and brand','—','Sales + SCM','Forecast and fill','—','Working capital']]},
+'ALEL-ICP-03':{name:'Neighbourhood Retailers',offer:'Sell-through kit',share:'100% secondary',rev:'BDT 437.11 Cr',role:'Convert +0.10 pts',pop:9000,unit:'outlets',reach:100,lift:3,revPer:486000,
+ need:'Fast-moving assortment and help to sell, not stock loaded into the back room.',
+ barrier:'Shelf space, dead stock, low footfall and no merchandising support.',
+ offer:'Sell-through kit: carton/display gifts, POSM, planogram, fast-moving pack, Eid/Boishakh scheme on sell-through.',
+ price:'Scheme paid on sell-through, not on loading.',proof:'Planogram, POSM, slow-SKU replacement.',
+ channel:'Distributor → retailer.',motion:'Push coverage + merchandising.',kpi:'Sell-through, reorder, display compliance.',
+ not:'Not a dealer slab, not a homeowner bundle, not electrician points.',
+ bottleneck:'Sell-through',
+ journey:[['Awareness',80,85,'Coverage + POSM','Outlet coverage'],['Consideration',60,65,'Planogram','Display compliance'],['Purchase',40,45,'Fast-moving pack','Initial order'],['Sell-through',30,35,'Sell-through scheme','Sell-out'],['Reorder',25,30,'Replacement','Reorder']],
+ gtm:[['Distributor','Coverage and credit','Region','Distributor','Route coverage','Order app','Margin'],['Retailer','Sell-through','9,000 outlets','Sales rep','Planogram + POSM','Display','Sell-through scheme'],['ENOVAR','Assortment','—','Sales + marketing','Fast-moving pack','—','Trade spend']]},
+'ALEL-ICP-04':{name:'Electricians',offer:'Pro Electrician',share:'20.2%',rev:'BDT 81.35 Cr',role:'Grow +0.15 pts',pop:6000,unit:'electricians',reach:50,lift:6,revPer:135600,
+ need:'Recognition, work leads and better tools — not a consumer discount.',
+ barrier:'No reason to recommend ENOVAR over the brand they already know.',
+ offer:'Pro Electrician: points, tool kit, certification, meets, early access to new products.',
+ price:'No consumer discount; points and tools.',proof:'Certification, tool kit, peer meets.',
+ channel:'Trade program via dealer.',motion:'Enrol, tier, job leads.',kpi:'Recommendation, activation, share of wallet.',
+ not:'Not a homeowner bundle, not a dealer slab, not a retailer POSM kit.',
+ bottleneck:'Consideration',
+ journey:[['Awareness',40,50,'Trade meets','Electrician reach'],['Consideration',30,40,'Certification + tools','Program enrolment'],['Purchase / activate',20,26,'Points','Active electricians'],['Use',70,80,'Tool kit','Jobs completed'],['Advocacy',15,25,'Recognition','Recommendation']],
+ gtm:[['Dealer','Enrolment and fulfilment','255 DBs','Dealer counter','Enrol at counter','WhatsApp','Points cost'],['Electrician','Recommend and install','6,000 target','Program manager','Certification + meets','How-to videos','Tool kit'],['ENOVAR','Brand and content','—','Marketing','Recognition','—','Program budget']]},
+'ALEL-ICP-05':{name:'Gen-Z First Home Setters',offer:'Starter kit + creator codes',share:'2.8%',rev:'BDT 11.43 Cr',role:'Seed +0.05 pts',pop:52000,unit:'buyers',reach:40,lift:5,revPer:21981,
+ need:'A starter set that looks good, is easy to buy and does not require expert installation knowledge.',
+ barrier:'Low awareness, no installation confidence, and no brand relationship.',
+ offer:'Starter kit + creator codes + smart lighting; digital-first.',
+ price:'Starter bundle; creator codes.',proof:'UGC, creator demos, reviews.',
+ channel:'E-commerce, modern retail, social.',motion:'Digital-first: creators, search, quick commerce.',kpi:'Awareness, purchase, CAC.',
+ not:'Not a dealer slab, not a room bundle, not electrician points.',
+ bottleneck:'Consideration',
+ journey:[['Awareness',25,35,'Creators','Reach / views'],['Consideration',15,25,'Creator demo','Click / save'],['Purchase',8,13,'Starter kit','Purchase'],['Use',60,70,'Setup guide','Activation'],['Advocacy',10,20,'UGC','Referral']],
+ gtm:[['E-commerce','Purchase','National','Marketplace','Starter kit listing','Search + creators','CAC'],['Modern retail','Trial','Urban','Retail partner','Display','QR to content','Margin'],['Creator','Proof and reach','50k buyers','Creator network','Codes','UGC','Fee + code']]}
+};
+var CUR='ALEL-ICP-04';
+var ELEC_MARKET=6176;          // BDT Cr, FY26-27 - ENOVAR ICP v1.1 / market file
+var ELEC_FY25=5567;            // BDT Cr, FY25-26
+var ELEC_SOURCE='ENOVAR ICP v1.1 / market file, FY26-27 ≈6,176 Cr (FY25-26 ≈5,567 Cr); D20 open';
+var M={
+ 'ALEL-ICP-01':{basis:'End-buyer',elecShare:0.70,elecLow:0.50,elecHigh:0.80,shareEligible:true,low:[50,3],high:[70,7],note:'HAP gas stove/cooker excluded; 70% Electricals assumed (sensitivity 50–80%).'},
+ 'ALEL-ICP-02':{basis:'Invoiced',elecShare:1.00,shareEligible:false,low:[100,1],high:[100,3],note:'Channel/invoiced basis — not an end-market share; share pts Gap.'},
+ 'ALEL-ICP-03':{basis:'Secondary',elecShare:1.00,shareEligible:false,low:[90,2],high:[100,4],note:'Secondary/channel basis — not an end-market share; share pts Gap.'},
+ 'ALEL-ICP-04':{basis:'End-buyer',elecShare:1.00,shareEligible:true,low:[30,4],high:[70,8],note:'Targeted 6,000 electricians; universe ~2.5 lakh. Revenue per targeted electrician BDT 135,583; per universe BDT 3,254.'},
+ 'ALEL-ICP-05':{basis:'End-buyer',elecShare:1.00,shareEligible:true,low:[30,3],high:[50,7],note:'End-buyer basis; small base, digital test.'}
+};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function incAt(code,reach,lift,revPer,elec){
+ var o=O[code], b=M[code], e=(elec==null?b.elecShare:elec);
+ return o.pop*(reach/100)*(lift/100)*revPer/1e7*e;
+}
+function range(code){
+ var b=M[code], o=O[code];
+ return {low:incAt(code,b.low[0],b.low[1],o.revPer),high:incAt(code,b.high[0],b.high[1],o.revPer),mid:incAt(code,o.reach,o.lift,o.revPer)};
+}
+function shareRange(code){
+ var b=M[code]; if(!b.shareEligible) return null;
+ var r=range(code); return {low:r.low/ELEC_MARKET*100,high:r.high/ELEC_MARKET*100};
+}
+function fmt1(n){return n<1?(Math.round(n*100)/100).toFixed(2):(Math.round(n*10)/10).toFixed(1);}
+function pts(s){return s?('+'+s.low.toFixed(2)+'–'+s.high.toFixed(2)+' pts'):'Gap';}
+function bar(){
+ var h='';
+ Object.keys(O).forEach(function(k){var o=O[k];h+='<button class="icpbtn '+(k===CUR?'on':'')+'" onclick="pick(\''+k+'\')"><div class="c">'+k+'</div><div class="t">'+esc(o.name)+'</div><div class="m">'+esc(o.share)+' · '+esc(o.rev)+'</div><div class="o">'+esc(o.offer)+'</div></button>';});
+ document.getElementById('icpBar').innerHTML=h;
+}
+function pick(k){CUR=k;render();}
+function render(){
+ bar();
+ var o=O[CUR], b=M[CUR];
+ document.getElementById('offerName').textContent=o.name;
+ document.getElementById('offerCanvas').innerHTML=
+  '<div class="offer-head"><div><h3>'+esc(o.offer)+'</h3><div class="sub">'+esc(o.name)+' · '+esc(o.share)+' revenue share · '+esc(o.rev)+' · <b>'+esc(b.basis)+' basis</b></div></div><div><span class="badge b-e">Test hypothesis (T5)</span> <span class="badge b-blue">'+esc(o.role)+'</span></div></div>'+
+  '<div class="three"><div class="box"><b>Need</b><p>'+esc(o.need)+'</p></div><div class="box"><b>Barrier</b><p>'+esc(o.barrier)+'</p></div><div class="box"><b>Offer</b><p>'+esc(o.offer)+'</p></div></div>'+
+  '<div class="three" style="margin-top:8px"><div class="box"><b>Price / promo</b><p>'+esc(o.price)+'</p></div><div class="box"><b>Proof</b><p>'+esc(o.proof)+'</p></div><div class="box"><b>KPI</b><p>'+esc(o.kpi)+'</p></div></div>'+
+  '<div class="price"><b>Not this:</b> '+esc(o.not)+'<br><b>Basis:</b> '+esc(b.note)+'</div>';
+ var j='';
+ o.journey.forEach(function(s){j+='<div class="stage"><div class="s">'+esc(s[0])+'</div><div class="v">'+s[1]+'% <span class="arrow">→ '+s[2]+'%</span></div><div class="m"><b>Offer:</b> '+esc(s[3])+'<br><b>Metric:</b> '+esc(s[4])+'</div></div>';});
+ document.getElementById('journey').innerHTML=j;
+ document.getElementById('journeyNote').innerHTML='<span class="bottleneck">Bottleneck: '+esc(o.bottleneck)+'</span> The offer is designed to move this stage. Baseline and target are illustrative; replace with tracker/CRM.';
+ document.getElementById('cPop').value=o.pop;document.getElementById('cReach').value=o.reach;document.getElementById('cLift').value=o.lift;document.getElementById('cRev').value=o.revPer;
+ document.getElementById('cBasis').textContent=o.unit+' · '+b.basis+' · Electricals share '+(b.elecShare*100).toFixed(0)+'%';
+ document.getElementById('flow1').textContent=o.gtm[0][0];document.getElementById('flow2').textContent=o.gtm[0][1];document.getElementById('flow3').textContent=o.name;
+ var g='<tr><th>Channel</th><th>Role</th><th>Coverage</th><th>Partner</th><th>Sales motion</th><th>Digital</th><th>Economics</th></tr>';
+ o.gtm.forEach(function(r){g+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>';}).join('')+'</tr>';});
+ document.getElementById('gtm').innerHTML=g;
+ calc();
+}
+function calc(){
+ var o=O[CUR], b=M[CUR];
+ var pop=+document.getElementById('cPop').value||0,reach=+document.getElementById('cReach').value||0,lift=+document.getElementById('cLift').value||0,rev=+document.getElementById('cRev').value||0;
+ var at=incAt(CUR,reach,lift,rev,b.elecShare);
+ var r=range(CUR), s=shareRange(CUR);
+ var u='';
+ if(CUR==='ALEL-ICP-04'){
+  var ul=incAt(CUR,30,4,3254,1), uh=incAt(CUR,70,8,3254,1);
+  u='<div class="kpi"><div class="k">Universe-base sensitivity</div><div class="v" style="font-size:15px">'+fmt1(ul)+'–'+fmt1(uh)+' Cr</div><div class="s">if 81.35 Cr spread over ~2.5 lakh; share &lt;0.01 pts</div></div>';
+ }
+ document.getElementById('cOut').innerHTML=
+  '<div class="kpi"><div class="k">Electricals-only revenue</div><div class="v">'+fmt1(r.low)+'–'+fmt1(r.high)+' Cr</div><div class="s">range; at inputs '+fmt1(at)+' Cr</div></div>'+
+  '<div class="kpi"><div class="k">Share contribution</div><div class="v" style="font-size:17px">'+pts(s)+'</div><div class="s">of 6,176 Cr Electricals market</div></div>'+
+  '<div class="kpi"><div class="k">Basis</div><div class="v" style="font-size:14px">'+esc(b.basis)+'</div><div class="s">Electricals share '+(b.elecShare*100).toFixed(0)+'%</div></div>'+u;
+}
+function rollup(){
+ var rows='<tr><th>ICP</th><th>Offer</th><th>Basis</th><th class="num">Electricals revenue range</th><th class="num">Share pts</th><th>Read</th></tr>';
+ Object.keys(O).forEach(function(k){var o=O[k],b=M[k],r=range(k),s=shareRange(k);rows+='<tr><td><b>'+k+'</b><br>'+esc(o.name)+'</td><td>'+esc(o.offer)+'</td><td>'+esc(b.basis)+'</td><td class="num">'+fmt1(r.low)+'–'+fmt1(r.high)+' Cr</td><td class="num">'+(s?('+'+s.low.toFixed(2)+'–'+s.high.toFixed(2)):'Gap')+'</td><td>'+esc(b.note)+'</td></tr>';});
+ document.getElementById('rollup').innerHTML=rows;
+ document.getElementById('rollupOut').innerHTML=
+  '<div class="kpi"><div class="k">Electricals market</div><div class="v">6,176</div><div class="s">BDT Cr, FY26-27 (source)</div></div>'+
+  '<div class="kpi"><div class="k">Target 0.6 pts</div><div class="v">37.1</div><div class="s">BDT Cr on Electricals market</div></div>'+
+  '<div class="kpi"><div class="k">Portfolio sum</div><div class="v" style="font-size:15px">Gap</div><div class="s">ICP bases overlap; attribution matrix needed (D48)</div></div>';
+}
+function compare(){
+ var rows='<tr><th>ICP</th><th>Offer</th><th>Price mechanism</th><th>Channel</th><th>Proof</th><th>Not this</th></tr>';
+ Object.keys(O).forEach(function(k){var o=O[k];rows+='<tr><td><b>'+k+'</b><br>'+esc(o.name)+'</td><td>'+esc(o.offer)+'</td><td>'+esc(o.price)+'</td><td>'+esc(o.channel)+'</td><td>'+esc(o.proof)+'</td><td>'+esc(o.not)+'</td></tr>';});
+ document.getElementById('offerCompare').innerHTML=rows;
+}
+render();rollup();compare();
+</script>
+</body>
+</html>

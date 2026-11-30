@@ -73,6 +73,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
 <div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">MD FRAMEWORK</span><span class="spacer"></span><label for="sbu">SBU</label><select id="sbu" onchange="setSbu(this.value)"></select><button class="btn" onclick="window.print()">Print / PDF</button></div>
 <div class="portal-nav"><a href="./index.html">Hub</a><a href="./md-brief.html">MD Brief</a><a href="./md-framework.html">MD Framework</a><a href="./mdmf.html">MDMF</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./icp-analytics.html">ICP Analytics</a><a href="./gtm-offers.html">GTM &amp; Offers</a><a href="./sbu-decision-base.html">SBU Decision Base</a><a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a><a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a><a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a><a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a><a href="./spec.md">Spec</a></div>
 <div class="wrap">
+  <div class="card" style="border-left:5px solid var(--gold)"><b>This is the legacy 11-tab framework.</b> The MD sequence (Market → GTM v0 → Competitor → Consumer/ICP → Gate A → Design → Develop → Implement) is in <a href="md-flow.html">MD Flow</a>. Old tabs are kept for reference until approved for removal. <a href="nav-preview.html">Nav preview (draft)</a>.</div>
 
   <div class="banner">
     <h1>MD Framework — Market → Competition → Consumer</h1>
@@ -100,14 +101,14 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
       <table class="tbl"><tr><th>Measure</th><th class="num">Value</th><th>Basis / formula</th><th>Status</th></tr>
         <tr><td>TAM (whole category)</td><td class="num">14,386 Cr</td><td>Market file</td><td><span class="badge b-e">Estimate</span></td></tr>
         <tr><td>FY25-26 revenue</td><td class="num">136.39 Cr</td><td>ERP BU 237</td><td><span class="badge b-a">Actual</span></td></tr>
-        <tr><td>Whole-SBU share now</td><td class="num">0.95%</td><td>136.39 / 14,386</td><td>Derived</td></tr>
-        <tr><td>Whole-SBU share FY27 target</td><td class="num">2.8%</td><td>402.14 / 14,386</td><td>Derived</td></tr>
-        <tr><td>Whole-SBU share FY31 implied</td><td class="num">16.0%</td><td>2,301.9 / 14,386</td><td><span class="badge b-r">Conflicts with 8.7%</span></td></tr>
+        <tr><td>Whole-SBU share (reference)</td><td class="num">0.95%</td><td>Reference only; D20 open</td><td>Derived</td></tr>
+        <tr><td>Whole-SBU share FY27 (reference)</td><td class="num">2.8%</td><td>Reference only</td><td>Derived</td></tr>
+        <tr><td>Whole-SBU share FY31 (reference)</td><td class="num">16.0%</td><td>Conflicts; not used</td><td><span class="badge b-r">Conflicts with 8.7%</span></td></tr>
         <tr><td>Electricals share now</td><td class="num">3.9%</td><td>Sep–Oct'26, Electricals only</td><td><span class="badge b-a">Actual</span></td></tr>
-        <tr><td>Implied Electricals market</td><td class="num">3,497 Cr</td><td>136.39 / 3.9%</td><td>Derived</td></tr>
+        <tr><td>Electricals market FY26-27</td><td class="num">6,176 Cr</td><td>ENOVAR ICP v1.1 / market file</td><td><span class="badge b-e">Estimate</span></td></tr><tr><td>Electricals market FY25-26</td><td class="num">5,567 Cr</td><td>ENOVAR ICP v1.1</td><td><span class="badge b-e">Estimate</span></td></tr>
         <tr><td>Electricals share FY31 target</td><td class="num">8.7%</td><td>5-year plan</td><td><span class="badge b-e">Target</span></td></tr>
       </table>
-      <p class="note"><b>Flags (D20):</b> 8.7% × TAM 14,386 = 1,251.6 Cr, not 2,301.9 Cr (gap 1,050.3 Cr). 3.9% × TAM = 561 Cr, not 136.39 Cr. The 3.9%/8.7% are on a different basis (Electricals vs whole) or TAM is understated. <b>Action:</b> define share basis (value/volume, category scope, period) and TAM per basis before using share in Reward or Punish. No share number should enter an incentive before this is fixed.</p>
+      <p class="note"><b>Flags (D20):</b> 3.9% × 6,176 = 240.9 Cr, not 136.39 Cr — total revenue includes non-Electricals, but only Electricals revenue is share-eligible. 8.7% × 6,176 = 537.3 Cr, not 2,301.9 Cr (plan revenue includes non-Electricals). The 3.9% → 4.5% target is Electricals basis; the 14,386 Cr whole-category TAM is reference only. <b>Action:</b> define share basis (value/volume, category scope, period) and use one denominator before any incentive. No share number should enter Reward or Punish before this is fixed.</p>
     </div>
 
     <div class="card"><h2>Market KPI dashboard — target, source, cadence</h2>
@@ -348,8 +349,8 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
         <div class="kpi"><div class="k">SBU</div><div class="v">1</div><div class="s">ENOVAR</div></div>
         <div class="kpi"><div class="k">ICPs</div><div class="v">5</div><div class="s">separate offers</div></div>
         <div class="kpi"><div class="k">Share target</div><div class="v">+0.6</div><div class="s">pts to 4.5%</div></div>
-        <div class="kpi"><div class="k">Offer set</div><div class="v">~33 Cr</div><div class="s">illustrative</div></div>
-        <div class="kpi"><div class="k">Still needed</div><div class="v">+0.37</div><div class="s">pts via RTM/SOV</div></div>
+        <div class="kpi"><div class="k">Electricals market</div><div class="v">6,176</div><div class="s">BDT Cr FY26-27</div></div>
+        <div class="kpi"><div class="k">Target 0.6 pts</div><div class="v">37.1</div><div class="s">BDT Cr; no sum</div></div>
       </div>
       <div style="margin-top:10px"><a class="btn" href="gtm-offers.html">Open GTM &amp; offer lab →</a> <a class="btn" href="icp-analytics.html?sbu=enovar">ENOVAR ICP analytics →</a></div>
     </div>
@@ -878,9 +879,9 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px;border-top
           <tr><td>H2 monthly run-rate needed</td><td class="num">41.54 Cr</td><td>290.76 ÷ 7 months</td></tr>
           <tr><td>YTD monthly average</td><td class="num">22.28 Cr</td><td>111.39 ÷ 5</td></tr>
           <tr><td>Required lift</td><td class="num">+86%</td><td>41.54 ÷ 22.28</td></tr>
-          <tr><td>Electricals market implied</td><td class="num">3,497 Cr</td><td>136.39 ÷ 3.9%</td></tr>
-          <tr><td>Whole-SBU share</td><td class="num">0.95%</td><td>136.39 ÷ 14,386</td></tr>
-          <tr><td>FY27 whole-SBU share</td><td class="num">2.8%</td><td>402.14 ÷ 14,386</td></tr>
+          <tr><td>Electricals market FY26-27</td><td class="num">6,176 Cr</td><td>ENOVAR ICP v1.1 / market file</td></tr>
+          <tr><td>Whole-SBU share</td><td class="num">0.95%</td><td>Reference only; D20 open</td></tr>
+          <tr><td>FY27 whole-SBU share</td><td class="num">2.8%</td><td>Reference only</td></tr>
           <tr><td>Distribution gap</td><td class="num">+3 pts</td><td>12% → 15%</td></tr>
           <tr><td>Retailer gap</td><td class="num">3,500</td><td>5,500 → 9,000</td></tr>
           <tr><td>Marketing intensity</td><td class="num">3.2%</td><td>3.62 ÷ 111.39</td></tr>

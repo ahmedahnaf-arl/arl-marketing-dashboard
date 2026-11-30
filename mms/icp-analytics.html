@@ -96,9 +96,9 @@ footer{color:var(--mut);font-size:11px;text-align:center;padding:18px}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">ICP ANALYTICS</span><span class="spacer"></span><span class="note" id="asOf" style="color:#cbd5e1"></span><button class="btn" onclick="window.print()">Print / PDF</button></div>
+<div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">ICP ANALYTICS</span><span class="pill">MONITORING — 16 ICP PROFILES (WIP)</span><span class="spacer"></span><span class="note" id="asOf" style="color:#cbd5e1"></span><button class="btn" onclick="window.print()">Print / PDF</button></div>
 <div class="portal-nav">
-  <a href="./index.html">Hub</a><a href="./md-brief.html">MD Brief</a><a href="./md-framework.html">MD Framework</a><a href="./mdmf.html">MDMF</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./icp-analytics.html" class="on">ICP Analytics</a><a href="./gtm-offers.html">GTM &amp; Offers</a><a href="./sbu-decision-base.html">SBU Decision Base</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./measurement.html">Measurement</a>
+  <a href="./index.html">Hub</a><a href="./md-brief.html">MD Brief</a><a href="./md-framework.html">MD Framework</a><a href="./mdmf.html">MDMF</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./icp-analytics.html" class="on">ICP Analytics</a><a href="./gtm-offers.html">Offer Lab</a><a href="./gtm-rtm.html">GTM/RTM</a><a href="./evidence.html">Evidence</a><a href="./sbu-decision-base.html">SBU Decision Base</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./measurement.html">Measurement</a>
 </div>
 <div class="wrap">
   <div class="hero">
@@ -192,7 +192,7 @@ function render(k){
   '<div class="kpi"><div class="k">FY27 target</div><div class="v" style="font-size:14px">'+esc(v.fy27Target||'Gap')+'</div><div class="s">as submitted</div></div>'+
   '<div class="kpi"><div class="k">Quality</div><div class="v">'+esc(v.quality||'—')+'</div><div class="s">6 dimensions</div></div>'+
   '<div class="kpi"><div class="k">Share coverage</div><div class="v">'+v.shareCoverage+'%</div><div class="s">ICPs with revenue share</div></div></div>';
- h+='<div class="meta"><div><b>Brand custodian</b>'+esc(v.brandCustodian||'Gap')+'</div><div><b>SBU head / reviewer</b>'+esc(v.reviewer||'Gap')+'</div><div><b>Version & status</b>'+esc(v.version||'Gap')+'</div><div><b>Submitted / period</b>'+esc(v.submitted||'Gap')+'</div></div>';
+ h+='<div class="meta"><div><b>Brand custodian</b>'+esc(k==='enovar'?'ENOVAR custodian: to confirm':(v.brandCustodian||'Gap'))+'</div><div><b>SBU head / reviewer</b>'+esc(v.reviewer||'Gap')+'</div><div><b>Version & status</b>'+esc(v.version||'Gap')+'</div><div><b>Submitted / period</b>'+esc(v.submitted||'Gap')+'</div></div>';
  var ins=[];
  if(!v.icpsCount)ins.push('No ICP submitted — 0 profiles. This is a Gap; demand cannot be segmented.');
  if(v.status!=='Complete')ins.push('Status is '+v.status+' at '+v.completeness+'%. Treat as draft/WIP; not decision-grade until signed off.');

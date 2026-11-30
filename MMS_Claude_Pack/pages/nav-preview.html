@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>AKIJ MMS — Nav preview (draft, not live)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--navy:#0b2340;--gold:#c8a24a;--ink:#142033;--mut:#64748b;--line:#e2e8f0;--bg:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}a{color:#1d4ed8;text-decoration:none}
+.topbar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-weight:800}.brand b{color:var(--gold)}.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.6px}.spacer{flex:1}.btn{background:#fff;color:var(--navy);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 20px 50px}.hero{background:linear-gradient(135deg,var(--navy),#12345c);color:#fff;border-radius:14px;padding:22px;margin-bottom:14px}.hero h1{margin:0 0 6px;font-size:24px}.hero p{margin:0;color:#dbe7f3}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}.card h2{margin:0 0 6px;font-size:17px}.note{font-size:11.5px;color:var(--mut)}
+.nav{background:var(--navy);border-radius:10px;padding:10px 12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.nav a{color:#c7d6e8;font-size:11px;font-weight:700;padding:5px 8px;border-radius:6px}.nav a.on{background:var(--gold);color:var(--navy)}.nav .ref{position:relative;color:#c7d6e8;font-size:11px;font-weight:700;padding:5px 8px;border:1px dashed rgba(255,255,255,.3);border-radius:6px;cursor:pointer}
+.nav-old{background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:10.5px;line-height:1.8;color:#475569;word-break:break-word}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.drop{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:11px}.drop a{display:block;padding:3px 0}
+.rule{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:10px 12px;font-size:12px;color:#7c2d12;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">NAV PREVIEW</span><span class="pill">DRAFT — NOT APPLIED</span><span class="spacer"></span><a class="btn" href="./md-flow.html">MD Flow →</a></div>
+<div class="wrap">
+  <div class="hero"><h1>Collapsed portal nav — draft</h1><p>Primary nav collapses to seven items; everything else moves under <b>Reference</b>. This is a preview only. The live nav is not changed until the user approves.</p></div>
+
+  <div class="card"><h2>Preview</h2>
+    <div class="tabs"><button class="on" onclick="show('new',this)">Proposed</button><button onclick="show('old',this)">Current (25+ links)</button></div>
+    <div id="new"><div class="nav"><a href="./index.html">Hub</a><a href="./md-brief.html">MD Brief</a><a href="./md-flow.html">MD Framework</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./gtm-offers.html">Offer Lab</a><a href="./mdmf.html">MDMF</a><a href="./evidence.html">Evidence</a><span class="ref" onclick="document.getElementById('drop').style.display=document.getElementById('drop').style.display==='none'?'block':'none'">Reference ▾</span></div>
+      <div class="drop" id="drop">
+        <a href="./icp-analytics.html">ICP Analytics</a><a href="./gtm-rtm.html">GTM/RTM</a>
+        <a href="./measurement.html">Measurement</a><a href="./competition.html">Competitor Repository</a>
+        <a href="./campaign-lifecycle.html">Campaign Lifecycle</a><a href="./brand-kpi-dashboard.html">13-SBU Dashboard</a>
+        <a href="./amalgamated.html">Brand KPI Dashboard</a><a href="./strategy-analytics.html">Strategy &amp; Analytics</a>
+        <a href="./enovar-icp.html">ENOVAR ICP</a><a href="./enovar-differentiation.html">ICP Differentiation</a>
+        <a href="./positioning-4p.html">4P Positioning</a><a href="./4p-evolution.html">4P Evolution</a>
+        <a href="./gap-mitigation.html">Gap Mitigation</a><a href="./alel-scorecard.html">ALEL Scorecard</a>
+        <a href="./md-framework.html">Legacy MD Framework</a><a href="./spec.md">Spec</a>
+      </div>
+      <p class="note" style="margin-top:8px">Primary: Hub · MD Brief · MD Framework · SBU Workspace · Offer Lab · MDMF · Evidence.</p>
+    </div>
+    <div id="old" style="display:none"><div class="nav-old">Hub · MD Brief · MD Framework · MDMF · SBU Workspace · SBU Decision Base · Measurement · Competitor Repository · Campaign Lifecycle · Brand KPI Dashboard · 13-SBU Dashboard · Strategy &amp; Analytics · ENOVAR ICP · ICP Differentiation · 4P Positioning · 4P Evolution · Gap Mitigation · ALEL Scorecard · Spec · ICP Analytics · GTM &amp; Offers</div></div>
+    <div class="rule"><b>Approval needed:</b> the live nav stays unchanged until you approve this structure. Evidence = <code>mms/evidence.html</code>; Offer Lab = <code>mms/gtm-offers.html</code>; MD Framework = <code>mms/md-flow.html</code>.</div>
+  </div>
+
+  <div class="card"><h2>Why collapse</h2><p class="note">The current nav has 20+ links on every page. It hides the MD sequence and makes ownership unclear. The proposed nav puts the seven decision surfaces first and moves reference material into one menu.</p></div>
+</div>
+<script>
+function show(id,btn){document.getElementById('new').style.display=id==='new'?'block':'none';document.getElementById('old').style.display=id==='old'?'block':'none';[...btn.parentElement.children].forEach(b=>b.classList.toggle('on',b===btn));}
+</script>
+</body>
+</html>

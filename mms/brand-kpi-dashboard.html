@@ -768,7 +768,7 @@ route();
     var tbl='<tr style="border-bottom:1px solid #E6EBF2"><th style="text-align:left;padding:4px 6px">Index (/100)</th><th style="text-align:right;padding:4px 6px">Current model (estimate-based)</th><th style="text-align:right;padding:4px 6px">Shadow model (estimate-based)</th><th style="text-align:right;padding:4px 6px">Delta</th></tr>';
     if(isC){ tbl+=r('BEI',56,56)+r('BHI',51,50)+r('BPI',51,38)+r('Composite',52,46); }
     else { tbl+=r('BEI','Gap — no KPI-level data','Gap — no KPI-level data')+r('BHI','Gap — no KPI-level data','Gap — no KPI-level data')+r('BPI','Gap — no KPI-level data','Gap — no KPI-level data')+r('Composite','Gap — no KPI-level data','Gap — no KPI-level data'); }
-    var health='Health: '+(p.hN!=null?p.hN:'Gap')+' (Estimate, source undefined)';
+    var health='Health: '+(p.hN!=null?p.hN:'Gap')+' (Estimate, source not defined)';
     var note=isC?'Cement official = amalgamated.html calculation (one score). Shadow = Q2/Q3 model.':'No KPI-level data on this page: indices show Gap. Coverage reflects Actual-status KPIs only.';
     el.innerHTML='<div style="max-width:1400px;margin:14px auto 0;padding:0 24px"><div style="background:#fff;border:1px solid #E6EBF2;border-left:4px solid #C9A227;border-radius:12px;padding:12px 14px;font-size:12px"><div style="font-weight:800;color:#0B1B33;margin-bottom:4px">Shadow — not official, not for incentives · '+p.name+'</div><div style="color:#5A6B7C;margin-bottom:8px">'+note+' '+health+'.</div><table style="width:100%;border-collapse:collapse;font-size:12px">'+tbl+'</table><div style="color:#5A6B7C;margin-top:6px">Scorable (Actual) points: current <b>'+co.toFixed(2)+'</b>/100 &middot; shadow <b>'+cs.toFixed(2)+'</b>/100.</div></div></div>';
   }

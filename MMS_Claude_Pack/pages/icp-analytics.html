@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>AKIJ MMS — ICP Analytics (16 SBUs)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--navy:#0b2340;--navy2:#12345c;--gold:#c8a24a;--ink:#142033;--mut:#64748b;--line:#e2e8f0;--bg:#f5f7fa;--green:#15803d;--greenbg:#ecfdf3;--amber:#b45309;--amberbg:#fffbeb;--red:#b91c1c;--redbg:#fef2f2;--blue:#1d4ed8;--bluebg:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+a{color:var(--blue);text-decoration:none}
+.topbar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.brand{font-weight:800;letter-spacing:.4px}.brand b{color:var(--gold)}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;font-size:11px;letter-spacing:.8px;font-weight:700}
+.spacer{flex:1}
+.btn{background:#fff;color:var(--navy);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.portal-nav{background:#fff;border-bottom:1px solid var(--line);padding:9px 20px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:700;position:sticky;top:52px;z-index:19}
+.portal-nav a{color:var(--mut)}.portal-nav a.on{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 20px 40px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}
+.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:-.3px}
+.hero p{margin:0;color:#dbe7f3;max-width:950px}
+.wip{margin-top:12px;background:rgba(200,162,74,.16);border:1px solid rgba(200,162,74,.45);border-radius:9px;padding:9px 12px;font-size:12px;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h2{margin:0 0 6px;font-size:17px}.card h3{margin:0 0 6px;font-size:14px}
+.lead{color:var(--mut);font-size:12.5px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px}
+.kpi .k{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);font-weight:800}
+.kpi .v{font-size:24px;font-weight:800;color:var(--navy);line-height:1.15;margin-top:2px}
+.kpi .s{font-size:10.5px;color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{background:#f1f5f9;text-align:left;padding:7px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.tbl td{padding:7px 8px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover{background:#f8fafc}
+.num{text-align:right}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.3px;white-space:nowrap;border:1px solid transparent}
+.b-complete{background:var(--greenbg);color:var(--green);border-color:#bbf7d0}
+.b-sub{background:var(--bluebg);color:var(--blue);border-color:#bfdbfe}
+.b-partial{background:var(--amberbg);color:var(--amber);border-color:#fde68a}
+.b-incomplete{background:var(--redbg);color:var(--red);border-color:#fecaca}
+.b-wip{background:#f1f5f9;color:var(--mut);border-color:#e2e8f0}
+.b-gap{background:#f8fafc;color:var(--mut);border-color:#e2e8f0}
+.b-tier1{background:var(--greenbg);color:var(--green);border-color:#bbf7d0}
+.b-tier2{background:var(--amberbg);color:var(--amber);border-color:#fde68a}
+.b-tier3{background:#f1f5f9;color:var(--mut);border-color:#e2e8f0}
+.b-strong{background:var(--greenbg);color:var(--green);border-color:#bbf7d0}
+.b-mod{background:var(--bluebg);color:var(--blue);border-color:#bfdbfe}
+.b-limited{background:var(--redbg);color:var(--red);border-color:#fecaca}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:170px 1fr 52px;gap:8px;align-items:center;font-size:11px}
+.bar .track{height:9px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;background:var(--navy);border-radius:99px}
+.bar .fill.warn{background:var(--gold)}.bar .fill.bad{background:#dc2626}
+.bar .lbl{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flag{display:inline-block;font-size:9.5px;padding:2px 6px;border-radius:6px;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;margin:1px 2px 1px 0}
+.pattern{border-left:4px solid var(--gold);background:#fffbeb;border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12px}
+.pattern b{color:#7c2d12}
+.sbu-select{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;color:var(--ink);min-width:280px}
+.sbu-hero{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px;flex-wrap:wrap}
+.mono{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:11px;padding:4px 8px;border-radius:7px;letter-spacing:.8px}
+.sbu-hero h2{margin:5px 0 2px;font-size:22px}
+.sbu-hero .legal{color:var(--mut);font-size:12px}
+.ring{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--navy) calc(var(--p)*1%),#e8eef5 0);position:relative;flex:0 0 auto}
+.ring:after{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}
+.ring span{position:relative;z-index:1;font-size:22px;font-weight:800;color:var(--navy)}
+.ring small{position:relative;z-index:1;display:block;font-size:9px;color:var(--mut);text-align:center;margin-top:-3px}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px;font-size:11.5px}
+.meta div{background:#f8fafc;border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.meta b{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+.insight{margin:8px 0 0;padding-left:18px;font-size:12px}.insight li{margin:3px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.icp{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.icp-top{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}
+.icp-code{font-size:10px;font-weight:800;color:var(--mut);letter-spacing:.5px}
+.icp h3{font-size:13px;margin:4px 0 5px;line-height:1.3}
+.icp-tags{margin-bottom:6px}
+.icp .row{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:10.5px;margin:4px 0}
+.icp .row b{display:block;font-size:8.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+.share{margin:7px 0 5px}
+.share .lab{display:flex;justify-content:space-between;font-size:9.5px;color:var(--mut);font-weight:700;margin-bottom:2px}
+.share .track{height:7px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.share .fill{height:100%;background:var(--navy)}
+.share .fill.gap{background:#cbd5e1}
+.icp h4{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);margin:6px 0 1px}
+.icp p{margin:0;font-size:10.5px;color:#334155}
+details{margin-top:8px}summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--navy)}
+.note{font-size:11px;color:var(--mut)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+footer{color:var(--mut);font-size:11px;text-align:center;padding:18px}
+@media(max-width:980px){.kpis{grid-template-columns:1fr 1fr}.two,.grid3{grid-template-columns:1fr}.meta{grid-template-columns:1fr}.bar{grid-template-columns:120px 1fr 44px}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">ICP ANALYTICS</span><span class="pill">MONITORING — 16 ICP PROFILES (WIP)</span><span class="spacer"></span><span class="note" id="asOf" style="color:#cbd5e1"></span><button class="btn" onclick="window.print()">Print / PDF</button></div>
+<div class="portal-nav">
+  <a href="./index.html">Hub</a><a href="./md-brief.html">MD Brief</a><a href="./md-framework.html">MD Framework</a><a href="./mdmf.html">MDMF</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./icp-analytics.html" class="on">ICP Analytics</a><a href="./gtm-offers.html">Offer Lab</a><a href="./gtm-rtm.html">GTM/RTM</a><a href="./evidence.html">Evidence</a><a href="./sbu-decision-base.html">SBU Decision Base</a><a href="./enovar-icp.html">ENOVAR ICP</a><a href="./measurement.html">Measurement</a>
+</div>
+<div class="wrap">
+  <div class="hero">
+    <h1>ICP analytics — 16 SBUs, absorbed</h1>
+    <p>The group ICP profiles are now native MMS data: portfolio completeness, tiers, revenue allocation, evidence status and per-SBU ICP cards. Built from the live ICP dashboard; <b>status is shown as submitted</b>.</p>
+    <div class="wip"><b>Work in progress:</b> not all profiles are complete. <b>9 of 16 need action</b> (7 partial, 2 incomplete). Draft/partial profiles are labelled and must not be treated as approved. Re-sync with <code>node tools/refresh_icp.js</code>.</div>
+  </div>
+
+  <div class="card"><h2>Portfolio snapshot</h2><div class="lead">Equal-weighted across the 16 submissions.</div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <div class="two">
+    <div class="card"><h2>SBU completeness ranking</h2><div class="lead">Click a row to open its ICP analytics. Threshold: 70% for decision-grade.</div>
+      <table class="tbl" id="portfolioTable"></table>
+    </div>
+    <div class="card"><h2>What the portfolio says</h2><div id="patterns"></div>
+      <h3 style="margin-top:12px">Completeness</h3><div class="bars" id="compBars"></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>Per-SBU ICP analytics</h2>
+    <div class="sbu-select"><label for="sbu"><b>SBU</b></label><select id="sbu" onchange="go(this.value)"></select><a class="btn" id="sourceLink" target="_blank" rel="noopener">Source profile ↗</a><a class="btn" id="gtmCta" href="./gtm-offers.html" style="display:none">GTM &amp; offer lab →</a><a class="btn" href="./sbu-workspace.html">Open workspace →</a></div>
+    <div id="sbuPanel"></div>
+  </div>
+
+  <div class="card"><h2>How to read this</h2><p class="note"><b>Completeness</b> is the dashboard's six-dimension quality score. <b>Revenue share</b> is the share of revenue the SBU attributes to the ICP; where it is missing, this page shows <b>Gap</b>, not an estimate. <b>Evidence</b> is the submission's own Strong / Moderate / Partial / Limited rating. ENOVAR shares are <b>not additive</b> — ICP-02 is 100% of invoiced revenue, ICP-03 is 100% of secondary revenue, and ICP-01/04/05 are end-buyer splits. Do not sum them.</p>
+    <div class="btnrow"><a class="btn" href="https://icpdashboard.vercel.app/#/overview" target="_blank" rel="noopener">Open source dashboard ↗</a><a class="btn" href="./md-framework.html">MD Framework →</a></div>
+  </div>
+</div>
+<footer>MMS · ICP analytics · Data as of <span id="asOf2"></span> · Source: icpdashboard.vercel.app · Draft submissions, not approvals · Diagnostic, not the official scorecard (D28).</footer>
+<script src="icp-data.js"></script>
+<script>
+var D=window.ICP_DATA;
+var ORDER=Object.keys(D.sbus).filter(function(k){return !D.sbus[k].error;}).sort(function(a,b){return (D.sbus[b].completeness||0)-(D.sbus[a].completeness||0);});
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function isGap(s){return !s || /no data|n\/a|not publicly/i.test(s);}
+function statusBadge(s){var c=/^complete$/i.test(s)?'b-complete':/substantially/i.test(s)?'b-sub':/partial/i.test(s)?'b-partial':/incomplete/i.test(s)?'b-incomplete':'b-wip';return '<span class="badge '+c+'">'+esc(s||'—')+'</span>';}
+function tierBadge(t){var c=/tier\s*1/i.test(t)?'b-tier1':/tier\s*2/i.test(t)?'b-tier2':'b-tier3';return '<span class="badge '+c+'">'+esc(t||'—')+'</span>';}
+function evBadge(e){var c=/strong/i.test(e)?'b-strong':/moderate/i.test(e)?'b-mod':/partial/i.test(e)?'b-partial':/limited/i.test(e)?'b-limited':'b-gap';return '<span class="badge '+c+'">'+esc(e||'—')+'</span>';}
+function flagBadges(f){var map={wip:'WIP',incomplete:'Incomplete',partial:'Partial',noShares:'No shares',partialShares:'Partial shares',noTier1:'No Tier 1',weakEvidence:'Weak evidence',noData:'No data',nonAdditive:'Shares not additive',zeroIcps:'0 ICPs'};return (f||[]).map(function(x){return '<span class="flag">'+(map[x]||x)+'</span>';}).join('');}
+function pct(n){return n==null?'—':n+'%';}
+
+document.getElementById('asOf').textContent='As of '+D.asOf;
+document.getElementById('asOf2').textContent=D.asOf;
+var p=D.portfolio;
+document.getElementById('kpis').innerHTML=
+ '<div class="kpi"><div class="k">SBUs</div><div class="v">'+p.sbus+'</div><div class="s">submitted</div></div>'+
+ '<div class="kpi"><div class="k">ICPs mapped</div><div class="v">'+p.icps+'</div><div class="s">across 16 SBUs</div></div>'+
+ '<div class="kpi"><div class="k">Avg completeness</div><div class="v">'+p.avgCompleteness+'%</div><div class="s">equal-weighted</div></div>'+
+ '<div class="kpi"><div class="k">Tier 1 focus</div><div class="v">'+p.tier1+'</div><div class="s">priority ICPs</div></div>'+
+ '<div class="kpi"><div class="k">Need action</div><div class="v">'+p.needAction+'</div><div class="s">'+p.partial+' partial · '+p.incomplete+' incomplete</div></div>';
+
+var rows='<tr><th>#</th><th>SBU</th><th>Status</th><th class="num">Complete</th><th class="num">ICPs</th><th class="num">Tier 1</th><th class="num">Share cov.</th><th>Flags</th></tr>';
+ORDER.forEach(function(k,i){var v=D.sbus[k];rows+='<tr class="click" onclick="go(\''+k+'\')"><td>'+(i+1)+'</td><td><b>'+esc(v.code)+'</b> '+esc(v.name)+'</td><td>'+statusBadge(v.status)+'</td><td class="num">'+pct(v.completeness)+'</td><td class="num">'+v.icpsCount+'</td><td class="num">'+v.tier1+'</td><td class="num">'+v.shareCoverage+'%</td><td>'+flagBadges(v.flags)+'</td></tr>';});
+document.getElementById('portfolioTable').innerHTML=rows;
+
+var list=ORDER.map(function(k){return D.sbus[k];});
+var noShares=list.filter(function(v){return v.shareCoverage===0;});
+var partialShares=list.filter(function(v){return v.shareCoverage>0&&v.shareCoverage<100;});
+var noT1=list.filter(function(v){return v.tier1===0;});
+var weak=list.filter(function(v){return v.flags.indexOf('weakEvidence')>=0;});
+var limited=0;list.forEach(function(v){limited+=(v.evidenceMix.LIMITED||0)+(v.evidenceMix.Limited||0);});
+var bottom=list.slice(-3).reverse();
+document.getElementById('patterns').innerHTML=
+ '<div class="pattern"><b>Completeness:</b> '+p.complete+' complete, '+p.substantial+' substantially complete, '+p.partial+' partial, '+p.incomplete+' incomplete. '+p.needAction+' of '+p.sbus+' need action.</div>'+
+ '<div class="pattern"><b>Revenue allocation:</b> '+noShares.length+' SBUs have no ICP revenue share ('+noShares.map(function(v){return v.code;}).join(', ')+'); '+partialShares.length+' are partially allocated ('+partialShares.map(function(v){return v.code;}).join(', ')+').</div>'+
+ '<div class="pattern"><b>Tier 1 gap:</b> '+(noT1.length?noT1.map(function(v){return v.code;}).join(', '):'none')+' have no Tier 1 focus.</div>'+
+ '<div class="pattern"><b>Evidence:</b> '+weak.length+' SBUs have weak evidence; '+limited+' ICPs are rated Limited.</div>'+
+ '<div class="pattern"><b>Watch:</b> ENOVAR shares are not additive (invoiced + secondary + end-buyer). Read the basis, not the sum.</div>'+
+ '<div class="pattern"><b>Weakest:</b> '+bottom.map(function(v){return v.code+' '+v.completeness+'%';}).join(' · ')+'.</div>';
+
+var bars='';
+ORDER.forEach(function(k){var v=D.sbus[k];var cls=v.completeness>=70?'':(v.completeness>=50?'warn':'bad');bars+='<div class="bar"><span class="lbl">'+esc(v.code)+' · '+esc(v.name)+'</span><div class="track"><div class="fill '+cls+'" style="width:'+v.completeness+'%"></div></div><span class="num">'+v.completeness+'%</span></div>';});
+document.getElementById('compBars').innerHTML=bars;
+
+var sel=document.getElementById('sbu');
+ORDER.forEach(function(k){var v=D.sbus[k];sel.innerHTML+='<option value="'+k+'">'+v.code+' — '+esc(v.name)+' ('+v.completeness+'%)</option>';});
+var start=(location.hash||'').replace('#','')||new URLSearchParams(location.search).get('sbu')||'enovar';
+if(!D.sbus[start]||D.sbus[start].error)start='enovar';
+sel.value=start;
+function go(k){if(!D.sbus[k]||D.sbus[k].error)return;sel.value=k;history.replaceState(null,'','?sbu='+k);render(k);document.querySelector('.sbu-select').scrollIntoView({behavior:'smooth',block:'start'});}
+function render(k){
+ var v=D.sbus[k];
+ document.getElementById('sourceLink').href='https://icpdashboard.vercel.app/#/sbu/'+v.slug;
+ document.getElementById('gtmCta').style.display=k==='enovar'?'inline-block':'none';
+ var h='<div class="sbu-hero"><div><span class="mono">'+esc(v.code)+'</span><h2>'+esc(v.name)+'</h2><div class="legal">'+esc(v.legal)+'</div><div class="icp-tags" style="margin-top:6px">'+statusBadge(v.status)+' '+tierBadge(v.tier1?'Tier 1 focus':'No Tier 1')+' '+flagBadges(v.flags)+'</div></div><div class="ring" style="--p:'+v.completeness+'"><span>'+v.completeness+'%<small>complete</small></span></div></div>';
+ h+='<div class="kpis">'+
+  '<div class="kpi"><div class="k">ICPs</div><div class="v">'+v.icpsCount+'</div><div class="s">mapped</div></div>'+
+  '<div class="kpi"><div class="k">Tier 1</div><div class="v">'+v.tier1+'</div><div class="s">invest & defend</div></div>'+
+  '<div class="kpi"><div class="k">FY27 target</div><div class="v" style="font-size:14px">'+esc(v.fy27Target||'Gap')+'</div><div class="s">as submitted</div></div>'+
+  '<div class="kpi"><div class="k">Quality</div><div class="v">'+esc(v.quality||'—')+'</div><div class="s">6 dimensions</div></div>'+
+  '<div class="kpi"><div class="k">Share coverage</div><div class="v">'+v.shareCoverage+'%</div><div class="s">ICPs with revenue share</div></div></div>';
+ h+='<div class="meta"><div><b>Brand custodian</b>'+esc(k==='enovar'?'ENOVAR custodian: to confirm':(v.brandCustodian||'Gap'))+'</div><div><b>SBU head / reviewer</b>'+esc(v.reviewer||'Gap')+'</div><div><b>Version & status</b>'+esc(v.version||'Gap')+'</div><div><b>Submitted / period</b>'+esc(v.submitted||'Gap')+'</div></div>';
+ var ins=[];
+ if(!v.icpsCount)ins.push('No ICP submitted — 0 profiles. This is a Gap; demand cannot be segmented.');
+ if(v.status!=='Complete')ins.push('Status is '+v.status+' at '+v.completeness+'%. Treat as draft/WIP; not decision-grade until signed off.');
+ if(v.shareCoverage===0)ins.push('Revenue allocation Gap: no ICP has a revenue share. Do not infer one.');
+ else if(v.shareCoverage<100)ins.push((v.icpsCount-Math.round(v.icpsCount*v.shareCoverage/100))+' of '+v.icpsCount+' ICPs have no revenue share.');
+ if(v.flags.indexOf('nonAdditive')>=0)ins.push('Shares are not additive: invoiced, secondary and end-buyer bases overlap. Read each basis, do not sum.');
+ if(v.tier1===0)ins.push('No Tier 1 focus — there is no invest/defend ICP in this submission.');
+ var lim=(v.evidenceMix.LIMITED||0)+(v.evidenceMix.Limited||0), par=(v.evidenceMix.PARTIAL||0)+(v.evidenceMix.Partial||0);
+ if(lim+par>0)ins.push('Evidence weak: '+lim+' Limited and '+par+' Partial ICPs.');
+ if(v.flags.indexOf('noData')>=0)ins.push('Some fields are "No data provided" — shown as Gap, not estimated.');
+ if(!ins.length)ins.push('Submission is complete and revenue-allocated; still requires management sign-off before approval.');
+ h+='<h3 style="margin-top:12px">What the data says</h3><ul class="insight">'+ins.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+ h+='<h3 style="margin-top:14px">ICP cards</h3>';
+ if(!v.icpsCount){h+='<p class="note">No ICP cards — 0 profiles submitted.</p>';}
+ else{
+  h+='<div class="grid3">';
+  v.icps.forEach(function(x){
+   var sh=x.sharePct==null?'Gap':x.sharePct+'%';
+   var w=x.sharePct==null?0:Math.min(100,x.sharePct);
+   h+='<article class="icp"><div class="icp-top"><span class="icp-code">'+esc(x.code)+'</span>'+tierBadge(x.tier)+'</div><h3>'+esc(x.title)+'</h3><div class="icp-tags">'+evBadge(x.evidence)+' <span class="badge b-wip">'+esc(x.type)+'</span></div>'+
+    '<div class="row"><div><b>Segment</b>'+esc(isGap(x.segment)?'Gap':x.segment)+'</div><div><b>FY27 revenue</b>'+esc(isGap(x.fy27)?'Gap':x.fy27)+'</div></div>'+
+    '<div class="share"><div class="lab"><span>Revenue share</span><span>'+esc(sh)+'</span></div><div class="track"><div class="fill '+(x.sharePct==null?'gap':'')+'" style="width:'+w+'%"></div></div></div>'+
+    '<div class="row"><div><b>Growth / role</b>'+esc(isGap(x.role)?'Gap':x.role)+'</div><div><b>Type</b>'+esc(x.type)+'</div></div>'+
+    '<h4>Hero products</h4><p>'+esc(isGap(x.hero)?'Gap':x.hero)+'</p><h4>Key offer</h4><p>'+esc(isGap(x.offer)?'Gap':x.offer)+'</p></article>';
+  });
+  h+='</div>';
+ }
+ if(v.icpsCount){
+  h+='<details><summary>ICP decision table (all '+v.icpsCount+')</summary><table class="tbl" style="margin-top:6px"><tr><th>ICP</th><th>Tier</th><th>Type</th><th>Evidence</th><th class="num">FY27</th><th class="num">Share</th><th>Role</th><th>Hero / offer</th></tr>';
+  v.icps.forEach(function(x){h+='<tr><td><b>'+esc(x.code)+'</b><br>'+esc(x.title)+'</td><td>'+tierBadge(x.tier)+'</td><td>'+esc(x.type)+'</td><td>'+evBadge(x.evidence)+'</td><td class="num">'+esc(isGap(x.fy27)?'Gap':x.fy27)+'</td><td class="num">'+(x.sharePct==null?'Gap':x.sharePct+'%')+'</td><td>'+esc(isGap(x.role)?'Gap':x.role)+'</td><td>'+esc(isGap(x.hero)?'Gap':x.hero)+'<br><span class="note">'+esc(isGap(x.offer)?'':x.offer)+'</span></td></tr>';});
+  h+='</table></details>';
+ }
+ document.getElementById('sbuPanel').innerHTML=h;
+}
+render(start);
+</script>
+</body>
+</html>

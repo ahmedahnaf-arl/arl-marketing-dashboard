@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>AKIJ MMS — MD Flow (Market → GTM → Competitor → Consumer/ICP)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--navy:#0b2340;--navy2:#12345c;--gold:#c8a24a;--ink:#142033;--mut:#64748b;--line:#e2e8f0;--bg:#f5f7fa;--green:#15803d;--greenbg:#ecfdf3;--amber:#b45309;--amberbg:#fffbeb;--red:#b91c1c;--redbg:#fef2f2;--blue:#1d4ed8;--bluebg:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+a{color:var(--blue);text-decoration:none}
+.topbar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.brand{font-weight:800;letter-spacing:.4px}.brand b{color:var(--gold)}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;font-size:10.5px;letter-spacing:.6px;font-weight:700}
+.pill.gold{background:rgba(200,162,74,.22);border-color:rgba(200,162,74,.55);color:#f7e7bd}.spacer{flex:1}
+.btn{background:#fff;color:var(--navy);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.portal-nav{background:#fff;border-bottom:1px solid var(--line);padding:9px 20px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:700;position:sticky;top:52px;z-index:19}
+.portal-nav a{color:var(--mut)}.portal-nav a.on{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 20px 40px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}
+.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:-.3px}.hero p{margin:0;color:#dbe7f3;max-width:980px}
+.note{font-size:11px;color:var(--mut)}
+.lock{margin-top:12px;background:rgba(200,162,74,.16);border:1px solid rgba(200,162,74,.45);border-radius:9px;padding:9px 12px;font-size:12px;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h2{margin:0 0 6px;font-size:17px}.card h3{margin:0 0 6px;font-size:14px}
+.lead{color:var(--mut);font-size:12.5px;margin-bottom:10px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}
+.flow .s{background:#f1f5f9;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:10.5px;font-weight:800;color:var(--navy)}
+.flow .s.gate{background:var(--amberbg);border-color:#fde68a;color:#7c2d12}
+.flow i{color:var(--gold);font-style:normal;font-weight:900}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:9px}
+.kpi .k{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);font-weight:800}
+.kpi .v{font-size:19px;font-weight:800;color:var(--navy);line-height:1.2;margin-top:2px}.kpi .s{font-size:9.5px;color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{background:#f1f5f9;text-align:left;padding:7px 8px;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.tbl td{padding:7px 8px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+.num{text-align:right}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;white-space:nowrap;border:1px solid transparent}
+.b-a{background:var(--greenbg);color:var(--green);border-color:#bbf7d0}.b-e{background:var(--amberbg);color:var(--amber);border-color:#fde68a}.b-g{background:#f8fafc;color:var(--mut);border-color:#e2e8f0}.b-r{background:var(--redbg);color:var(--red);border-color:#fecaca}.b-blue{background:var(--bluebg);color:var(--blue);border-color:#bfdbfe}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.box{border:1px solid var(--line);border-radius:9px;padding:10px;background:#f8fafc}
+.box b{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:2px}
+.box p{margin:0;font-size:12px}
+.so{border-left:4px solid var(--gold);background:#fffbeb;border-radius:9px;padding:10px 12px;margin-top:10px}
+.so .h{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#7c2d12;font-weight:800;margin-bottom:4px}
+.so table{width:100%;border-collapse:collapse;font-size:11.5px}.so td{padding:3px 6px;vertical-align:top;border-bottom:1px solid #fde68a}.so td:first-child{font-weight:800;width:90px}
+.stage{border-top:5px solid var(--navy);border-radius:12px;background:#fff;border:1px solid var(--line);padding:15px 17px;margin-bottom:14px}
+.stage h2{font-size:18px;margin:0 0 3px}.stage .step{font-size:9.5px;font-weight:800;letter-spacing:.6px;color:var(--gold);text-transform:uppercase}
+.stage .speed{float:right;font-size:9.5px;background:#f1f5f9;border:1px solid var(--line);padding:3px 7px;border-radius:999px;color:var(--mut);font-weight:700}
+.gate{border-top-color:var(--gold);background:#fffdf5}
+.gate h2{color:#7c2d12}
+.list{margin:6px 0 0 18px;padding:0;font-size:12px}.list li{margin:3px 0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+footer{color:var(--mut);font-size:11px;text-align:center;padding:18px}
+@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="brand">AKIJ <b>Resource</b> · MMS</span><span class="pill">MD FLOW</span><span class="pill gold">MARKET → GTM v0 → COMPETITOR → ICP</span><span class="spacer"></span><a class="btn" href="./md-framework.html">Legacy framework →</a><button class="btn" onclick="window.print()">Print / PDF</button></div>
+<div class="portal-nav">
+  <a href="./index.html">Hub</a><a href="./md-brief.html">MD Brief</a><a href="./md-flow.html" class="on">MD Framework</a><a href="./sbu-workspace.html">SBU Workspace</a><a href="./gtm-offers.html">Offer Lab</a><a href="./mdmf.html">MDMF</a><a href="./evidence.html">Evidence</a>
+</div>
+<div class="wrap">
+  <div class="hero"><h1>MD Flow — market first, then GTM v0, competitor, consumer/ICP</h1><p>The four lenses sit inside <b>Analyze</b>. GTM at the market stage is a <b>hypothesis (v0)</b>, not a decision. Competitor and ICP evidence keep/change/kill it at Gate A. Then Design → Develop → Implement, with Brand KPI baseline measured in Analyze and the scoreboard after Implement.</p>
+    <div class="lock"><b>Two speeds:</b> Monitoring and decision logging for all 13 SBUs now; offer-design depth for <b>ENOVAR first</b>. GTM v0 is a sub-step of the Market lens (D32), not a new lens.</div>
+  </div>
+
+  <div class="card"><h2>The stage spine</h2><div class="flow"><span class="s">1 Market</span><i>→</i><span class="s">2 GTM v0 (hypothesis)</span><i>→</i><span class="s">3 Competitor</span><i>→</i><span class="s">4 Consumer / ICP</span><i>→</i><span class="s gate">Gate A</span><i>→</i><span class="s">5 Design</span><i>→</i><span class="s">6 Develop</span><i>→</i><span class="s">7 Implement</span></div>
+    <p class="note">Gate A records GTM v0 <b>kept / changed / killed</b> and the Brand KPI baseline. A Design target is not an achievement; Brand KPI measurement starts with the Analyze baseline and is scored after Implement.</p>
+  </div>
+
+  <section class="stage"><span class="speed">Monitoring — all 13 SBUs</span><div class="step">Analyze · A1</div><h2>1 · Market</h2><div class="lead">Where to play. One share basis per KPI; Electricals market 6,176 Cr FY26-27 (ENOVAR ICP v1.1). Whole-category 14,386 Cr is reference only.</div>
+    <div class="kpis"><div class="kpi"><div class="k">Share now</div><div class="v">3.9%</div><div class="s">Electricals</div></div><div class="kpi"><div class="k">FY27 target</div><div class="v">4.5%</div><div class="s">+0.6 pts</div></div><div class="kpi"><div class="k">Electricals market</div><div class="v">6,176</div><div class="s">BDT Cr FY26-27</div></div><div class="kpi"><div class="k">Target math</div><div class="v">37.1</div><div class="s">BDT Cr</div></div><div class="kpi"><div class="k">FY27 revenue</div><div class="v">402.14</div><div class="s">BDT Cr plan</div></div><div class="kpi"><div class="k">YTD</div><div class="v">111.39</div><div class="s">BDT Cr ERP</div></div></div>
+    <div class="so"><div class="h">So-what + decision</div><table><tr><td>Finding</td><td>3.9% → 4.5% is an Electricals target; 0.6 pts = 37.1 Cr, not a whole-category claim.</td></tr><tr><td>Decision</td><td>Fix D20 basis and use 6,176 Cr for share; no 14,386 Cr share arithmetic. Owner: SBU Head; evidence: MI/BI.</td></tr></table></div>
+    <div class="btnrow"><a class="btn" href="./md-framework.html">Open market evidence →</a></div>
+  </section>
+
+  <section class="stage"><span class="speed">All SBUs — hypothesis only</span><div class="step">Analyze · A2</div><h2>2 · GTM v0 — testable claims, not a decision</h2><div class="lead">Market-level where-to-play: segment × region × channel; RTM facts (coverage, cost, fill). Sales/RTM owns it. Competitor and ICP evidence decide kept/changed/killed at Gate A.</div>
+    <table class="tbl"><tr><th>#</th><th>GTM v0 claim</th><th>Test</th><th>Kill criterion</th><th>Owner</th></tr>
+      <tr><td>G1</td><td>Dealer channel can carry the electrician program in Dhaka + Chattogram.</td><td>Enrolment and active electricians by territory.</td><td>&lt;30% active by week 6 → redesign/stop.</td><td>Sales/RTM</td></tr>
+      <tr><td>G2</td><td>Retail numeric distribution can rise +3 pts in priority territories.</td><td>Outlets billed vs control.</td><td>No movement vs control by week 10 → stop.</td><td>Sales/RTM</td></tr>
+      <tr><td>G3</td><td>SOV +1 pt can be bought at current media efficiency.</td><td>SOV and spend; ROMI.</td><td>ROMI below Finance floor → stop/kill.</td><td>MI + Finance</td></tr>
+    </table>
+    <div class="so"><div class="h">So-what + decision</div><table><tr><td>Finding</td><td>GTM v0 is only useful if it is falsifiable; a channel claim without coverage/cost is a slogan.</td></tr><tr><td>Decision</td><td>Run G-M before Competitor/ICP; record claims and kill criteria. Owner: SBU Head; R: Sales/RTM.</td></tr></table></div>
+    <div class="btnrow"><a class="btn" href="./gtm-rtm.html">Open GTM/RTM (market-level) →</a><a class="btn" href="./gtm-offers.html">Offer Lab (ICP-level) →</a></div>
+  </section>
+
+  <section class="stage"><span class="speed">Monitoring — all 13 SBUs</span><div class="step">Analyze · A3</div><h2>3 · Competitor</h2><div class="lead">Who wins where: share by segment, price position, channel strength, SOV. This is where GTM v0 gets stress-tested.</div>
+    <div class="kpis"><div class="kpi"><div class="k">SSG</div><div class="v">21.4%</div><div class="s">share</div></div><div class="kpi"><div class="k">Walton</div><div class="v">11.9%</div><div class="s">share</div></div><div class="kpi"><div class="k">RFL</div><div class="v">5.4%</div><div class="s">share</div></div><div class="kpi"><div class="k">ENOVAR</div><div class="v">3.9%</div><div class="s">Electricals</div></div><div class="kpi"><div class="k">SOV</div><div class="v">4%</div><div class="s">target 5%</div></div><div class="kpi"><div class="k">ESOV</div><div class="v">+0.1</div><div class="s">target +0.5</div></div></div>
+    <div class="so"><div class="h">So-what + decision</div><table><tr><td>Finding</td><td>Gap to SSG is 17.5 pts; SOV and ESOV are below target. Price war would damage margin without closing the gap.</td></tr><tr><td>Decision</td><td>Test GTM v0 against competitor response; keep SOV/differentiation on hold until tracker. Owner: MI; decision: SBU Head.</td></tr></table></div>
+    <div class="btnrow"><a class="btn" href="./competition.html">Open competitor repository →</a></div>
+  </section>
+
+  <section class="stage"><span class="speed">Monitoring — 16 ICP profiles</span><div class="step">Analyze · A4</div><h2>4 · Consumer / ICP</h2><div class="lead">Who exactly sits inside the ICP: need, barrier, influencer, journey baseline, bottleneck. ENOVAR is 83% complete, 5 ICPs (WIP).</div>
+    <table class="tbl"><tr><th>ICP</th><th>Tier</th><th class="num">Share</th><th>Journey bottleneck</th><th>Offer (Design)</th></tr>
+      <tr><td><b>ICP-01</b> Home Upgraders</td><td>Tier 2 → 1</td><td class="num">60.1%</td><td>Consideration</td><td>Room-complete bundle</td></tr>
+      <tr><td><b>ICP-02</b> Dealers</td><td>Tier 1</td><td class="num">100% invoiced</td><td>Sell-through</td><td>Growth partnership</td></tr>
+      <tr><td><b>ICP-03</b> Retailers</td><td>Tier 2</td><td class="num">100% secondary</td><td>Sell-through</td><td>Sell-through kit</td></tr>
+      <tr><td><b>ICP-04</b> Electricians</td><td>Tier 2</td><td class="num">20.2%</td><td>Consideration</td><td>Pro Electrician</td></tr>
+      <tr><td><b>ICP-05</b> Gen-Z</td><td>Tier 3</td><td class="num">2.8%</td><td>Consideration</td><td>Starter kit + creators</td></tr>
+    </table>
+    <div class="so"><div class="h">So-what + decision</div><table><tr><td>Finding</td><td>Shares are not additive (invoiced + secondary + end-buyer). The consumer lens is the weakest evidence; tracker is deferred (D48).</td></tr><tr><td>Decision</td><td>Use program/ERP proxies; design ICP-01/05 but do not judge until consumer data exists. Owner: Brand Custodian + MI.</td></tr></table></div>
+    <div class="btnrow"><a class="btn" href="./icp-analytics.html">Open ICP analytics →</a><a class="btn" href="./evidence.html">Evidence & gaps →</a></div>
+  </section>
+
+  <section class="stage gate"><span class="speed">Analyze → Design</span><div class="step">Gate A</div><h2>Gate A — GTM v0 kept / changed / killed + Brand KPI baseline</h2><div class="lead">This is the record that stops GTM v0 silently becoming the decision. Baseline is measured here; targets are set in Design; the scoreboard runs after Implement.</div>
+    <table class="tbl"><tr><th>GTM v0 claim</th><th>Competitor evidence</th><th>ICP evidence</th><th>Verdict</th><th>Owner / date</th></tr>
+      <tr><td>G1 Dealer can carry electrician program</td><td>Dealer coverage 255; SSG channel strength</td><td>ICP-04 20.2%; 6,000 of ~2.5 lakh</td><td><span class="badge b-e">Changed — pilot first</span></td><td>SBU Head / TBD</td></tr>
+      <tr><td>G2 Retail distribution +3 pts</td><td>Competitor coverage wider</td><td>ICP-03 9,000 of 60,000 outlets</td><td><span class="badge b-e">Test</span></td><td>SBU Head / TBD</td></tr>
+      <tr><td>G3 SOV +1 pt at current efficiency</td><td>SSG/Walton SOV high</td><td>Preference unmeasured</td><td><span class="badge b-r">Killed/Hold</span></td><td>SBU Head / TBD</td></tr>
+    </table>
+    <h3 style="margin-top:12px">Brand KPI baseline (Actual / Estimate / Gap)</h3>
+    <table class="tbl"><tr><th>KPI</th><th class="num">Baseline</th><th>Evidence</th><th>Note</th></tr>
+      <tr><td>Revenue (FY25-26)</td><td class="num">136.39 Cr</td><td><span class="badge b-a">Actual</span></td><td>ERP BU 237</td></tr>
+      <tr><td>Share (Electricals)</td><td class="num">3.9%</td><td><span class="badge b-a">Actual</span></td><td>Sep–Oct 2026; D20 open</td></tr>
+      <tr><td>Distribution</td><td class="num">12%</td><td><span class="badge b-a">Actual</span></td><td>Target 15%</td></tr>
+      <tr><td>Awareness / preference / NPS</td><td class="num">Gap</td><td><span class="badge b-g">Gap</span></td><td>Tracker deferred (D48)</td></tr>
+      <tr><td>ROMI</td><td class="num">1.5x</td><td><span class="badge b-e">Estimate</span></td><td>Method not audited</td></tr>
+    </table>
+    <div class="so"><div class="h">So-what + decision</div><table><tr><td>Finding</td><td>G1/G2 are testable now; G3 lacks consumer evidence. Baseline is mostly Actual for revenue/share/distribution, Gap for perception.</td></tr><tr><td>Decision</td><td>Record baseline; proceed to Design only for G1/G2. Owner: SBU Head; A: BI (data truth).</td></tr></table></div>
+  </section>
+
+  <section class="stage"><span class="speed">Offer design — ENOVAR first</span><div class="step">Design · D1–D4</div><h2>5 · Design — final GTM/RTM + Offer Lab per ICP + 4P + targets</h2><div class="lead">D1 market-level GTM/RTM; D2 one offer per ICP; D3 4P/7P coherence; D4 budget and KPI targets. Feasibility gate per offer: Technical (SCM) + Financial (Finance) + Commercial (Sales).</div>
+    <div class="grid3"><div class="box"><b>GTM/RTM final</b><p>Sales/RTM-owned. Channel × territory; coverage, capacity, cost. <a href="./gtm-rtm.html">Open GTM/RTM →</a></p></div><div class="box"><b>Offer Lab</b><p>Brand Custodian-owned. ICP × journey stage; one offer per ICP. <a href="./gtm-offers.html">Open Offer Lab →</a></p></div><div class="box"><b>4P + targets</b><p>Value > Price, 7P, budget, FY27 glide. <a href="./positioning-4p.html">Open 4P →</a></p></div></div>
+    <div class="so"><div class="h">So-what + decision</div><table><tr><td>Finding</td><td>Offers are only share-eligible on the Electricals portion; ICP-02/03 are channel bases and cannot be summed with end-buyer ICPs.</td></tr><tr><td>Decision</td><td>Approve per-offer design; no portfolio sum until an attribution matrix exists (D48). Owner: SBU Head; R: Brand Custodian.</td></tr></table></div>
+    <div class="btnrow"><a class="btn" href="./gtm-offers.html">Offer economics sandbox (T5) →</a></div>
+  </section>
+
+  <section class="stage"><span class="speed">Pilot — ENOVAR first</span><div class="step">Develop · G-S</div><h2>6 · Develop — controlled pilots, then scale gate</h2><div class="lead">Run ICP-04, ICP-03 and ICP-02 with test vs control territories. ICP-01 and ICP-05 are design only until consumer data exists (D48).</div>
+    <table class="tbl"><tr><th>Offer</th><th>Test measure</th><th>Control</th><th>Stop rule</th></tr><tr><td>ICP-04 Pro Electrician</td><td>Enrolment → activation; recommendation proxy</td><td>Matched territory pair (Gap)</td><td>Activation &lt;30% by week 6; effect within noise by week 10</td></tr><tr><td>ICP-03 Sell-through kit</td><td>Sell-through, reorder</td><td>Matched territory pair (Gap)</td><td>No lift vs control; channel loading</td></tr><tr><td>ICP-02 Dealer partnership</td><td>Reorder, sell-through</td><td>Matched dealer pair (Gap)</td><td>Cost per incremental taka above Finance ceiling</td></tr></table>
+    <p class="note">Territories and money thresholds are Gap until Sales/RTM and Finance provide them. The plan is in <code>collab/PILOT_ENOVAR_90D.md</code>.</p>
+    <div class="so"><div class="h">So-what + decision</div><table><tr><td>Finding</td><td>Only offers measurable by ERP/program data should be judged now; consumer-dependent offers stay in design.</td></tr><tr><td>Decision</td><td>Approve pilot with stop rules; G-S decides scale/adjust/stop. Owner: SBU Head; A: Finance.</td></tr></table></div>
+  </section>
+
+  <section class="stage"><span class="speed">Scoreboard — after Implement</span><div class="step">Implement</div><h2>7 · Implement — Brand KPI scoreboard</h2><div class="lead">Scale, then measure BEI/BHI/BPI, 21 KPIs, ROMI and triggers. Targets were set in Design; baseline was recorded in Analyze.</div>
+    <div class="so"><div class="h">So-what + decision</div><table><tr><td>Finding</td><td>Brand KPI is a lagging scoreboard, not the starting point. Perception KPIs remain Gap until a tracker or proxy exists.</td></tr><tr><td>Decision</td><td>Scale only after G-S; log owner/date/measure. Portfolio/scorecard consequences: CEO/CBO (D50).</td></tr></table></div>
+    <div class="btnrow"><a class="btn" href="./brand-kpi-dashboard.html">Open Brand KPI →</a><a class="btn" href="./sbu-workspace.html">Open SBU cockpit →</a></div>
+  </section>
+
+  <div class="card"><h2>How to run it</h2><p class="note">A1 Market → G-M (basis fixed) → A2 GTM v0 → A3 Competitor → A4 Consumer/ICP → Gate A (kept/changed/killed + baseline) → Design (final GTM/RTM + offer + 4P + targets) → G-F feasibility → Develop (pilot vs control) → G-S scale gate → Implement (Brand KPI) → quarterly loop back to A1. Rails: Ethics · 1P/3P data · LLN (n≥400) · Reward or Punish.</p>
+    <div class="btnrow"><a class="btn" href="./evidence.html">Evidence & gaps →</a><a class="btn" href="./nav-preview.html">Nav preview (draft) →</a><a class="btn" href="./md-framework.html">Legacy framework →</a></div>
+  </div>
+</div>
+<footer>MMS · MD Flow · GTM v0 is a sub-step of the Market lens (D32) · ENOVAR offer design first; monitoring all 13 SBUs · Diagram/figures labelled Actual / Estimate / Gap · Diagnostic, not the official scorecard (D28).</footer>
+</body>
+</html>
