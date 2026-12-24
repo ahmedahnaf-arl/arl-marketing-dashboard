@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "brandpilot": {
+      "type": "local",
+      "command": [
+        "node",
+        "D:/Claude Code/BrandPilot/brandpilot-automation/mcp/server/dist/server.js"
+      ],
+      "enabled": true,
+      "environment": {
+        "MCPIFY_API_BASE_URL": "https://brandpilot.ibos.io",
+        "BRANDPILOT_API_KEY": "{env:BRANDPILOT_API_KEY}"
+      }
+    }
+  }
+}

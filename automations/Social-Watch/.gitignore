@@ -1,0 +1,21 @@
+# ===== Secrets & local data — NEVER commit =====
+# config.json holds FB tokens, YouTube API key, App Secret, SMTP password
+monitor/config.json
+# knowledgebase/ is confidential internal KB (ibos-kb)
+monitor/knowledgebase/
+# transient run data
+monitor/results.json
+monitor/seen.json
+monitor/run_request.json
+monitor/engine.log
+monitor/_yt.json
+monitor/test-email-preview.html
+*.secret.json
+
+# python
+__pycache__/
+*.pyc
+
+# os
+Thumbs.db
+.DS_Store

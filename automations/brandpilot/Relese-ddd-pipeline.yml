@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: #{Deployment}#
+spec:
+  replicas: 1
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: #{Deployment}#
+  template:
+    metadata:
+      labels:
+        app: #{Deployment}#
+        type: #{Deployment}#
+    spec:
+      containers:
+        - name: #{Deployment}#
+          image: iboslimitedbd/#{Deployment}#:#{Build.BuildId}#
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "32Mi"
+            limits:
+              cpu: "2000m"
+              memory: "4Gi" 
+          # Environment variable section
+          env:
+            - name: "OPENAI_API_KEY"
+              value: #{OPENAI_API_KEY}#
+            - name: "DATABASE_URL"
+              value: #{DATABASE_URL}#
+            - name: "AUTH_SECRET"
+              value: #{AUTH_SECRET}#
+            - name: "GOOGLE_CLIENT_ID"
+              value: #{GOOGLE_CLIENT_ID}#
+            - name: "GOOGLE_CLIENT_SECRET"
+              value: #{GOOGLE_CLIENT_SECRET}#
+            # Shared secret the Autopilot scheduler CronJob presents to
+            # /api/scheduler/tick so schedules fire with no browser open.
+            - name: "SCHEDULER_SECRET"
+              value: #{SCHEDULER_SECRET}#
+            # This cluster's resolver returns wrong/no addresses for the WordPress
+            # hosts (ibos.io, travilo.io), so resolve them over DNS-over-HTTPS
+            # instead. Without this, connection tests and publishing fail with
+            # ENOTFOUND / TLS alerts. See lib/doh.ts.
+            - name: "WP_DNS_OVER_HTTPS"
+              value: "1"
+
+
+      imagePullSecrets:
+        - name: dockercred
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: #{Deployment}#
+spec:
+  selector:
+    app: #{Deployment}#
+  ports:
+    - port: 80
+---
+# Autopilot heartbeat: every minute it POSTs the scheduler tick, which finds due
+# schedules and runs them. The endpoint authenticates with SCHEDULER_SECRET, so
+# this needs no session. concurrencyPolicy Forbid avoids piling up ticks; the
+# tick also claims each schedule atomically, so overlap is safe regardless.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: #{Deployment}#-scheduler
+spec:
+  schedule: "* * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 600
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: tick
+              image: curlimages/curl:8.9.1
+              args:
+                - "-sS"
+                - "-m"
+                - "590"
+                - "-X"
+                - "POST"
+                - "-H"
+                - "x-scheduler-secret: #{SCHEDULER_SECRET}#"
+                - "http://#{Deployment}#/api/scheduler/tick"
