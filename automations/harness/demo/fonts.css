@@ -1,0 +1,16 @@
+/* Bundled web fonts — Inter (OFL) · Roboto Mono (Apache-2.0)
+   Both files are variable fonts, so a single range covers every weight. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(./fonts/Inter.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Roboto Mono";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url(./fonts/RobotoMono.woff2) format("woff2");
+}

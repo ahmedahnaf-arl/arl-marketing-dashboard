@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Marketing OS</title>
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="vendor/xterm.css" />
+  <script>
+    /* Apply the saved theme before first paint (no flash). */
+    try {
+      var t = localStorage.getItem('mos-theme');
+      document.documentElement.dataset.theme = (t === 'dark' || t === 'light') ? t : 'light';
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <div class="logo">MO</div>
+        <div>
+          <div class="brand-title">Marketing OS</div>
+          <div class="brand-sub" id="app-version">—</div>
+        </div>
+      </div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="projects">Projects</button>
+        <button class="nav-item" data-view="report">Report</button>
+        <button class="nav-item" data-view="ideas">Idea Pool</button>
+        <button class="nav-item" data-view="memes">Memes</button>
+        <button class="nav-item" data-view="videos">Videos</button>
+        <button class="nav-item" data-view="statics">Static</button>
+        <button class="nav-item" data-view="memestatic">Static Memes</button>
+        <button class="nav-item" data-view="create">Create</button>
+        <button class="nav-item" data-view="repo">Repo Launch</button>
+        <button class="nav-item" data-view="registry">Registry</button>
+        <button class="nav-item" data-view="performance">Performance</button>
+        <button class="nav-item" data-view="weekly">Weekly</button>
+        <button class="nav-item" data-view="feedback">Feedback</button>
+        <button class="nav-item" data-view="fb">Publish</button>
+        <button class="nav-item" data-view="assets">Brand Assets</button>
+        <button class="nav-item" data-view="activity">Activity</button>
+        <button class="nav-item" data-view="settings">Settings</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="sched-badge" class="sched-badge off" title="Meme bot schedule status — click to open Meme Studio">⏰ Meme bot: —</div>
+        <div>Tools:</div>
+        <span id="tools-status"></span>
+        <button id="theme-toggle" class="theme-btn" title="Toggle light / dark theme">🌙&nbsp; Dark mode</button>
+        <button id="panic" class="panic-btn" title="Kill every live terminal and autopilot session">☣ &nbsp;STOP ALL SESSIONS</button>
+      </div>
+    </aside>
+    <main id="main"></main>
+  </div>
+
+  <div id="terminal-overlay" class="hidden">
+    <div class="terminal-shell">
+      <div class="terminal-topbar">
+        <span id="terminal-title">Terminal</span>
+        <div class="terminal-actions">
+          <select id="terminal-tool">
+            <option value="claude">Claude Code</option>
+            <option value="codex">Codex</option>
+            <option value="opencode">OpenCode</option>
+          </select>
+          <input id="terminal-model" list="model-list" type="text" placeholder="model (optional)" style="width:190px" title="CLI model flag — claude / opencode sessions (e.g. claude-sonnet-4-5)" />
+          <button class="btn" id="term-restart">Restart</button>
+          <button class="btn" id="term-ctrl-c">Ctrl+C</button>
+          <button class="btn danger" id="term-close">Close</button>
+        </div>
+      </div>
+      <div id="terminal-host"></div>
+    </div>
+  </div>
+
+  <div id="fb-overlay" class="hidden">
+    <div class="terminal-shell fb-shell">
+      <div class="terminal-topbar">
+        <span id="fb-title">Facebook credentials</span>
+        <div class="terminal-actions">
+          <button class="btn" id="fb-close">Close</button>
+        </div>
+      </div>
+      <div id="fb-body" style="padding:14px; overflow:auto; display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <datalist id="model-list">
+    <option value="claude-sonnet-4-5">Claude Sonnet 4.5</option>
+    <option value="claude-opus-4-1">Claude Opus 4.1</option>
+    <option value="claude-haiku-4-5">Claude Haiku 4.5</option>
+    <option value="deepseek/deepseek-v4-flash">DeepSeek v4 flash</option>
+    <option value="deepseek/deepseek-v4-flash-vision-exp">DeepSeek v4 flash vision exp</option>
+    <option value="deepseek/deepseek-v4-pro">DeepSeek v4 pro</option>
+    <option value="gpt-5-codex">GPT-5 Codex</option>
+  </datalist>
+
+    <div id="toast"></div>
+
+  <script>
+    /* Light / dark theme toggle */
+    (function () {
+      var root = document.documentElement;
+      var b = document.getElementById('theme-toggle');
+      function label() { if (b) b.innerHTML = (root.dataset.theme === 'dark') ? '☀&nbsp; Light mode' : '🌙&nbsp; Dark mode'; }
+      label();
+      if (b) b.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('mos-theme', root.dataset.theme); } catch (e) {}
+        label();
+      });
+    })();
+  </script>
+
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
