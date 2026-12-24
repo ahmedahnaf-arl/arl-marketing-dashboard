@@ -1,6 +1,0 @@
-# Protect secrets + local data — do NOT commit these
-config.json
-results.json
-run_request.json
-knowledgebase/
-*.secret.json
