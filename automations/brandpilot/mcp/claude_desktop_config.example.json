@@ -1,0 +1,15 @@
+{
+  "//": "Local stdio server. Copy this block into claude_desktop_config.json (Claude Desktop → Settings → Developer → Edit Config), fill in your API key, and restart. Build the server first: cd mcp/server && npm install && npm run build. For the zero-install remote option instead, see mcp/README.md.",
+  "mcpServers": {
+    "brandpilot": {
+      "command": "node",
+      "args": [
+        "D:/Claude Code/BrandPilot/brandpilot-automation/mcp/server/dist/server.js"
+      ],
+      "env": {
+        "MCPIFY_API_BASE_URL": "https://brandpilot.ibos.io",
+        "BRANDPILOT_API_KEY": "bpk_your_key_here"
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "_comment": "Competitor Facebook data via Claude in Chrome (logged-in), top ~10 videos/posts per competitor ranked by views. Merged into results.json by engine.py (FB before YouTube). Refresh by re-running with Claude + Chrome.",
+  "PiHR": {
+    "fb_page": "https://www.facebook.com/pihrsoftware",
+    "note": "FB: 70K followers · 90% recommend (6 reviews) — most active FB video presence (15+ videos)",
+    "items": [
+      {"platform": "Facebook", "title": "🎥 PiHR | Payroll", "url": "https://www.facebook.com/pihrsoftware/videos", "metric": "2.6K views · 9 reactions"},
+      {"platform": "Facebook", "title": "🎥 PiHR | Pohela Boishak", "url": "https://www.facebook.com/pihrsoftware/videos", "metric": "2.3K views · 14 reactions"},
+      {"platform": "Facebook", "title": "🎥 Attendance Tracking সমাধান", "url": "https://www.facebook.com/pihrsoftware/videos", "metric": "2K views · 6 reactions"},
+      {"platform": "Facebook", "title": "🎥 PiHR | Payroll", "url": "https://www.facebook.com/pihrsoftware/videos", "metric": "1.9K views · 16 reactions"},
+      {"platform": "Facebook", "title": "🎥 Happy Victory Day", "url": "https://www.facebook.com/pihrsoftware/videos", "metric": "1.8K views · 11 reactions"},
+      {"platform": "Facebook", "title": "🎥 PiHR | Payroll (older)", "url": "https://www.facebook.com/pihrsoftware/videos", "metric": "1.8K views · 10 reactions"},
+      {"platform": "Facebook", "title": "🎥 100,000+ people now use the PiHR app", "url": "https://www.facebook.com/pihrsoftware/videos", "metric": "1.7K views · 15 reactions"},
+      {"platform": "Facebook", "title": "🎥 Pohela Boishakh celebration", "url": "https://www.facebook.com/pihrsoftware/videos", "metric": "1.6K views · 23 reactions (most reactions)"},
+      {"platform": "Facebook", "title": "🎥 50,000 App Downloads", "url": "https://www.facebook.com/pihrsoftware/videos", "metric": "1.6K views · 15 reactions"},
+      {"platform": "Facebook", "title": "🎥 PiHR App Promo", "url": "https://www.facebook.com/pihrsoftware/videos", "metric": "1.6K views · 6 reactions"}
+    ]
+  },
+  "Kormee": {
+    "fb_page": "https://www.facebook.com/kormeeCslSoft",
+    "note": "FB: 2.5K followers · NO FB videos (photo/text only) · claims 182 orgs, 300k+ payslips/mo",
+    "items": [
+      {"platform": "Facebook", "title": "📝 New Client On Board — FCI Group agreement", "url": "https://www.facebook.com/kormeeCslSoft", "metric": "40 reactions · 4 comments · 2 shares (top post)"}
+    ]
+  },
+  "Southtech": {
+    "fb_page": "https://www.facebook.com/southtechgroup",
+    "note": "FB: 10K followers · 94% recommend (13 reviews) · fintech/POS/MFI-first, some HR videos",
+    "items": [
+      {"platform": "Facebook", "title": "🎥 \"I Highly Recommend AFS\" — COO testimonial", "url": "https://www.facebook.com/southtechgroup/videos", "metric": "2.3K views · 27 reactions"},
+      {"platform": "Facebook", "title": "🎥 Upgrade to an HR system", "url": "https://www.facebook.com/southtechgroup/videos", "metric": "1.6K views · 5 reactions"},
+      {"platform": "Facebook", "title": "🎥 10 Powerful Financial Modules in Ascend", "url": "https://www.facebook.com/southtechgroup/videos", "metric": "865 views · 5 reactions"},
+      {"platform": "Facebook", "title": "🎥 Retail Management Simplified with EasyPOS", "url": "https://www.facebook.com/southtechgroup/videos", "metric": "848 views · 9 reactions"},
+      {"platform": "Facebook", "title": "🎥 Know Your POS System", "url": "https://www.facebook.com/southtechgroup/videos", "metric": "807 views · 4 reactions"},
+      {"platform": "Facebook", "title": "🎥 Life Without an HR System", "url": "https://www.facebook.com/southtechgroup/videos", "metric": "636 views · 5 reactions"},
+      {"platform": "Facebook", "title": "🎥 Error-free Year-end Closing for MFIs", "url": "https://www.facebook.com/southtechgroup/videos", "metric": "624 views · 4 reactions"},
+      {"platform": "Facebook", "title": "🎥 Ultimate Audit Features in a POS System", "url": "https://www.facebook.com/southtechgroup/videos", "metric": "458 views · 5 reactions"},
+      {"platform": "Facebook", "title": "🎥 Champion Your Retail Security (EasyPOS)", "url": "https://www.facebook.com/southtechgroup/videos", "metric": "444 views · 3 reactions"},
+      {"platform": "Facebook", "title": "🎥 Southtech × bKash partnership", "url": "https://www.facebook.com/southtechgroup/videos", "metric": "29 reactions · 1 comment · 1 share"}
+    ]
+  },
+  "Systech iHR": {
+    "fb_page": "https://www.facebook.com/systechdigital",
+    "note": "FB: 6.1K followers · 94% recommend (14 reviews) · ALL videos are occasion/greeting (Eid, Victory Day, Language Day) — NO product video on FB",
+    "items": [
+      {"platform": "Facebook", "title": "🎥 Victory Day greeting (হাজার বছরের)", "url": "https://www.facebook.com/systechdigital/videos", "metric": "653 views · 9 reactions"},
+      {"platform": "Facebook", "title": "🎥 Eid greeting (ত্যাগের মহিমায়)", "url": "https://www.facebook.com/systechdigital/videos", "metric": "633 views · 10 reactions"},
+      {"platform": "Facebook", "title": "🎥 Victory Day (মহান বিজয় দিবস)", "url": "https://www.facebook.com/systechdigital/videos", "metric": "623 views · 42 reactions (most reactions)"},
+      {"platform": "Facebook", "title": "🎥 Systech Digital Limited's video", "url": "https://www.facebook.com/systechdigital/videos", "metric": "233 views · 2 reactions"},
+      {"platform": "Facebook", "title": "🎥 International Mother Language Day", "url": "https://www.facebook.com/systechdigital/videos", "metric": "183 views · 22 reactions"},
+      {"platform": "Facebook", "title": "🎥 Eid greeting (3yr)", "url": "https://www.facebook.com/systechdigital/videos", "metric": "147 views · 7 reactions"},
+      {"platform": "Facebook", "title": "🎥 Victory greeting (একটি বাংলাদেশ)", "url": "https://www.facebook.com/systechdigital/videos", "metric": "88 views · 8 reactions"},
+      {"platform": "Facebook", "title": "🎥 Language Day (আন্তর্জাতিক মাতৃভাষা)", "url": "https://www.facebook.com/systechdigital/videos", "metric": "81 views · 5 reactions"},
+      {"platform": "Facebook", "title": "🎥 Eid Mubarak greeting", "url": "https://www.facebook.com/systechdigital/videos", "metric": "74 views · 3 reactions"}
+    ]
+  },
+  "Jibika Plexus": {
+    "fb_page": "https://www.facebook.com/JibikaPlexus",
+    "note": "FB: 510 followers · largely INACTIVE (all FB videos are 4–7 years old)",
+    "items": [
+      {"platform": "Facebook", "title": "🎥 Payroll automation across the world (2019)", "url": "https://www.facebook.com/JibikaPlexus/videos", "metric": "1.8K views · 23 reactions (top, but 7yr old)"},
+      {"platform": "Facebook", "title": "🎥 Best HR & Payroll for Garments & Corporate", "url": "https://www.facebook.com/JibikaPlexus/videos", "metric": "148 views · 3 reactions"},
+      {"platform": "Facebook", "title": "🎥 Payroll Processing Service in Bangladesh", "url": "https://www.facebook.com/JibikaPlexus/videos", "metric": "119 views · 3 reactions"},
+      {"platform": "Facebook", "title": "🎥 HRM & Payroll software's video", "url": "https://www.facebook.com/JibikaPlexus/videos", "metric": "108 views · 2 reactions"},
+      {"platform": "Facebook", "title": "🎥 কর্মীদের উপস্থিতি ও বেতন", "url": "https://www.facebook.com/JibikaPlexus/videos", "metric": "96 views · 3 reactions"},
+      {"platform": "Facebook", "title": "🎥 Customized HR & Payroll software", "url": "https://www.facebook.com/JibikaPlexus/videos", "metric": "94 views · 3 reactions"},
+      {"platform": "Facebook", "title": "🎥 #business #hiring #payrollsoftware", "url": "https://www.facebook.com/JibikaPlexus/videos", "metric": "67 views · 2 reactions"},
+      {"platform": "Facebook", "title": "🎥 HRM & Payroll software's video", "url": "https://www.facebook.com/JibikaPlexus/videos", "metric": "38 views · 1 reaction"}
+    ]
+  }
+}

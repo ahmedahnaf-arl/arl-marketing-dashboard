@@ -1,0 +1,22 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Local database (scraped leads — private, do NOT publish)
+leads.db
+*.db
+
+# Logo placeholder note
+static/PUT-LOGO-HERE.txt
+
+# Claude Code local config
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

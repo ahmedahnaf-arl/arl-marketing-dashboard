@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leads by Shahriar Shuvo</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#131a2e; --panel-2:#1a2440; --line:#232f4d;
+    --text:#e7ecf5; --muted:#8a98b8; --accent:#6366f1; --accent-2:#8b5cf6;
+    --green:#25d366; --green-d:#1ca851;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:0;
+    background:var(--bg);color:var(--text);
+    background-image:radial-gradient(900px 500px at 80% -10%,rgba(139,92,246,.16),transparent),
+                     radial-gradient(900px 500px at -10% 0%,rgba(99,102,241,.16),transparent);}
+  header{padding:22px 30px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);}
+  .logo{width:48px;height:48px;border-radius:12px;flex:none;overflow:hidden;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;font-size:22px;box-shadow:0 8px 22px rgba(99,102,241,.4);}
+  .logo img{width:100%;height:100%;object-fit:cover;}
+  header h1{margin:0;font-size:19px;}
+  header p{margin:3px 0 0;color:var(--muted);font-size:13px;}
+  .wrap{padding:22px 30px;max-width:1500px;margin:0 auto;}
+
+  .tabs{display:flex;gap:8px;margin-bottom:18px;}
+  .tab{padding:10px 18px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;
+    color:var(--muted);background:var(--panel);border:1px solid var(--line);}
+  .tab.active{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;}
+  section.page{display:none;} section.page.active{display:block;}
+
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);
+    border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+  input[type=text],input[type=number],input[type=time],textarea,select{
+    background:#0c1326;border:1px solid var(--line);color:var(--text);
+    padding:11px 13px;border-radius:10px;font-size:14px;outline:none;font-family:inherit;}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.22);}
+  textarea#queries{width:420px;height:84px;resize:vertical;}
+  input#max{width:90px;}
+  .toggles{display:flex;flex-direction:column;gap:7px;}
+  .check{display:flex;align-items:center;gap:7px;font-size:13px;color:#cbd5e1;cursor:pointer;}
+  .check input{accent-color:var(--accent);width:15px;height:15px;}
+  button{border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;
+    padding:11px 20px;color:#fff;transition:filter .15s;background:linear-gradient(135deg,var(--accent),var(--accent-2));}
+  button:hover:not(:disabled){filter:brightness(1.08);}
+  button:disabled{opacity:.5;cursor:not-allowed;}
+  button.ghost{background:var(--panel-2);border:1px solid var(--line);}
+  button.green{background:linear-gradient(135deg,var(--green),var(--green-d));}
+  button.sm{padding:7px 12px;font-size:12.5px;}
+  button.danger{background:#3a1620;border:1px solid #6d2435;color:#fca5b5;}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0;}
+  .stat{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);
+    border-radius:14px;padding:15px 18px;}
+  .stat .n{font-size:25px;font-weight:700;}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:2px;}
+  .stat.green .n{color:var(--green);} .stat.indigo .n{color:#a5b4fc;} .stat.violet .n{color:#c4b5fd;}
+
+  .status{margin:14px 2px;font-size:14px;color:#a5b4fc;min-height:20px;display:flex;align-items:center;gap:8px;}
+  .spin{display:inline-block;width:15px;height:15px;border:2px solid var(--accent);
+    border-top-color:transparent;border-radius:50%;animation:s .7s linear infinite;}
+  @keyframes s{to{transform:rotate(360deg);}}
+
+  .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;}
+  .filters input[type=text]{width:220px;}
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0;}
+
+  .tablecard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .tablewrap{overflow:auto;max-height:62vh;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap;}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;
+    position:sticky;top:0;background:#0f1730;z-index:2;}
+  td.name{font-weight:600;white-space:normal;min-width:180px;}
+  td .sub{font-weight:400;font-size:11.5px;color:var(--muted);margin-top:2px;}
+  td a{color:#93c5fd;text-decoration:none;} td a:hover{text-decoration:underline;}
+  tr:hover td{background:rgba(99,102,241,.06);}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;
+    background:rgba(139,92,246,.16);color:#c4b5fd;white-space:nowrap;}
+  .dash{color:#45506e;}
+  .wa{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+    background:rgba(37,211,102,.14);color:#4ade80;font-weight:600;font-size:12px;
+    text-decoration:none!important;border:1px solid rgba(37,211,102,.3);}
+  .wa:hover{background:rgba(37,211,102,.24);}
+  .soc{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;margin-right:4px;
+    font-size:11px;font-weight:700;color:#fff;text-decoration:none!important;}
+  .soc.fb{background:#1877f2;} .soc.ig{background:#e1306c;} .soc.li{background:#0a66c2;}
+  .notes-in{width:150px;background:#0c1326;border:1px solid var(--line);color:var(--text);
+    padding:6px 8px;border-radius:7px;font-size:12px;}
+  select.statussel{padding:6px 8px;font-size:12px;border-radius:7px;}
+  .st-New{color:#a5b4fc;} .st-Contacted{color:#fbbf24;} .st-Interested{color:#4ade80;}
+  .st-Closed{color:#34d399;} .st-NotInterested{color:#f87171;}
+  .empty{color:#5b6788;padding:50px;text-align:center;font-size:14px;}
+  .note{font-size:12px;color:var(--muted);margin:10px 2px 0;}
+  .x{cursor:pointer;color:#7c8aac;font-weight:700;} .x:hover{color:#f87171;}
+  .sched-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-top:10px;background:#0c1326;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="/static/logo.png" alt="logo" onerror="this.parentNode.textContent='🗺️'"></div>
+  <div>
+    <h1>Leads by Shahriar Shuvo</h1>
+    <p>Google Maps lead collector · database · WhatsApp · status tracking · export</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab active" data-tab="collect" onclick="switchTab('collect')">🔍 Collect</div>
+    <div class="tab" data-tab="leads" onclick="switchTab('leads')">📒 Leads <span id="tab-count"></span></div>
+    <div class="tab" data-tab="schedule" onclick="switchTab('schedule')">⏰ Schedule</div>
+  </div>
+
+  <!-- COLLECT -->
+  <section class="page active" id="page-collect">
+    <div class="card">
+      <div class="controls">
+        <div class="field">
+          <label>Keywords — ek line e ekta (batch search)</label>
+          <textarea id="queries" placeholder="Pet shop in Uttara, Dhaka 1230&#10;Digital agency in Gulshan, Dhaka&#10;Restaurant in Banani, Dhaka"></textarea>
+        </div>
+        <div class="field">
+          <label>Max / keyword</label>
+          <input type="number" id="max" value="60" min="1" max="200">
+        </div>
+        <div class="toggles">
+          <label class="check"><input type="checkbox" id="emails" checked> Find emails + socials</label>
+          <label class="check"><input type="checkbox" id="show" checked> Show browser</label>
+          <label class="check"><input type="checkbox" id="slow"> Slow mode (safer)</label>
+        </div>
+        <button id="go" onclick="startSearch()">🔍 Start</button>
+      </div>
+      <div class="status" id="status"></div>
+      <p class="note">Multiple keyword dile ek ek kore cholbe. Proti lead soja-soji <b>database e save</b> hoy — majhe atke gele dubar cholle duplicate hobe na.</p>
+    </div>
+  </section>
+
+  <!-- LEADS -->
+  <section class="page" id="page-leads">
+    <div class="stats">
+      <div class="stat indigo"><div class="n" id="s-total">0</div><div class="l">Total leads (database)</div></div>
+      <div class="stat green"><div class="n" id="s-wa">0</div><div class="l">WhatsApp-ready</div></div>
+      <div class="stat"><div class="n" id="s-email">0</div><div class="l">With email</div></div>
+      <div class="stat violet"><div class="n" id="s-contact">0</div><div class="l">Decision-maker found</div></div>
+    </div>
+
+    <div class="card">
+      <div class="filters">
+        <select id="f-status" onchange="loadLeads()">
+          <option value="All">All status</option>
+          <option>New</option><option>Contacted</option><option>Interested</option>
+          <option>Closed</option><option>Not Interested</option>
+        </select>
+        <label class="check"><input type="checkbox" id="f-email" onchange="loadLeads()"> Has email</label>
+        <label class="check"><input type="checkbox" id="f-wa" onchange="loadLeads()"> Has WhatsApp</label>
+        <input type="text" id="f-search" placeholder="Search name / email / area..." oninput="debouncedLoad()">
+        <button class="ghost sm" onclick="loadLeads()">↻ Refresh</button>
+      </div>
+      <div class="field" style="margin-top:6px;">
+        <label>WhatsApp message template (optional) — <code>{name}</code> = contact/business name</label>
+        <input type="text" id="wa-template" placeholder="Assalamu alaikum {name}, ami iBOS theke bolchi..." style="width:100%;" oninput="saveTemplate()">
+      </div>
+      <div class="bar">
+        <button class="green sm" onclick="exportFile('csv')">⬇ CSV</button>
+        <button class="green sm" onclick="exportFile('xlsx')">⬇ Excel</button>
+        <button class="ghost sm" onclick="copySheets()">📋 Copy for Google Sheets</button>
+        <button class="ghost sm" onclick="copyWhatsApp()">📋 Copy WhatsApp numbers</button>
+      </div>
+    </div>
+
+    <div class="tablecard" style="margin-top:14px;">
+      <div class="tablewrap">
+        <table>
+          <thead><tr>
+            <th>#</th><th>Business</th><th>Contact</th><th>Phone</th><th>WhatsApp</th>
+            <th>Email</th><th>Social</th><th>Status</th><th>Notes</th><th></th>
+          </tr></thead>
+          <tbody id="rows"><tr><td colspan="10" class="empty">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="page" id="page-schedule">
+    <div class="card">
+      <h3 style="margin:0 0 12px;">⏰ Daily auto-collect</h3>
+      <div class="controls">
+        <div class="field">
+          <label>Keywords (ek line e ekta)</label>
+          <textarea id="sc-queries" placeholder="Digital agency in Dhaka"></textarea>
+        </div>
+        <div class="field"><label>Time</label><input type="time" id="sc-time" value="09:00"></div>
+        <div class="field"><label>Max / keyword</label><input type="number" id="sc-max" value="40" min="1" max="200"></div>
+        <button onclick="addSchedule()">+ Add schedule</button>
+      </div>
+      <p class="note">⚠️ App khola thakle (run.bat cholle) toবেই scheduled run hobe. PC bondho thakle hobe na.</p>
+      <div id="sched-list"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+let leads = [], poll = null, searchTimer = null;
+const $ = id => document.getElementById(id);
+
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $('page-'+name).classList.add('active');
+  if(name==='leads') loadLeads();
+  if(name==='schedule') loadSchedules();
+}
+
+/* ---- collect ---- */
+async function startSearch(){
+  const queries = $('queries').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!queries.length){ alert('Onnto ekta keyword likho.'); return; }
+  $('go').disabled = true;
+  setStatus('<span class="spin"></span> Starting...');
+  const res = await fetch('/search',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({queries,max_results:+$('max').value||60,
+      scrape_emails:$('emails').checked,headless:!$('show').checked,slow_mode:$('slow').checked})});
+  const d = await res.json();
+  if(d.error){ setStatus('⚠ '+d.error); $('go').disabled=false; return; }
+  poll = setInterval(()=>checkStatus(d.job_id),1500);
+}
+async function checkStatus(jobId){
+  const d = await (await fetch('/status/'+jobId)).json();
+  const tail = ` · ${d.new} new, ${d.updated} updated`;
+  if(d.status==='running'){ setStatus('<span class="spin"></span> '+(d.message||'')+tail); }
+  else{ clearInterval(poll); $('go').disabled=false;
+    setStatus((d.status==='error'?'⚠ '+(d.error||d.message):'✅ '+d.message));
+    loadLeads(); }
+}
+
+/* ---- leads ---- */
+function filterQS(){
+  const p = new URLSearchParams();
+  const st=$('f-status').value; if(st&&st!=='All') p.set('status',st);
+  if($('f-email').checked) p.set('has_email','1');
+  if($('f-wa').checked) p.set('has_whatsapp','1');
+  if($('f-search').value.trim()) p.set('search',$('f-search').value.trim());
+  return p;
+}
+function debouncedLoad(){ clearTimeout(searchTimer); searchTimer=setTimeout(loadLeads,300); }
+async function loadLeads(){
+  const d = await (await fetch('/leads?'+filterQS().toString())).json();
+  leads = d.leads||[];
+  const s = d.stats||{};
+  $('s-total').textContent=s.total||0; $('s-wa').textContent=s.wa||0;
+  $('s-email').textContent=s.email||0; $('s-contact').textContent=s.contact||0;
+  $('tab-count').textContent='('+(s.total||0)+')';
+  renderLeads();
+}
+function waLink(r){
+  if(!r.whatsapp) return '';
+  let t=($('wa-template').value||'').replace(/{name}/g, r.contact_name||r.name||'');
+  return t ? r.whatsapp+'?text='+encodeURIComponent(t) : r.whatsapp;
+}
+const STATUSES=['New','Contacted','Interested','Closed','Not Interested'];
+function renderLeads(){
+  const tb=$('rows');
+  if(!leads.length){ tb.innerHTML='<tr><td colspan="10" class="empty">No leads. Collect tab e search koro 👆</td></tr>'; return; }
+  tb.innerHTML=leads.map((r,i)=>{
+    const rating=r.rating?`⭐${esc(r.rating)}${r.reviews?` (${esc(r.reviews)})`:''}`:'';
+    const sub=[r.category,rating].filter(Boolean).map(esc).join(' · ');
+    const soc=[
+      r.facebook?`<a class="soc fb" href="${esc(r.facebook)}" target="_blank" title="Facebook">f</a>`:'',
+      r.instagram?`<a class="soc ig" href="${esc(r.instagram)}" target="_blank" title="Instagram">IG</a>`:'',
+      r.linkedin?`<a class="soc li" href="${esc(r.linkedin)}" target="_blank" title="LinkedIn">in</a>`:'',
+    ].join('')||'<span class="dash">—</span>';
+    const opts=STATUSES.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('');
+    return `<tr>
+      <td class="dash">${i+1}</td>
+      <td class="name" title="${esc(r.address)}">${esc(r.name)}${sub?`<div class="sub">${sub}</div>`:''}</td>
+      <td>${r.contact_name?`${esc(r.contact_name)}${r.contact_title?` <span class="pill">${esc(r.contact_title)}</span>`:''}`:'<span class="dash">—</span>'}</td>
+      <td>${esc(r.phone)||'<span class="dash">—</span>'}</td>
+      <td>${r.whatsapp?`<a class="wa" href="${esc(waLink(r))}" target="_blank">💬 Chat</a>`:'<span class="dash">—</span>'}</td>
+      <td>${r.email?`<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.emails&&r.emails.length>1?` <span class="pill">+${r.emails.length-1}</span>`:''}`:'<span class="dash">—</span>'}</td>
+      <td>${soc}</td>
+      <td><select class="statussel st-${(r.status||'').replace(/ /g,'')}" onchange="changeStatus(${r.id},this.value)">${opts}</select></td>
+      <td><input class="notes-in" value="${esc(r.notes||'')}" placeholder="note..." onblur="saveNotes(${r.id},this.value)" onkeydown="if(event.key==='Enter')this.blur()"></td>
+      <td><span class="x" title="Delete" onclick="delLead(${r.id})">✕</span></td>
+    </tr>`;
+  }).join('');
+}
+async function changeStatus(id,v){ await fetch('/leads/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:v})}); loadLeads(); }
+async function saveNotes(id,v){ await fetch('/leads/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({notes:v})}); }
+async function delLead(id){ if(!confirm('Delete this lead?'))return; await fetch('/leads/'+id+'/delete',{method:'POST'}); loadLeads(); }
+
+/* ---- export ---- */
+function exportFile(kind){ window.location='/export.'+kind+'?'+filterQS().toString(); }
+function copySheets(){
+  const cols=['Name','Contact','Title','Phone','WhatsApp','Email','Website','Facebook','Instagram','LinkedIn','Rating','Category','Address','Status','Notes'];
+  const lines=[cols.join('\t')];
+  for(const r of leads){
+    lines.push([r.name,r.contact_name,r.contact_title,r.phone,(r.phone_intl?'+'+r.phone_intl:''),r.email,r.website,r.facebook,r.instagram,r.linkedin,r.rating,r.category,r.address,r.status,r.notes]
+      .map(v=>(v==null?'':String(v)).replace(/\t/g,' ').replace(/\n/g,' ')).join('\t'));
+  }
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>toast('Copied! Google Sheets e paste koro (Ctrl+V)'));
+}
+function copyWhatsApp(){
+  const nums=leads.filter(r=>r.phone_intl).map(r=>'+'+r.phone_intl);
+  navigator.clipboard.writeText(nums.join('\n')).then(()=>toast('Copied '+nums.length+' numbers'));
+}
+function toast(m){ setStatusLeads(m); }
+function setStatusLeads(m){ /* lightweight feedback via alert-free */ const el=document.title; console.log(m); flash(m); }
+function flash(m){ const b=document.createElement('div'); b.textContent=m;
+  b.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a2440;border:1px solid #232f4d;color:#e7ecf5;padding:10px 18px;border-radius:10px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.4)';
+  document.body.appendChild(b); setTimeout(()=>b.remove(),2200); }
+
+/* ---- template persist ---- */
+function saveTemplate(){ localStorage.setItem('wa_tpl',$('wa-template').value); renderLeads(); }
+
+/* ---- schedules ---- */
+async function loadSchedules(){
+  const d=await (await fetch('/schedules')).json();
+  const box=$('sched-list');
+  if(!d.schedules.length){ box.innerHTML='<p class="note">Kono schedule nei.</p>'; return; }
+  box.innerHTML=d.schedules.map(s=>`<div class="sched-row">
+    <div><b>${esc(s.time_hhmm)}</b> · ${esc((s.queries||'').split('\n').join(', '))}
+      <div class="sub" style="color:#8a98b8;font-size:12px">max ${s.max_results}/keyword · last run: ${esc(s.last_run||'never')}</div></div>
+    <button class="danger sm" onclick="delSchedule(${s.id})">Delete</button></div>`).join('');
+}
+async function addSchedule(){
+  const queries=$('sc-queries').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!queries.length||!$('sc-time').value){ alert('Keyword ar time dao.'); return; }
+  const r=await fetch('/schedules',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({queries,time_hhmm:$('sc-time').value,max_results:+$('sc-max').value||40})});
+  if((await r.json()).ok){ $('sc-queries').value=''; loadSchedules(); flash('Schedule added'); }
+}
+async function delSchedule(id){ await fetch('/schedules/'+id+'/delete',{method:'POST'}); loadSchedules(); }
+
+function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function setStatus(h){ $('status').innerHTML=h; }
+window.addEventListener('DOMContentLoaded',()=>{ $('wa-template').value=localStorage.getItem('wa_tpl')||''; loadLeads(); });
+</script>
+</body>
+</html>

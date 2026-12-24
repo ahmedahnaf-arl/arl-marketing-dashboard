@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio - Automations</title>
+<style>
+  :root{--ink:#172433;--muted:#5d6f81;--line:#dfe7ee;--bg:#f2f5f8;--blue:#1663a8;--radius:14px;--shadow:0 1px 2px rgba(14,30,50,.05),0 8px 24px rgba(14,30,50,.06)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Inter","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.55}
+  .hero{background:radial-gradient(900px 420px at 92% -10%,rgba(243,165,47,.26),transparent 58%),linear-gradient(135deg,#0b1c2e,#123252 55%,#164066);color:#fff;padding:36px 28px}
+  .wrap{max-width:1160px;margin:0 auto}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#ffc66d;margin:0 0 8px}
+  h1{margin:0 0 10px;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em}
+  .hero p{color:#d8e6f3;margin:0;max-width:840px}
+  main{max-width:1160px;margin:0 auto;padding:24px 20px 50px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(14,30,50,.12)}
+  .card h2{font-size:16px;margin:0;color:var(--ink)}
+  .card p{margin:0;font-size:12.8px;color:var(--muted);flex:1}
+  .path{font-family:Consolas,Menlo,monospace;font-size:11px;color:var(--blue);background:#f4f7fa;border:1px solid var(--line);border-radius:6px;padding:2px 6px;align-self:flex-start}
+  @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Automations</h1>
+    <p>Each automation has its own folder and output page inside this portfolio repository.</p>
+  </div>
+</header>
+<main>
+  <div class="grid">
+<a class="card" href="./brandpilot/"><h2>BrandPilot Automation</h2><p>A multi-agent marketing content platform: give it a brief or keyword and a chain of AI agents researches, writes and QC-checks social posts, SEO blogs and paid-ad campaign plans. Its Autopilot mode researches, writes and publishes blogs to WordPress on a schedule.</p><span class="path">projects/automations/brandpilot/</span></a>
+<a class="card" href="./harness/"><h2>Marketing OS</h2><p>A desktop control app that runs Claude Code, Codex or OpenCode to make memes and videos and auto-post them to Facebook Pages on a schedule. It uses a Postgres registry to block duplicate content, a QC gate before publishing, and tracks how each post performs.</p><span class="path">projects/automations/harness/</span></a>
+<a class="card" href="./competitor-radar/"><h2>Competitor Radar</h2><p>Competitor and brand intelligence for Akij iBOS. It collects competitor ads from Meta Ad Library and Google Ads Transparency, watches competitor websites and social pages for changes, and tracks iBOS product mentions with negative-sentiment alerts. It also uses AI to classify competitor moves and sends a daily email report.</p><span class="path">projects/automations/competitor-radar/</span></a>
+<a class="card" href="./OpenMontage/"><h2>Openmontage</h2><p>An open-source, agentic video production system. It turns an AI coding assistant into a full video studio that handles research, script, assets, editing and rendering (explainers, documentaries, trailers and more).</p><span class="path">projects/automations/OpenMontage/</span></a>
+<a class="card" href="./brag/"><h2>BRAG - Video Skill</h2><p>An agent skill (/brag) that turns a project or repo into a short, shareable launch video with music, motion and share copy, rendered through Hyperframes.</p><span class="path">projects/automations/brag/</span></a>
+<a class="card" href="./laya/"><h2>Laya</h2><p>A fast multilingual decision model. It answers typed questions (pick a category, score, yes/no probability) about a text, email, ticket or JSON in a single pass in about 33 ms, without generating text. Useful for ticket triage, routing, moderation and churn-risk flags.</p><span class="path">projects/automations/laya/</span></a>
+<a class="card" href="./Leads-by-shahriar-shuvo/"><h2>Google Map Extractor</h2><p>Scrapes business listings from Google Maps (name, phone, website and so on) to build lead lists.</p><span class="path">projects/automations/Leads-by-shahriar-shuvo/</span></a>
+<a class="card" href="./MiroFish/"><h2>Miro Fish</h2><p>A swarm-intelligence prediction engine. You upload seed material (news, policy drafts, reports), and it builds a simulated world of AI agents reacting on social media, then produces a prediction report.</p><span class="path">projects/automations/MiroFish/</span></a>
+<a class="card" href="./Server-side-track/"><h2>Open Track</h2><p>Server-side tracking, sending website and ad conversion events from the server instead of the browser.</p><span class="path">projects/automations/Server-side-track/</span></a>
+<a class="card" href="./sellbird/"><h2>Sell Bird</h2><p>An open-source AI outreach platform that runs on a Claude or ChatGPT plan. It finds target companies and decision makers, verifies their emails, writes personal cold emails, sends them and handles the replies.</p><span class="path">projects/automations/sellbird/</span></a>
+<a class="card" href="./Social-Watch/"><h2>Social Watch</h2><p>A local social-listening tool. It collects comments and mentions about our products, sorts them into positive, complaints, leads and spam with suggested next actions, and ranks competitors&#39; top Facebook and YouTube content by engagement. It runs hourly with email alerts and CSV export.</p><span class="path">projects/automations/Social-Watch/</span></a>
+<a class="card" href="./craft-anything/"><h2>Craft Anything</h2><p>An open-source Rust app that studies how any website, app or game works, then has a coding agent build your own version. It compares the build against the original and refines it until it matches closely.</p><span class="path">projects/automations/craft-anything/</span></a>
+<a class="card" href="./Voice-clone/"><h2>Voice Clone</h2><p>Clones a voice from a sample to generate speech or voiceover in that voice.</p><span class="path">projects/automations/Voice-clone/</span></a>
+<a class="card" href="./ditto.site/"><h2>Website Clone (Ditto)</h2><p>Turns any public URL into a ready-to-run Next.js or Vite React codebase by capturing what the browser actually renders. Available as a CLI, REST API and MCP server.</p><span class="path">projects/automations/ditto.site/</span></a>
+<a class="card" href="./website-traffic-test/"><h2>Website Traffic Load Testing</h2><p>Simulates heavy traffic on a website to test how it performs under load.</p><span class="path">projects/automations/website-traffic-test/</span></a>
+<a class="card" href="./hyperframes/"><h2>hyperframe</h2><p>HeyGen&#39;s open-source AI video editor and framework. Videos are written as HTML/CSS/JS and rendered to MP4, and it can be used from the CLI, the Studio app or coding agents like Claude Code and Codex.</p><span class="path">projects/automations/hyperframes/</span></a>
+<a class="card" href="./fb-leadgen-workflow/"><h2>META to CRM Lead</h2><p>Pushes Meta (Facebook) Lead Ad form leads straight into the CRM. Source workflow file (fb-leadgen-workflow.json) was not attached in the sheet; placeholder README only.</p><span class="path">projects/automations/fb-leadgen-workflow/</span></a>
+
+  </div>
+</main>
+</body>
+</html>

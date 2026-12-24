@@ -1,0 +1,159 @@
+{
+  "_comment": "Mention + competitor monitor config. Edit from the dashboard Config page, or here directly. Claude Code engine reads this each run.",
+  "notify_email": "you@example.com",
+  "location": "Bangladesh",
+  "check_interval": "hourly",
+  "run_mode": "local-machine",
+  "products": [
+    {
+      "name": "PeopleDesk",
+      "type": "HRM / Payroll software",
+      "fb_page_id": "101213892384968",
+      "play_package": "com.peopledesk",
+      "knowledge_base": "Cloud HRM & payroll by iBOS: attendance & leave, shift/roster & swap, payroll automation & payslips, performance (KPI), employee self-service, geo-location attendance, TA-DA, PF/compliance."
+    },
+    {
+      "name": "Managerium",
+      "type": "ERP / business platform",
+      "fb_page_id": "108622568608702",
+      "play_package": "com.ibossme",
+      "knowledge_base": "Managerium is an all-in-one cloud ERP by iBOS: accounts, inventory, sales, purchase, asset management, CRM, HR, VAT. Dual-control approval, web + mobile, subscription licensed. Positioned for multi-branch / larger teams."
+    }
+  ],
+  "search_terms": [
+    "\"PeopleDesk\" iBOS",
+    "\"PeopleDesk\" HR software",
+    "PeopleDesk payroll Bangladesh",
+    "\"Managerium\" iBOS",
+    "\"Managerium\" ERP",
+    "\"iBOS Limited\" software"
+  ],
+  "competitors": [
+    {
+      "name": "PiHR",
+      "youtube": "",
+      "facebook": "",
+      "website": "",
+      "youtube_channel_id": "UCqiTwOFNtS5xBQKp0rmP-aw"
+    },
+    {
+      "name": "Kormee",
+      "youtube": "",
+      "facebook": "",
+      "website": "",
+      "youtube_channel_id": "UChArG4KYuX5UaYgJwZhYCAw"
+    },
+    {
+      "name": "Systech iHR",
+      "youtube": "",
+      "facebook": "",
+      "website": "",
+      "youtube_channel_id": ""
+    },
+    {
+      "name": "Jibika Plexus",
+      "youtube": "",
+      "facebook": "",
+      "website": "",
+      "youtube_channel_id": "UCLpAmXCCIh5KhCH8HJCbDTw"
+    },
+    {
+      "name": "Southtech",
+      "youtube": "",
+      "facebook": "",
+      "website": "",
+      "youtube_channel_id": "UC8famOOGsEMu5aLoZ16d5iQ"
+    }
+  ],
+  "sources": {
+    "web_search": true,
+    "own_facebook_comments": true,
+    "youtube_comments": "blocked-token-expired",
+    "play_reviews": "blocked-api-disabled",
+    "competitor_facebook": "browser-best-effort",
+    "review_sites": [
+      "g2.com",
+      "capterra.com",
+      "sourceforge.net",
+      "apps.apple.com",
+      "apkpure.net",
+      "trustpilot.com"
+    ]
+  },
+  "ignore_domains": [
+    "ibos.io"
+  ],
+  "_note": "ibos.io is the vendor's own site, ignored as self-mention. Add each competitor's YouTube channel + Facebook page link for best results.",
+  "kb_source": {
+    "type": "zip",
+    "repo": "ibosbd/ibos-kb",
+    "note": "full KB; competitor names from knowledge-units/market/, no social links in KB"
+  },
+  "_competitor_links_note": "KB has competitor NAMES but no YouTube/Facebook links. Engine will auto-discover links via web search at run time.",
+  "integrations": {
+    "meta": {
+      "app_id": "",
+      "app_secret": "",
+      "status": "configuring",
+      "required_permissions": [
+        "pages_show_list",
+        "pages_read_engagement",
+        "pages_read_user_content",
+        "pages_manage_metadata",
+        "instagram_basic",
+        "instagram_manage_comments"
+      ],
+      "page_tokens": {
+        "PeopleDesk": {
+          "page_id": "101213892384968",
+          "access_token": ""
+        },
+        "Managerium": {
+          "page_id": "108622568608702",
+          "access_token": ""
+        }
+      },
+      "competitor_pages": "NOT available with normal permissions - needs Page Public Content Access (App Review+Business Verification) OR Meta Content Library API (research) OR browser best-effort",
+      "note": "pages_read_user_content needs App Review + Business Verification for production (works for app admins/testers in dev mode immediately).",
+      "active_page": "114939633753132"
+    },
+    "youtube": {
+      "data_api_key": "",
+      "own_channel_oauth": {
+        "client_id": "",
+        "client_secret": "",
+        "refresh_token": "",
+        "scope": "youtube.readonly"
+      },
+      "note": "Data API v3 key reads ANY public channel videos+stats+comments (covers competitor YouTube). OAuth only for own-channel private analytics."
+    },
+    "google_play": {
+      "project_id": "66345309507",
+      "api": "androidpublisher.googleapis.com",
+      "service_account": "already set in smm for com.peopledesk",
+      "status": "DISABLED - enable the API in Google Cloud console to read own-app reviews"
+    },
+    "app_store": {
+      "api": "App Store Connect API",
+      "note": "optional - Managerium iOS ratings/reviews"
+    },
+    "reddit": {
+      "client_id": "",
+      "client_secret": "",
+      "note": "optional free - brand mentions on Reddit"
+    },
+    "web_search": {
+      "provider": "Claude Code built-in WebSearch",
+      "status": "ACTIVE - no key needed"
+    },
+    "email": {
+      "method": "smtp",
+      "smtp_host": "smtp.gmail.com",
+      "smtp_port": 587,
+      "smtp_user": "",
+      "smtp_app_password": "",
+      "_note": "Gmail App Password (16-char) দাও auto-email চালু করতে। খালি থাকলে engine চলবে কিন্তু email যাবে না (dashboard-এ নতুন item দেখাবে)।"
+    }
+  },
+  "_SETUP": "Copy this file to config.json and fill in your own keys/tokens via the dashboard Config page. Never commit config.json."
+}

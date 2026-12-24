@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "monitor-dashboard",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["monitor/server.py"],
+      "port": 8787
+    }
+  ]
+}

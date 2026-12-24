@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Clone - Portfolio</title>
+<style>
+  :root{--navy:#0b1c2e;--ink:#172433;--muted:#5d6f81;--line:#dfe7ee;--bg:#f2f5f8;--blue:#1663a8;--amber:#b86e00;--radius:14px;--shadow:0 1px 2px rgba(14,30,50,.05),0 8px 24px rgba(14,30,50,.06)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Inter","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.6}
+  .hero{background:radial-gradient(900px 420px at 92% -10%,rgba(243,165,47,.26),transparent 58%),linear-gradient(135deg,#0b1c2e,#123252 55%,#164066);color:#fff;padding:34px 28px}
+  .wrap{max-width:960px;margin:0 auto}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#ffc66d;margin:0 0 8px}
+  h1{margin:0 0 10px;font-size:clamp(22px,3vw,32px);letter-spacing:-.02em;line-height:1.18}
+  .hero p{color:#d8e6f3;margin:0;max-width:820px}
+  main{max-width:960px;margin:0 auto;padding:24px 20px 50px}
+  .back{display:inline-block;margin-bottom:16px;font-size:12.5px;font-weight:600;color:var(--blue);text-decoration:none}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+  .card h2{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .kv{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 14px;font-size:13px}
+  .kv dt{color:var(--muted);font-weight:600}
+  .kv dd{margin:0}
+  ul{margin:0;padding-left:18px;font-size:13px}
+  a{color:var(--blue)}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:#e5f4ed;color:#1c7a54;margin-left:8px;vertical-align:middle}
+  .path{font-family:Consolas,Menlo,monospace;font-size:12px;background:#f4f7fa;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio &middot; Automation</p>
+    <h1>Voice Clone <span class="pill">In portfolio</span></h1>
+    <p>Clones a voice from a sample to generate speech or voiceover in that voice.</p>
+  </div>
+</header>
+<main>
+  <a class="back" href="../">&larr; Back to automations catalog</a>
+  <div class="card">
+    <h2>Output location</h2>
+    <dl class="kv">
+      <dt>Folder</dt><dd><span class="path">projects/automations/Voice-clone/</span></dd>
+      <dt>Files copied</dt><dd>32</dd>
+      <dt>README</dt><dd><a href="./README.md">Open README.md</a></dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h2>Top-level contents</h2>
+    <ul><li>local/</li><li>notebooks/</li><li>voices/</li><li>webapp/</li><li><a href="./.gitignore">.gitignore</a></li><li><a href="./README.md">README.md</a></li><li><a href="./RECORDING_GUIDE.md">RECORDING_GUIDE.md</a></li></ul>
+  </div>
+</main>
+</body>
+</html>
